@@ -26,3 +26,5 @@ Build a Python script that can determine above criteria. This will be the founda
 Build a script that ranks models on complex problem solving.
 Build a script that ranks models on modality.
 Run some sort of test for evidence.
+
+### Part Three
