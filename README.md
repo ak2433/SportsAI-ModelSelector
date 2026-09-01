@@ -12,7 +12,7 @@ Create a group of sports analytics problems for our testing as we go along. Will
 
 ### Part One
 1. How do we determine reasoning complexity of a task?
-2. How do we determine evidence modality of a tas?
+2. How do we determine evidence modality of a task?
 3. How do we determine how latency sensitive a given task is?
 
 Build a Python script that can determine above criteria. This will be the foundation of the tool later on.
