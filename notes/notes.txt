@@ -1,0 +1,19 @@
+The depth of a task characterises the length of the reasoning chain an agent must traverse, that is, the
+number of sequential inference or problem-solving steps required. In contrast, the width of a task
+captures the breadth of knowledge, skills, or alternatives that must be considered at each step, i.e., the
+range of capabilities an agent must draw upon. 
+
+The LLM Behavior: The researchers proved that when a task's depth increases, single-agent models suffer 
+from a dramatic collapse in logical consistency. However, splitting the task across specialized multi-agent 
+systems effectively distributed the "width" load and scaled much better against deep tasks (Tang Et Al.).
+
+Source: https://arxiv.org/pdf/2510.04311 
+
+Readings
+- Todo: https://arxiv.org/html/2503.04412v1 
+- Todo: https://www.alphaxiv.org/abs/2602.13517
+- Todo: https://arxiv.org/pdf/2603.00582
+
+
+
+
