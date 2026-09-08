@@ -9,8 +9,37 @@ systems effectively distributed the "width" load and scaled much better against 
 
 Source: https://arxiv.org/pdf/2510.04311 
 
+Initialize tree
+
+repeat until LLM-call budget is exhausted:
+
+    1. Start at root
+
+    2. Use Thompson Sampling to choose:
+           - an existing branch to refine
+           - OR GEN to create a new branch
+
+    3. If GEN:
+           ask LLM for a new solution
+
+       Else:
+           ask LLM to refine the selected solution
+           using previous feedback
+
+    4. Evaluate the new solution
+
+    5. Back up its score through the tree
+
+    6. Repeat
+
+Return the highest-scoring solution
+
+Source: https://arxiv.org/html/2503.04412v1
+
+
+
 Readings
-- Todo: https://arxiv.org/html/2503.04412v1 
+
 - Todo: https://www.alphaxiv.org/abs/2602.13517
 - Todo: https://arxiv.org/pdf/2603.00582
 
