@@ -18,13 +18,12 @@ Create a group of sports analytics problems for our testing as we go along. Will
 Build a Python script that can determine above criteria. This will be the foundation of the tool later on.
 
 ### Part Two
+Can we find a way to rank a wide variety of models, both frontier and open source, on above criteria
 
-1. Can we find a way to rank a wide variety of models, both frontier and open source, on solving complex problems?
-2. Can we find a way to rank a wide variety of models based off modality?
-3. Evidence: how do we decide wether to use "pretrained" llm data, RAG, or finetuning.
-
-Build a script that ranks models on complex problem solving.
-Build a script that ranks models on modality.
-Run some sort of test for evidence.
+Create a dynamic database of models, using HuggingFace, with their corresponding width-depth-latency score
+Write a script that determines width, depth, and latency score
+Map task to llm
+Benchmark the system
 
 ### Part Three
+1. Evidence: how do we decide whether to use "pretrained" llm data, RAG, or finetuning.
