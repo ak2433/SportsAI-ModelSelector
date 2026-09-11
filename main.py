@@ -1,9 +1,11 @@
-"""SportsAI Model Selector — entry point."""
+from huggingface_hub import HfApi
 
+api = HfApi()
 
-def main() -> None:
-    pass
+models = api.list_models(
+    task="text-generation",
+    limit=1000
+)
 
-
-if __name__ == "__main__":
-    main()
+for model in models:
+    print(model.id)

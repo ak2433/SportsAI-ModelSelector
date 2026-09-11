@@ -1,2 +1,5 @@
 # Runtime dependencies for SportsAI-ModelSelector
 # Add packages here as the project grows (e.g. openai, pydantic, fastapi)
+
+ollama
+huggingface-hub
