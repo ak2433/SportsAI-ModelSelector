@@ -20,3 +20,10 @@ Model Width
     Perspective:
         - switch prompt to different "agent"
     Abiguity (diff probs for different solutions)
+
+
+MoE 
+    - Active vs total params
+    - Active params small percentage of specialized params to activate given a specific task
+    - Computationally more efficient
+    
