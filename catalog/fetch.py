@@ -656,10 +656,6 @@ def model_info_to_document(info: ModelInfo) -> dict:
 
             # New: preserve exactly why it was detected.
             "reasoning_keywords": reasoning_keywords_found,
-
-            # Still unknown because Hub metadata doesn't
-            # provide a defensible depth score.
-            "depth_score": None,
         },
 
         "modalities": {
@@ -695,7 +691,6 @@ def model_info_to_document(info: ModelInfo) -> dict:
             ),
 
             "tools": tools,
-            "modality_width_score": None,
         },
 
         "context": {
@@ -713,12 +708,6 @@ def model_info_to_document(info: ModelInfo) -> dict:
             "swe_bench": None,
             "gpqa": None,
             "mmlu": None,
-        },
-
-        "derived_scores": {
-            "depth_capacity": None,
-            "width_capacity": None,
-            "overall_profile": None,
         },
     }
 
