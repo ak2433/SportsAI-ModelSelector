@@ -695,19 +695,19 @@ def model_info_to_document(info: ModelInfo) -> dict:
 
         "context": {
             "max_tokens": _context_length(config),
-            "context_score": None,
         },
 
         "agentic": {
             "function_calling": tools,
             "tool_use": tools,
-            "agent_score": None,
         },
 
-        "benchmarks": {
-            "swe_bench": None,
-            "gpqa": None,
-            "mmlu": None,
+        "scores": {
+            "context_score": None,
+            "depth_score": None,
+            "modality_width_score": None,
+            "overall_profile": None,
+            "width_capacity": None,
         },
     }
 
