@@ -1,0 +1,8 @@
+Source repository:
+https://github.com/soudeepd/shootout-analysis
+
+Upstream commit:
+6eac6899525540e5462835cee75d58107caf914e
+
+These are the cleaned/raw input files published with the author's
+reproduction repository.

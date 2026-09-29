@@ -1,0 +1,13 @@
+Dataset:
+European Soccer Database
+
+Original source:
+https://www.kaggle.com/datasets/hugomathien/soccer
+
+The starting-XI paper states that its data were extracted from this dataset.
+
+This copy is a compressed mirror of the Kaggle European Soccer Database:
+https://github.com/judithagara/European-Soccer-Database
+
+License:
+Open Database License (ODbL)

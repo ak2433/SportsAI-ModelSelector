@@ -1,0 +1,27 @@
+Sources used by the reference study:
+
+Retrosheet event files:
+2020-2024
+https://www.retrosheet.org/game.htm
+
+Statcast sprint-speed data:
+2015-2024
+https://baseballsavant.mlb.com/leaderboard/sprint_speed
+
+Chadwick Register:
+https://github.com/chadwickbureau/register
+
+The current Chadwick Register splits its people index across
+people-0.csv through people-f.csv. These files were combined into
+chadwick_people.csv.gz for convenience.
+
+Important:
+The paper reports accessing Retrosheet data on August 1, 2025.
+Retrosheet may subsequently correct historical records, so this is a
+current reconstruction from the same source rather than a guaranteed
+byte-identical copy of the author's original download.
+
+Retrosheet attribution:
+The information used here was obtained free of charge from and is
+copyrighted by Retrosheet. Interested parties may contact Retrosheet
+at 20 Sunset Rd., Newark, DE 19711.
