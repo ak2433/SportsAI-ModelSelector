@@ -43,6 +43,7 @@ Readings
 - Todo: https://www.alphaxiv.org/abs/2602.13517
 - Todo: https://arxiv.org/pdf/2603.00582
 
-
+- ToDO: Which LLM Should I Use: https://arxiv.org/html/2402.01687v1
+- ToDo: Model Distillation: https://arxiv.org/abs/2305.02301
 
 

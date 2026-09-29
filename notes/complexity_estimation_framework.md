@@ -57,3 +57,28 @@ Once you have calculated your **Depth Score (1-5)** and **Width Score (1-5)**, u
 *   **High Depth (4-5) / Low Width (1-2):** Requires **Deep-Thinking / Reasoning Models** (e.g., OpenAI o1/o3, DeepSeek-R1). These tasks scale with *inference compute time*.
 *   **Low Depth (1-2) / High Width (4-5):** Requires **Massive Context Windows & High Top-1 Accuracy** (e.g., Gemini Pro, Claude 3.5 Sonnet). Benefit greatly from structured prompt engineering, clear few-shot examples, and robust system routing.
 *   **High Depth (4-5) / High Width (4-5):** Exceeds the raw capacity of a single prompt-response window. Requires **Multi-Agent Systems** where the problem space is broken down, managed by a supervisor agent, and verified via independent programmatic or LLM loops.
+
+
+
+
+### 1. Model Size Parameter Matrix
+Use this matrix to match model parameter tiers against your hardware capabilities, latency requirements, and task complexity.
+
+| Model Class | Parameter Count | Ideal Use Cases | Hardware Requirements | Trade-offs |
+| :--- | :--- | :--- | :--- | :--- |
+| **Small / Edge** | **1B – 10B** <br>*(e.g., Llama-3B, Gemma-9B)* | • Classification & tagging <br>• Simple RAG / text extraction <br>• Edge/device execution | Runs locally on consumer CPUs, smartphones, or single low-tier GPUs. | **Pros:** Near-instant latency, ultra-cheap. <br>**Cons:** Weak complex logic; struggles with long instructions. |
+| **Medium / Agentic** | **10B – 70B** <br>*(e.g., Phi-4 14B, Llama-70B)* | • Coding assistants <br>• Agentic workflows & tool use <br>• Complex multi-document analysis | Requires enterprise GPUs (e.g., A100/H100) or heavily quantized weights. | **Pros:** "Sweet spot" for enterprise; high accuracy at reasonable cost. <br>**Cons:** Higher VRAM footprint (140GB+ for unquantized 70B). |
+| **Large / Frontier** | **100B – 1T+** <br>*(e.g., GPT-4, Claude 3.5, Llama-405B)* | • Multi-step logical reasoning <br>• Creative / abstract synthesis <br>• Cross-lingual localization | Cloud-hosted only; relies on massive multi-GPU clusters. | **Pros:** Exceptional zero-shot performance and nuance. <br>**Cons:** High latency, expensive, no hosting autonomy. |
+
+***
+
+### 2. Architectural Strategy Matrix (Prompting vs. RAG vs. Fine-Tuning)
+Use this matrix to determine whether you need to expand your model's baseline knowledge pool, reshape its output behavior, or stick to raw zero-shot reasoning.
+
+| Dimension | Larger Frontier Model (Prompting) | Retrieval-Augmented Generation (RAG) | Fine-Tuning (PEFT/LoRA) |
+| :--- | :--- | :--- | :--- |
+| **Primary Goal** | General reasoning, rapid prototyping, and complex zero-shot tasks. | Accessing dynamic, factual, or proprietary data without hallucination. | Changing model behavior, tone, formatting, or teaching a narrow niche skill. |
+| **Data Recency** | Static (cut off at the model's training date). | **Dynamic** (updates in real-time as your external database updates). | Static (requires a new training run to update knowledge). |
+| **Hallucination Control** | Moderate (dependent on prompt constraints). | **High** (grounded explicitly in retrieved source documents). | Low (can actually increase hallucinations if forced to memorize facts). |
+| **Implementation Cost** | Low (Pay-per-token API costs; zero upfront infrastructure). | Moderate (Vector database setup, embedding pipelines, chunking logic). | High (Requires curated training data, compute GPU time, and engineering expertise). |
+| **Inference Latency** | High (Especially with long, multi-shot system prompts). | Moderate-High (Adds a vector search step before the LLM generation). | **Low** (Allows you to use a smaller parameter base model like a 7B or 8B). |
