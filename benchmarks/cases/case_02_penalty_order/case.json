@@ -1,0 +1,26 @@
+{
+  "case_id": "case_02_penalty_order",
+  "sport": "football",
+  "title": "Real Madrid penalty shootout order optimization",
+  "task_type": "sequential_decision_optimization",
+  "problem": "Given the five Real Madrid penalty takers available in the March 2025 Champions League shootout against Atletico Madrid and historical penalty data, determine the ordering that maximizes modeled shootout win probability.",
+  "historical_context": "The reference study fits a Bayesian hierarchical penalty-shootout model and simulates alternative orders for the designated takers.",
+  "reference_answer": [
+    "Jude Bellingham",
+    "Antonio Rudiger",
+    "Lucas Vazquez",
+    "Kylian Mbappe",
+    "Federico Valverde"
+  ],
+  "actual_order": [
+    "Kylian Mbappe",
+    "Jude Bellingham",
+    "Federico Valverde",
+    "Lucas Vazquez",
+    "Antonio Rudiger"
+  ],
+  "data_source": "Cleaned match-level and kick-level football penalty data supplied with the author's public reproduction repository.",
+  "code_and_data": "https://github.com/soudeepd/shootout-analysis",
+  "reference_source": "https://doi.org/10.1177/22150218261444633",
+  "benchmark_note": "The recommended order is a model-derived decision-support result, not evidence that the counterfactual order would certainly have produced a different match result."
+}

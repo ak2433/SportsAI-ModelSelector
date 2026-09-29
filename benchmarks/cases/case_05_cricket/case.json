@@ -1,0 +1,32 @@
+{
+  "case_id": "case_05_cricket",
+  "sport": "cricket",
+  "title": "Mumbai Indians in-game batting-order optimization",
+  "task_type": "in_game_decision_optimization",
+  "problem": "At 148/1 with 73 runs required from 44 legal balls against Kolkata Knight Riders on March 29, 2026, determine the optimal order for Mumbai Indians' four remaining candidate batsmen.",
+  "historical_context": "The reference study builds phase-specific player profiles from IPL ball-by-ball history and evaluates all feasible batting orders using Monte Carlo simulation.",
+  "fixed_non_striker": "Ryan Rickelton",
+  "candidate_batsmen": [
+    "Suryakumar Yadav",
+    "Tilak Varma",
+    "Hardik Pandya",
+    "Naman Dhir"
+  ],
+  "reference_answer": [
+    "Suryakumar Yadav",
+    "Naman Dhir",
+    "Tilak Varma",
+    "Hardik Pandya"
+  ],
+  "actual_order": [
+    "Suryakumar Yadav",
+    "Tilak Varma",
+    "Hardik Pandya",
+    "Naman Dhir"
+  ],
+  "actual_win_probability": 0.524,
+  "optimized_win_probability": 0.565,
+  "data_source": "1,161 IPL matches from 2008 through 2025, sourced from Cricsheet ball-by-ball records through the yorkr R package.",
+  "reference_source": "https://arxiv.org/abs/2604.13861",
+  "benchmark_note": "The reference study excludes the target 2026 matches from historical profile construction to avoid look-ahead bias."
+}
