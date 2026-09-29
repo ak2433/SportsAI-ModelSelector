@@ -44,6 +44,32 @@ Readings
 - Todo: https://arxiv.org/pdf/2603.00582
 
 - ToDO: Which LLM Should I Use: https://arxiv.org/html/2402.01687v1
+  User study of which model fits which task. Evaluation design later, not a scorer.
 - ToDo: Model Distillation: https://arxiv.org/abs/2305.02301
+  Distilling Step-by-Step. Small models can absorb a larger model's reasoning,
+  so a 7B cutoff is a weak feature.
+
+Research CLI plan (not implemented): .cursor/plans/optimal_open_llm_cli.plan.md
+
+Routing and cost
+- RouterBench: https://arxiv.org/abs/2403.12031
+- RouteLLM: https://arxiv.org/abs/2406.18665
+- FrugalGPT: https://arxiv.org/abs/2305.05176
+- AutoMix: https://arxiv.org/abs/2310.12963
+- Hybrid LLM: https://arxiv.org/abs/2404.14618
+- LLM-Blender: https://arxiv.org/abs/2306.02561
+- AdaptiveLLM: https://arxiv.org/abs/2506.10525
+- Complexity-class to model tier: https://arxiv.org/pdf/2312.11511
+
+Model measurement
+- HELM: https://arxiv.org/abs/2211.09110
+- FLASK: https://arxiv.org/abs/2307.10928
+- Chatbot Arena: https://arxiv.org/abs/2403.04132
+- Chinchilla: https://arxiv.org/abs/2203.15556
+- Illusion of Thinking: https://arxiv.org/abs/2506.06941
+
+Task measurement
+- Tree of Thoughts: https://arxiv.org/abs/2305.10601
+- Wood 1986, Campbell 1988 (task complexity)
 
 

@@ -1,3 +1,10 @@
+"""Metadata prior for model depth and width.
+
+Thresholds and keyword flags are an uncalibrated baseline, not a fitness
+measure. The replacement (rationales, active-parameter cost, skill vector)
+is specified in .cursor/plans/optimal_open_llm_cli.plan.md and is not built here.
+"""
+
 LINEAR_CHAIN_PARAM_BILLIONS = 7
 INSTRUCT_PARAM_BILLIONS = 1
 LINEAR_CHAIN_MAX_TOKENS = 8_000
