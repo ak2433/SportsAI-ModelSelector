@@ -1,0 +1,42 @@
+[
+  {
+    "case_id": "case_01_debruyne",
+    "sport": "football",
+    "title": "Replacing Kevin De Bruyne",
+    "task_type": "player_similarity_and_recruitment",
+    "question": "Using historical player-performance data available before Manchester City's 2025/26 recruitment decision, identify the player who best matches peak Kevin De Bruyne's statistical profile.",
+    "status": "source_identified"
+  },
+  {
+    "case_id": "case_02_penalty_order",
+    "sport": "football",
+    "title": "Real Madrid penalty shootout order",
+    "task_type": "sequential_decision_optimization",
+    "question": "Using historical penalty-shootout data, determine the optimal penalty-taking order for Real Madrid's available shooters against Atletico Madrid.",
+    "status": "source_identified"
+  },
+  {
+    "case_id": "case_03_starting_xi",
+    "sport": "football",
+    "title": "Premier League starting XI optimization",
+    "task_type": "lineup_optimization",
+    "question": "Using historical match and player data, select the starting XI that maximizes the team's modeled probability of winning against the specified opponent.",
+    "status": "source_identified"
+  },
+  {
+    "case_id": "case_04_phillies",
+    "sport": "baseball",
+    "title": "2024 Philadelphia Phillies batting order",
+    "task_type": "sequence_optimization",
+    "question": "Using the supplied 2024 Phillies player data, determine the batting order expected to maximize offensive output while keeping the same nine players.",
+    "status": "source_identified"
+  },
+  {
+    "case_id": "case_05_cricket",
+    "sport": "cricket",
+    "title": "Mumbai Indians in-game batting order",
+    "task_type": "in_game_decision_optimization",
+    "question": "Using historical IPL data and the supplied match state, determine the optimal remaining Mumbai Indians batting order.",
+    "status": "source_identified"
+  }
+]
