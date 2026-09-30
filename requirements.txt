@@ -1,5 +1,4 @@
 # Runtime dependencies for the research CLI.
-# huggingface-hub: catalog refresh. ollama: reserved for a later local latency check.
+# huggingface-hub: catalog refresh.
 
-ollama
 huggingface-hub

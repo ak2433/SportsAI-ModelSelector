@@ -1,6 +1,8 @@
 """Hugging Face metadata cards. Downloads configs and cards, not weights.
 
-Reasoning and tool flags are keyword matches. Scoring them is catalog/score.py.
+Each card JSON keeps architecture (parameters_total, parameters_active),
+context max_tokens, modality flags, and reasoning keywords.
+Does not add width ratings or depth/width scores.
 """
 
 from __future__ import annotations
@@ -654,12 +656,6 @@ def model_info_to_document(info: ModelInfo) -> dict:
 
         "reasoning": {
             "reasoning_mode": reasoning,
-
-            # Keep your original field if this is part
-            # of your existing schema.
-            "thinking_tokens": reasoning,
-
-            # New: preserve exactly why it was detected.
             "reasoning_keywords": reasoning_keywords_found,
         },
 
@@ -706,11 +702,6 @@ def model_info_to_document(info: ModelInfo) -> dict:
             "function_calling": tools,
             "tool_use": tools,
         },
-
-        "scores": {
-            "depth_score": None,
-            "width_capacity": None,
-        },
     }
 
 
@@ -744,14 +735,3 @@ def list_catalog_documents(
         except Exception:
             continue
     return documents
-
-
-if __name__ == "__main__":
-    documents = list_catalog_documents(limit=5)
-
-    print(
-        json.dumps(
-            documents,
-            indent=2,
-        )
-    )

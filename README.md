@@ -17,7 +17,7 @@ The current scores are an **uncalibrated metadata prior** (parameter thresholds,
 | **Profile a task** | Interactive questionnaire: depth, width, input types, latency. |
 | **Recommend** | JSON with an architecture hint and up to three Hugging Face model IDs ranked for fit and, when latency is high, smaller size. |
 
-`recommend --task` free-text profiling is not implemented. Leaderboard columns (`mmlu`, `gpqa`, `swe_bench`) exist on the SQLite row and stay empty.
+Leaderboard columns (`mmlu`, `gpqa`, `swe_bench`) exist on the SQLite row and stay empty.
 
 ---
 

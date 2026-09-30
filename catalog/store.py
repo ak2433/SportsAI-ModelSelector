@@ -1,15 +1,13 @@
 """SQLite catalog for model cards.
 
-Python code uses a nested JSON document (architecture, reasoning, modalities, ...).
-SQLite cannot store nested objects, so this module flattens that document into one
-row per model on write, and rebuilds the nested shape on read.
+Stores the Hub fetch card as nested JSON rebuilt on read: architecture
+(parameters_total, parameters_active, type), reasoning flags/keywords,
+modalities, context.max_tokens, agentic flags, and optional benchmarks.
 
-mmlu, gpqa, and swe_bench are reserved for a later skill vector and stay null.
-
-Run this file directly to insert a sample Qwen card and print it back:
-    python -m catalog.store
+Does not store width ratings or depth/width capacity scores.
 """
 
+import json
 import sqlite3
 from pathlib import Path
 
@@ -32,8 +30,7 @@ CREATE TABLE IF NOT EXISTS models (
   architecture_type TEXT,
   -- reasoning
   reasoning_mode INTEGER,
-  thinking_tokens INTEGER,
-  depth_score INTEGER,
+  reasoning_keywords TEXT,
   -- modalities (prefixed so `text` is not a confusing column name)
   modality_text INTEGER,
   modality_image INTEGER,
@@ -41,22 +38,15 @@ CREATE TABLE IF NOT EXISTS models (
   modality_video INTEGER,
   modality_code INTEGER,
   modality_tools INTEGER,
-  modality_width_score INTEGER,
   -- context
   max_tokens INTEGER,
-  context_score INTEGER,
   -- agentic
   function_calling INTEGER,
   tool_use INTEGER,
-  agent_score INTEGER,
   -- benchmarks (NULL means "we do not have this number yet")
   swe_bench REAL,
   gpqa REAL,
-  mmlu REAL,
-  -- derived_scores
-  depth_capacity INTEGER,
-  width_capacity INTEGER,
-  overall_profile TEXT
+  mmlu REAL
 );
 """
 
@@ -68,26 +58,33 @@ _COLUMNS = (
     "parameters_active",
     "architecture_type",
     "reasoning_mode",
-    "thinking_tokens",
-    "depth_score",
+    "reasoning_keywords",
     "modality_text",
     "modality_image",
     "modality_audio",
     "modality_video",
     "modality_code",
     "modality_tools",
-    "modality_width_score",
     "max_tokens",
-    "context_score",
     "function_calling",
     "tool_use",
-    "agent_score",
     "swe_bench",
     "gpqa",
     "mmlu",
-    "depth_capacity",
-    "width_capacity",
-    "overall_profile",
+)
+
+# Older catalogs stored prior scores, or lacked reasoning_keywords; rebuild those.
+_LEGACY_SCORE_COLUMNS = frozenset(
+    {
+        "depth_score",
+        "modality_width_score",
+        "context_score",
+        "agent_score",
+        "depth_capacity",
+        "width_capacity",
+        "overall_profile",
+        "thinking_tokens",
+    }
 )
 
 
@@ -121,8 +118,8 @@ def _int_to_bool(value: int | None) -> bool | None:
 def document_to_row(doc: dict) -> dict:
     """Flatten the nested JSON document into a one-level dict of SQL columns.
 
-    .get(key) or {} means a missing section becomes an empty dict so we can
-    still look up fields without crashing; those fields then store as NULL.
+    Keeps Hub metadata (params, context, modalities, …). Score fields such as
+    depth_score / modality_width_score / *_capacity are ignored if present.
     """
     architecture = doc.get("architecture") or {}
     reasoning = doc.get("reasoning") or {}
@@ -130,7 +127,7 @@ def document_to_row(doc: dict) -> dict:
     context = doc.get("context") or {}
     agentic = doc.get("agentic") or {}
     benchmarks = doc.get("benchmarks") or {}
-    derived = doc.get("derived_scores") or {}
+    keywords = reasoning.get("reasoning_keywords")
     return {
         "model": doc["model"],
         "family": architecture.get("family"),
@@ -138,36 +135,39 @@ def document_to_row(doc: dict) -> dict:
         "parameters_active": architecture.get("parameters_active"),
         "architecture_type": architecture.get("architecture_type"),
         "reasoning_mode": _bool_to_int(reasoning.get("reasoning_mode")),
-        "thinking_tokens": _bool_to_int(reasoning.get("thinking_tokens")),
-        "depth_score": reasoning.get("depth_score"),
+        "reasoning_keywords": (
+            json.dumps(keywords) if keywords is not None else None
+        ),
         "modality_text": _bool_to_int(modalities.get("text")),
         "modality_image": _bool_to_int(modalities.get("image")),
         "modality_audio": _bool_to_int(modalities.get("audio")),
         "modality_video": _bool_to_int(modalities.get("video")),
         "modality_code": _bool_to_int(modalities.get("code")),
         "modality_tools": _bool_to_int(modalities.get("tools")),
-        "modality_width_score": modalities.get("modality_width_score"),
         "max_tokens": context.get("max_tokens"),
-        "context_score": context.get("context_score"),
         "function_calling": _bool_to_int(agentic.get("function_calling")),
         "tool_use": _bool_to_int(agentic.get("tool_use")),
-        "agent_score": agentic.get("agent_score"),
         "swe_bench": benchmarks.get("swe_bench"),
         "gpqa": benchmarks.get("gpqa"),
         "mmlu": benchmarks.get("mmlu"),
-        "depth_capacity": derived.get("depth_capacity"),
-        "width_capacity": derived.get("width_capacity"),
-        "overall_profile": derived.get("overall_profile"),
     }
 
 
 def row_to_document(row: sqlite3.Row | dict) -> dict:
     """Rebuild the nested JSON document from a flat database row.
 
-    This is the inverse of document_to_row, so callers never have to think
-    about column names like modality_text.
+    Same shape as catalog/fetch.py cards: params, context, modalities, etc.
+    No width rating or depth/width scores.
     """
     data = dict(row)
+    keywords_raw = data.get("reasoning_keywords")
+    if keywords_raw:
+        try:
+            keywords = json.loads(keywords_raw)
+        except (TypeError, json.JSONDecodeError):
+            keywords = []
+    else:
+        keywords = []
     return {
         "model": data["model"],
         "architecture": {
@@ -178,8 +178,7 @@ def row_to_document(row: sqlite3.Row | dict) -> dict:
         },
         "reasoning": {
             "reasoning_mode": _int_to_bool(data["reasoning_mode"]),
-            "thinking_tokens": _int_to_bool(data["thinking_tokens"]),
-            "depth_score": data["depth_score"],
+            "reasoning_keywords": keywords,
         },
         "modalities": {
             "text": _int_to_bool(data["modality_text"]),
@@ -188,26 +187,18 @@ def row_to_document(row: sqlite3.Row | dict) -> dict:
             "video": _int_to_bool(data["modality_video"]),
             "code": _int_to_bool(data["modality_code"]),
             "tools": _int_to_bool(data["modality_tools"]),
-            "modality_width_score": data["modality_width_score"],
         },
         "context": {
             "max_tokens": data["max_tokens"],
-            "context_score": data["context_score"],
         },
         "agentic": {
             "function_calling": _int_to_bool(data["function_calling"]),
             "tool_use": _int_to_bool(data["tool_use"]),
-            "agent_score": data["agent_score"],
         },
         "benchmarks": {
             "swe_bench": data["swe_bench"],
             "gpqa": data["gpqa"],
             "mmlu": data["mmlu"],
-        },
-        "derived_scores": {
-            "depth_capacity": data["depth_capacity"],
-            "width_capacity": data["width_capacity"],
-            "overall_profile": data["overall_profile"],
         },
     }
 
@@ -225,10 +216,15 @@ def init_db(path: str | Path = DEFAULT_DB_PATH) -> sqlite3.Connection:
     conn.row_factory = sqlite3.Row
     # SQLite ignores foreign keys unless this pragma is on (kept for later tables).
     conn.execute("PRAGMA foreign_keys = ON")
-    # PRAGMA table_info lists current columns. An old catalog used `id` + a
-    # separate scores table; drop those so this schema can be created cleanly.
+    # PRAGMA table_info lists current columns. Rebuild when the catalog still
+    # has legacy score columns or an older primary-key layout.
     existing = {row[1] for row in conn.execute("PRAGMA table_info(models)")}
-    if existing and "model" not in existing:
+    needs_rebuild = existing and (
+        "model" not in existing
+        or existing & _LEGACY_SCORE_COLUMNS
+        or "reasoning_keywords" not in existing
+    )
+    if needs_rebuild:
         conn.executescript("DROP TABLE IF EXISTS scores; DROP TABLE IF EXISTS models;")
     conn.executescript(SCHEMA)
     conn.commit()  # without commit, CREATE TABLE may not stick
@@ -273,56 +269,3 @@ def list_models(conn: sqlite3.Connection) -> list[dict]:
     """Load every model in the catalog as nested documents."""
     cur = conn.execute("SELECT * FROM models ORDER BY model")
     return [row_to_document(row) for row in cur.fetchall()]
-
-
-if __name__ == "__main__":
-    # This block runs only when you execute `python -m catalog.store`.
-    # It is a smoke test: write the sample card, read it back, print JSON.
-    import json
-
-    example = {
-        "model": "Qwen/Qwen3.8",
-        "architecture": {
-            "family": "Qwen",
-            "parameters_total": "27B",
-            "parameters_active": None,
-            "architecture_type": "dense",
-        },
-        "reasoning": {
-            "reasoning_mode": True,
-            "thinking_tokens": True,
-            "depth_score": 5,
-        },
-        "modalities": {
-            "text": True,
-            "image": True,
-            "audio": False,
-            "video": False,
-            "code": True,
-            "tools": True,
-            "modality_width_score": 4,
-        },
-        "context": {
-            "max_tokens": 128000,
-            "context_score": 4,
-        },
-        "agentic": {
-            "function_calling": True,
-            "tool_use": True,
-            "agent_score": 4,
-        },
-        "benchmarks": {
-            "swe_bench": 0.65,
-            "gpqa": None,
-            "mmlu": None,
-        },
-        "derived_scores": {
-            "depth_capacity": 5,
-            "width_capacity": 4,
-            "overall_profile": "deep_generalist",
-        },
-    }
-    conn = init_db()
-    upsert_model(conn, example)
-    print(json.dumps(get_model(conn, "Qwen/Qwen3.8"), indent=2))
-    conn.close()
