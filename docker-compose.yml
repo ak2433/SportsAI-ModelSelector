@@ -8,7 +8,7 @@ services:
       - .:/app
     environment:
       - PYTHONUNBUFFERED=1
-    # Override for interactive demos, e.g.:
-    # docker compose run --rm model-selector python main.py --task "Who won the Super Bowl?"
+    # Interactive recommend:
+    # docker compose run --rm -it model-selector python main.py recommend
     stdin_open: true
     tty: true

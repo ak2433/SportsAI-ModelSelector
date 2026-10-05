@@ -1,5 +1,5 @@
-# Runtime dependencies for SportsAI-ModelSelector
-# Add packages here as the project grows (e.g. openai, pydantic, fastapi)
+# Runtime dependencies for the research CLI.
+# huggingface-hub: catalog refresh. ollama: reserved for a later local latency check.
 
 ollama
 huggingface-hub

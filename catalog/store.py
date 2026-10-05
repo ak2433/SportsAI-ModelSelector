@@ -4,6 +4,8 @@ Python code uses a nested JSON document (architecture, reasoning, modalities, ..
 SQLite cannot store nested objects, so this module flattens that document into one
 row per model on write, and rebuilds the nested shape on read.
 
+mmlu, gpqa, and swe_bench are reserved for a later skill vector and stay null.
+
 Run this file directly to insert a sample Qwen card and print it back:
     python -m catalog.store
 """
@@ -265,6 +267,12 @@ def get_model(conn: sqlite3.Connection, model: str) -> dict | None:
     cur = conn.execute("SELECT * FROM models WHERE model = ?", (model,))
     row = cur.fetchone()
     return row_to_document(row) if row else None
+
+
+def list_models(conn: sqlite3.Connection) -> list[dict]:
+    """Load every model in the catalog as nested documents."""
+    cur = conn.execute("SELECT * FROM models ORDER BY model")
+    return [row_to_document(row) for row in cur.fetchall()]
 
 
 if __name__ == "__main__":

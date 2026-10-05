@@ -1,6 +1,6 @@
 # Framework for Estimating Task Complexity (Width & Depth)
 
-This framework provides a repeatable, structured scoring system to estimate the **Width** (capability breadth) and **Depth** (sequential reasoning length) of a task before deploying it to a Large Language Model (LLM).
+This is the task-side hypothesis for the research CLI: estimate **Width** (capability breadth) and **Depth** (sequential reasoning length) before choosing an open-weight model. Model-side scores in `catalog/score.py` are a separate metadata prior and do not use the same units until that is tested. The CLI work that still has to be built is in `.cursor/plans/optimal_open_llm_cli.plan.md`.
 
 ---
 

@@ -1,3 +1,8 @@
+"""Hugging Face metadata cards. Downloads configs and cards, not weights.
+
+Reasoning and tool flags are keyword matches. Scoring them is catalog/score.py.
+"""
+
 from __future__ import annotations
 
 import json
@@ -732,10 +737,13 @@ def list_catalog_documents(
             fetch_config=True,
         )
 
-    return [
-        model_info_to_document(info)
-        for info in models
-    ]
+    documents: list[dict] = []
+    for info in models:
+        try:
+            documents.append(model_info_to_document(info))
+        except Exception:
+            continue
+    return documents
 
 
 if __name__ == "__main__":
