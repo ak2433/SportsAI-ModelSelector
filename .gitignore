@@ -18,3 +18,13 @@ Thumbs.db
 *.log
 
 data/*.db
+
+# Sports benchmark local/generated files
+benchmarks/data/*.db
+benchmarks/data/*.db-*
+benchmarks/results/
+benchmarks/external_data/
+benchmarks/runtime_data/
+benchmarks/evaluator_private/
+benchmarks/upgrade_backups/
+**/__pycache__/

@@ -1,0 +1,19 @@
+{
+  "case_id": "case_02_penalty_order",
+  "kind": "single_case",
+  "evaluator": "auto",
+  "reference_answer": [
+    "Jude Bellingham",
+    "Antonio Rudiger",
+    "Lucas Vazquez",
+    "Kylian Mbappe",
+    "Federico Valverde"
+  ],
+  "actual_order": [
+    "Kylian Mbappe",
+    "Jude Bellingham",
+    "Federico Valverde",
+    "Lucas Vazquez",
+    "Antonio Rudiger"
+  ]
+}

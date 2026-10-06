@@ -1,0 +1,13 @@
+{
+  "case_id": "case_01_debruyne",
+  "sport": "football",
+  "title": "Finding a statistical replacement for Kevin De Bruyne",
+  "task_type": "player_similarity_and_recruitment",
+  "problem": "Using historical performance data, identify which 2024/25 player in Europe's top five leagues has the statistical profile most similar to peak Kevin De Bruyne.",
+  "historical_context": "Manchester City's publicly described recruitment process compressed 43 metrics into seven dimensions. Martin Angelov independently reconstructed this idea using eight seasons of player data and PCA.",
+  "method_used_in_reference": "43 standardized performance metrics compressed into seven principal components, followed by distance from a pooled peak-De-Bruyne profile.",
+  "data_source": "Opta event data aggregated to season-level statistics, covering Europe's top five leagues from 2017/18 through 2024/25.",
+  "data_availability_note": "The reconstruction article describes the data and variables but does not provide the underlying Opta dataset. This is therefore a candidate case unless equivalent licensed or public data can be obtained.",
+  "reference_source": "https://www.datadealsfc.com/p/how-manchester-city-used-43-metrics",
+  "benchmark_note": "This is a public reconstruction of the type of analysis described by Manchester City, not Manchester City's proprietary model."
+}

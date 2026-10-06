@@ -1,0 +1,7 @@
+{
+  "case_id": "case_03_starting_xi",
+  "kind": "single_case",
+  "evaluator": "auto",
+  "actual_win_probability": 0.27,
+  "optimized_win_probability": 0.368
+}

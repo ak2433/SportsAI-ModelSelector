@@ -1,0 +1,13 @@
+{
+  "case_id": "case_03_starting_xi",
+  "sport": "football",
+  "title": "Tottenham starting-lineup optimization against Arsenal",
+  "task_type": "lineup_optimization",
+  "problem": "Using historical player strengths, opponent characteristics, player combinations, and match context, determine changes to Tottenham's starting lineup that maximize modeled win probability against Arsenal on November 8, 2015.",
+  "historical_context": "The study uses eight seasons of English Premier League data and a two-stage LASSO multinomial-regression plus GRASP optimization procedure.",
+  "reference_answer_summary": "For Tottenham in the November 2015 match, the model recommends including Ben Davies and Kieran Trippier in defense and replacing Dele Alli with Heung-Min Son. The full optimized XI is presented in Figure 4 of the paper.",
+  "data_source": "European Soccer Database, including historical match lineups and FIFA/SoFIFA player attributes.",
+  "public_data": "https://www.kaggle.com/hugomathien/soccer",
+  "reference_source": "https://doi.org/10.1016/j.iimb.2026.100642",
+  "benchmark_note": "The exact full optimized XI should be extracted from Figure 4 before this case is used for exact-match evaluation."
+}

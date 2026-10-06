@@ -1,0 +1,19 @@
+Historical source:
+Cricsheet IPL ball-by-ball JSON
+https://cricsheet.org/downloads/
+
+Historical cutoff:
+2008 through 2025
+
+Reference-study repository:
+https://github.com/tvganesh/T20-MDP-optimisation
+
+The reference study reports using 1,161 IPL matches from 2008-2025.
+
+The current Cricsheet archive contains 1,169 IPL matches dated through
+December 31, 2025. Therefore, ipl_2008_2025_json.zip is a reconstruction
+from the same public source and date range, but is NOT claimed to be the
+exact 1,161-match snapshot used by the author.
+
+The individual 2026 case-study CSV files were copied directly from the
+author's reference repository.

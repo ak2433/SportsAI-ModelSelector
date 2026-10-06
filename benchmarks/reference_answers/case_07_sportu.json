@@ -1,0 +1,11 @@
+{
+  "case_id": "case_07_sportu",
+  "kind": "external_dataset",
+  "evaluator": "sportu_hard_mc",
+  "source_path": "benchmarks/evaluator_private/case_07_sportu_reference.jsonl",
+  "id_field": "id",
+  "answer_field": "answer",
+  "difficulty_field": "difficulty level",
+  "difficulty_value": "hard",
+  "notes": "Evaluator reads a normalized private reference with one stable ID per QA row. Upstream SPORTU reuses each video id across multiple questions, so media_id is retained separately for video lookup."
+}

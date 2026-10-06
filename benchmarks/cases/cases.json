@@ -1,0 +1,157 @@
+[
+  {
+    "case_id": "case_01_debruyne",
+    "sport": "football",
+    "title": "Finding a statistical replacement for Kevin De Bruyne",
+    "task_type": "player_similarity_and_recruitment",
+    "problem": "Using historical performance data, identify which 2024/25 player in Europe's top five leagues has the statistical profile most similar to peak Kevin De Bruyne.",
+    "historical_context": "Manchester City's publicly described recruitment process compressed 43 metrics into seven dimensions. Martin Angelov independently reconstructed this idea using eight seasons of player data and PCA.",
+    "method_used_in_reference": "43 standardized performance metrics compressed into seven principal components, followed by distance from a pooled peak-De-Bruyne profile.",
+    "data_source": "Opta event data aggregated to season-level statistics, covering Europe's top five leagues from 2017/18 through 2024/25.",
+    "data_availability_note": "The reconstruction article describes the data and variables but does not provide the underlying Opta dataset. This is therefore a candidate case unless equivalent licensed or public data can be obtained.",
+    "reference_source": "https://www.datadealsfc.com/p/how-manchester-city-used-43-metrics",
+    "benchmark_note": "This is a public reconstruction of the type of analysis described by Manchester City, not Manchester City's proprietary model."
+  },
+  {
+    "case_id": "case_02_penalty_order",
+    "sport": "football",
+    "title": "Real Madrid penalty shootout order optimization",
+    "task_type": "sequential_decision_optimization",
+    "problem": "Given the five Real Madrid penalty takers available in the March 2025 Champions League shootout against Atletico Madrid and historical penalty data, determine the ordering that maximizes modeled shootout win probability.",
+    "historical_context": "The reference study fits a Bayesian hierarchical penalty-shootout model and simulates alternative orders for the designated takers.",
+    "data_source": "Cleaned match-level and kick-level football penalty data supplied with the author's public reproduction repository.",
+    "code_and_data": "https://github.com/soudeepd/shootout-analysis",
+    "reference_source": "https://doi.org/10.1177/22150218261444633",
+    "benchmark_note": "The recommended order is a model-derived decision-support result, not evidence that the counterfactual order would certainly have produced a different match result."
+  },
+  {
+    "case_id": "case_03_starting_xi",
+    "sport": "football",
+    "title": "Tottenham starting-lineup optimization against Arsenal",
+    "task_type": "lineup_optimization",
+    "problem": "Using historical player strengths, opponent characteristics, player combinations, and match context, determine changes to Tottenham's starting lineup that maximize modeled win probability against Arsenal on November 8, 2015.",
+    "historical_context": "The study uses eight seasons of English Premier League data and a two-stage LASSO multinomial-regression plus GRASP optimization procedure.",
+    "reference_answer_summary": "For Tottenham in the November 2015 match, the model recommends including Ben Davies and Kieran Trippier in defense and replacing Dele Alli with Heung-Min Son. The full optimized XI is presented in Figure 4 of the paper.",
+    "data_source": "European Soccer Database, including historical match lineups and FIFA/SoFIFA player attributes.",
+    "public_data": "https://www.kaggle.com/hugomathien/soccer",
+    "reference_source": "https://doi.org/10.1016/j.iimb.2026.100642",
+    "benchmark_note": "The exact full optimized XI should be extracted from Figure 4 before this case is used for exact-match evaluation."
+  },
+  {
+    "case_id": "case_04_phillies",
+    "sport": "baseball",
+    "title": "2024 Philadelphia Phillies batting-order optimization",
+    "task_type": "sequence_optimization",
+    "problem": "Holding the same nine Phillies players fixed, determine the batting order that maximizes simulated runs per game using historical player event probabilities and baserunning behavior.",
+    "historical_context": "The reference study uses an empirical Monte Carlo baseball simulator and applies a lineup-search heuristic to the 2024 Philadelphia Phillies.",
+    "baseline_order": [
+      "Kyle Schwarber",
+      "Trea Turner",
+      "Bryce Harper",
+      "Alec Bohm",
+      "J. T. Realmuto",
+      "Brandon Marsh",
+      "Nick Castellanos",
+      "Bryson Stott",
+      "Johan Rojas"
+    ],
+    "baseline_runs_per_game": 5.102,
+    "data_source": "Retrosheet play-by-play data plus Statcast sprint-speed information used to construct player event probabilities and baserunning transition probabilities.",
+    "reference_source": "https://doi.org/10.1177/22150218251410737",
+    "benchmark_note": "The study evaluates the final compared lineups with 100,000 simulated games per lineup."
+  },
+  {
+    "case_id": "case_05_cricket",
+    "sport": "cricket",
+    "title": "Mumbai Indians in-game batting-order optimization",
+    "task_type": "in_game_decision_optimization",
+    "problem": "At 148/1 with 73 runs required from 44 legal balls against Kolkata Knight Riders on March 29, 2026, determine the optimal order for Mumbai Indians' four remaining candidate batsmen.",
+    "historical_context": "The reference study builds phase-specific player profiles from IPL ball-by-ball history and evaluates all feasible batting orders using Monte Carlo simulation.",
+    "fixed_non_striker": "Ryan Rickelton",
+    "candidate_batsmen": [
+      "Suryakumar Yadav",
+      "Tilak Varma",
+      "Hardik Pandya",
+      "Naman Dhir"
+    ],
+    "data_source": "1,161 IPL matches from 2008 through 2025, sourced from Cricsheet ball-by-ball records through the yorkr R package.",
+    "reference_source": "https://arxiv.org/abs/2604.13861",
+    "benchmark_note": "The reference study excludes the target 2026 matches from historical profile construction to avoid look-ahead bias."
+  },
+  {
+    "id": "case_06_sportreason",
+    "title": "SPORTREASON multi-evidence numerical sports QA",
+    "task_type": "retrieval_augmented_numerical_reasoning",
+    "problem": "Answer human-verified numerical sports questions by retrieving and aggregating evidence distributed across Wikipedia text passages, tables, and infoboxes.",
+    "historical_context": "SPORTREASON was published at EMNLP 2025 as a benchmark for retrieval-augmented numerical sports reasoning. It contains 3,000 human-verified question-answer pairs and reports a roughly 200,000-item evidence corpus spanning text, tables, and infoboxes.",
+    "benchmark_scope": {
+      "questions": 3000,
+      "reported_corpus_items": 200000,
+      "reasoning_settings": [
+        "single_table",
+        "single_table_plus_text",
+        "multi_table",
+        "multi_table_plus_text",
+        "multi_text"
+      ],
+      "default_mode": "oracle_evidence_reasoning",
+      "retrieval_mode": "enabled only if an exact/model-safe corpus snapshot is available locally"
+    },
+    "model_input_policy": {
+      "question_visible": true,
+      "answer_visible": false,
+      "gold_evidence_ids_visible": false,
+      "gold_evidence_labels_visible": false,
+      "retrieval_corpus_access": "not assumed available: the paper reports a ~200K-item corpus, but the official repository currently exposes the 3,000-QA dataset and processing code rather than a directly packaged complete corpus snapshot",
+      "oracle_evidence_mode": "default supported mode: expose only the gold evidence contents needed for the question, with answers and evidence rationales/labels removed"
+    },
+    "evaluation": {
+      "primary_metric": "exact_match",
+      "retrieval_metrics": [
+        "recall_at_30",
+        "ndcg_at_30"
+      ],
+      "supports_batch_evaluation": true
+    },
+    "data_source": "Official SPORTREASON repository maintained by the paper authors.",
+    "public_data": "https://github.com/kaiyuef/SportReason",
+    "reference_source": "https://aclanthology.org/2025.emnlp-main.34/",
+    "data_availability_note": "The official repository exposes all 3,000 QA rows and gold evidence. In the current pinned public snapshot, 600 answers are stored in the top-level answers field and 2,400 generated answers are stored in meta.answer; preparation normalizes all 3,000 into an evaluator-private reference. The paper reports an approximately 200,000-item retrieval corpus, but a complete directly packaged corpus snapshot was not found, so end-to-end retrieval remains gated while oracle-evidence reasoning is fully supported.",
+    "benchmark_note": "The harness keeps answer fields and evaluator-only gold labels outside all model-visible interfaces. Oracle-evidence mode exposes evidence content but strips answer fields and human evidence rationales. Full retrieval scoring is activated only when a corpus snapshot is explicitly available."
+  },
+  {
+    "id": "case_07_sportu",
+    "title": "SPORTU hard video rule reasoning",
+    "task_type": "multimodal_video_rule_reasoning",
+    "problem": "Given a slow-motion sports video and a multiple-choice question, identify the relevant rule violation, foul, technical error, or other hard rule-based outcome.",
+    "historical_context": "SPORTU was published at ICLR 2025 as a multimodal sports-understanding benchmark. SPORTU-video contains 1,701 slow-motion clips across seven sports and 12,048 QA pairs. This project uses the hard multiple-choice subset to isolate video perception plus sport-rule reasoning.",
+    "benchmark_scope": {
+      "video_clips": 1701,
+      "total_video_qa_pairs": 12048,
+      "multiple_choice_pairs": 10973,
+      "open_ended_pairs": 1075,
+      "selected_subset": "hard multiple-choice video questions",
+      "reported_sports_count": 7,
+      "sport_labels": "derived dynamically from the official annotation IDs; this avoids hard-coding labels if the public release differs from the paper wording"
+    },
+    "model_input_policy": {
+      "video_visible": true,
+      "question_visible": true,
+      "options_visible": true,
+      "answer_visible": false,
+      "human_explanation_visible": false
+    },
+    "evaluation": {
+      "primary_metric": "multiple_choice_accuracy",
+      "secondary_metrics": [
+        "accuracy_by_sport"
+      ],
+      "supports_batch_evaluation": true
+    },
+    "data_source": "Official SPORTU GitHub repository for annotations; videos are distributed by the authors through their linked Google Drive folder.",
+    "public_data": "https://github.com/chili-lab/SPORTU",
+    "reference_source": "https://openreview.net/forum?id=x1yOHtFfDh",
+    "data_availability_note": "Question/answer JSON is public in the authors' repository and the repository links the video media on Google Drive. No explicit top-level repository license was found during verification, so annotations and media are fetched locally and are not redistributed by this project.",
+    "benchmark_note": "The official MC file contains 10,973 QA rows over 1,701 video IDs, so video IDs intentionally repeat across questions. Preparation creates a stable unique question ID for every QA row while preserving media_id for video lookup. The default deterministic subset is the 1,867 hard multiple-choice questions."
+  }
+]
