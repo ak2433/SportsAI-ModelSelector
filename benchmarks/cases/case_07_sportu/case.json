@@ -1,0 +1,35 @@
+{
+  "id": "case_07_sportu",
+  "title": "SPORTU hard video rule reasoning",
+  "task_type": "multimodal_video_rule_reasoning",
+  "problem": "Given a slow-motion sports video and a multiple-choice question, identify the relevant rule violation, foul, technical error, or other hard rule-based outcome.",
+  "historical_context": "SPORTU was published at ICLR 2025 as a multimodal sports-understanding benchmark. SPORTU-video contains 1,701 slow-motion clips across seven sports and 12,048 QA pairs. This project uses the hard multiple-choice subset to isolate video perception plus sport-rule reasoning.",
+  "benchmark_scope": {
+    "video_clips": 1701,
+    "total_video_qa_pairs": 12048,
+    "multiple_choice_pairs": 10973,
+    "open_ended_pairs": 1075,
+    "selected_subset": "hard multiple-choice video questions",
+    "reported_sports_count": 7,
+    "sport_labels": "derived dynamically from the official annotation IDs; this avoids hard-coding labels if the public release differs from the paper wording"
+  },
+  "model_input_policy": {
+    "video_visible": true,
+    "question_visible": true,
+    "options_visible": true,
+    "answer_visible": false,
+    "human_explanation_visible": false
+  },
+  "evaluation": {
+    "primary_metric": "multiple_choice_accuracy",
+    "secondary_metrics": [
+      "accuracy_by_sport"
+    ],
+    "supports_batch_evaluation": true
+  },
+  "data_source": "Official SPORTU GitHub repository for annotations; videos are distributed by the authors through their linked Google Drive folder.",
+  "public_data": "https://github.com/chili-lab/SPORTU",
+  "reference_source": "https://openreview.net/forum?id=x1yOHtFfDh",
+  "data_availability_note": "Question/answer JSON is public in the authors' repository and the repository links the video media on Google Drive. No explicit top-level repository license was found during verification, so annotations and media are fetched locally and are not redistributed by this project.",
+  "benchmark_note": "The official MC file contains 10,973 QA rows over 1,701 video IDs, so video IDs intentionally repeat across questions. Preparation creates a stable unique question ID for every QA row while preserving media_id for video lookup. The default deterministic subset is the 1,867 hard multiple-choice questions."
+}

@@ -1,0 +1,12 @@
+{
+  "case_id": "case_06_sportreason",
+  "kind": "external_dataset",
+  "evaluator": "sportreason",
+  "source_path": "benchmarks/evaluator_private/case_06_sportreason_reference.jsonl",
+  "answer_fields": [
+    "answers"
+  ],
+  "id_field": "id",
+  "gold_evidence_field": "gold_evidence_ids",
+  "notes": "Evaluator reads a normalized private reference generated from the pinned upstream snapshot. The public SPORTREASON release stores 600 answers in top-level answers and 2,400 generated answers in meta.answer; preparation normalizes all 3,000 without exposing them to the model."
+}

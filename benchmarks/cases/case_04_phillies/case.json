@@ -5,17 +5,6 @@
   "task_type": "sequence_optimization",
   "problem": "Holding the same nine Phillies players fixed, determine the batting order that maximizes simulated runs per game using historical player event probabilities and baserunning behavior.",
   "historical_context": "The reference study uses an empirical Monte Carlo baseball simulator and applies a lineup-search heuristic to the 2024 Philadelphia Phillies.",
-  "reference_answer": [
-    "Kyle Schwarber",
-    "Brandon Marsh",
-    "Bryce Harper",
-    "Nick Castellanos",
-    "J. T. Realmuto",
-    "Bryson Stott",
-    "Trea Turner",
-    "Johan Rojas",
-    "Alec Bohm"
-  ],
   "baseline_order": [
     "Kyle Schwarber",
     "Trea Turner",
@@ -28,7 +17,6 @@
     "Johan Rojas"
   ],
   "baseline_runs_per_game": 5.102,
-  "optimized_runs_per_game": 5.178,
   "data_source": "Retrosheet play-by-play data plus Statcast sprint-speed information used to construct player event probabilities and baserunning transition probabilities.",
   "reference_source": "https://doi.org/10.1177/22150218251410737",
   "benchmark_note": "The study evaluates the final compared lineups with 100,000 simulated games per lineup."

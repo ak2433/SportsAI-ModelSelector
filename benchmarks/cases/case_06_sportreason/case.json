@@ -1,0 +1,41 @@
+{
+  "id": "case_06_sportreason",
+  "title": "SPORTREASON multi-evidence numerical sports QA",
+  "task_type": "retrieval_augmented_numerical_reasoning",
+  "problem": "Answer human-verified numerical sports questions by retrieving and aggregating evidence distributed across Wikipedia text passages, tables, and infoboxes.",
+  "historical_context": "SPORTREASON was published at EMNLP 2025 as a benchmark for retrieval-augmented numerical sports reasoning. It contains 3,000 human-verified question-answer pairs and reports a roughly 200,000-item evidence corpus spanning text, tables, and infoboxes.",
+  "benchmark_scope": {
+    "questions": 3000,
+    "reported_corpus_items": 200000,
+    "reasoning_settings": [
+      "single_table",
+      "single_table_plus_text",
+      "multi_table",
+      "multi_table_plus_text",
+      "multi_text"
+    ],
+    "default_mode": "oracle_evidence_reasoning",
+    "retrieval_mode": "enabled only if an exact/model-safe corpus snapshot is available locally"
+  },
+  "model_input_policy": {
+    "question_visible": true,
+    "answer_visible": false,
+    "gold_evidence_ids_visible": false,
+    "gold_evidence_labels_visible": false,
+    "retrieval_corpus_access": "not assumed available: the paper reports a ~200K-item corpus, but the official repository currently exposes the 3,000-QA dataset and processing code rather than a directly packaged complete corpus snapshot",
+    "oracle_evidence_mode": "default supported mode: expose only the gold evidence contents needed for the question, with answers and evidence rationales/labels removed"
+  },
+  "evaluation": {
+    "primary_metric": "exact_match",
+    "retrieval_metrics": [
+      "recall_at_30",
+      "ndcg_at_30"
+    ],
+    "supports_batch_evaluation": true
+  },
+  "data_source": "Official SPORTREASON repository maintained by the paper authors.",
+  "public_data": "https://github.com/kaiyuef/SportReason",
+  "reference_source": "https://aclanthology.org/2025.emnlp-main.34/",
+  "data_availability_note": "The official repository exposes all 3,000 QA rows and gold evidence. In the current pinned public snapshot, 600 answers are stored in the top-level answers field and 2,400 generated answers are stored in meta.answer; preparation normalizes all 3,000 into an evaluator-private reference. The paper reports an approximately 200,000-item retrieval corpus, but a complete directly packaged corpus snapshot was not found, so end-to-end retrieval remains gated while oracle-evidence reasoning is fully supported.",
+  "benchmark_note": "The harness keeps answer fields and evaluator-only gold labels outside all model-visible interfaces. Oracle-evidence mode exposes evidence content but strips answer fields and human evidence rationales. Full retrieval scoring is activated only when a corpus snapshot is explicitly available."
+}

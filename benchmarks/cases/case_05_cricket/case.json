@@ -12,20 +12,6 @@
     "Hardik Pandya",
     "Naman Dhir"
   ],
-  "reference_answer": [
-    "Suryakumar Yadav",
-    "Naman Dhir",
-    "Tilak Varma",
-    "Hardik Pandya"
-  ],
-  "actual_order": [
-    "Suryakumar Yadav",
-    "Tilak Varma",
-    "Hardik Pandya",
-    "Naman Dhir"
-  ],
-  "actual_win_probability": 0.524,
-  "optimized_win_probability": 0.565,
   "data_source": "1,161 IPL matches from 2008 through 2025, sourced from Cricsheet ball-by-ball records through the yorkr R package.",
   "reference_source": "https://arxiv.org/abs/2604.13861",
   "benchmark_note": "The reference study excludes the target 2026 matches from historical profile construction to avoid look-ahead bias."

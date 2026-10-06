@@ -1,0 +1,19 @@
+{
+  "case_id": "case_05_cricket",
+  "kind": "single_case",
+  "evaluator": "auto",
+  "reference_answer": [
+    "Suryakumar Yadav",
+    "Naman Dhir",
+    "Tilak Varma",
+    "Hardik Pandya"
+  ],
+  "actual_order": [
+    "Suryakumar Yadav",
+    "Tilak Varma",
+    "Hardik Pandya",
+    "Naman Dhir"
+  ],
+  "actual_win_probability": 0.524,
+  "optimized_win_probability": 0.565
+}

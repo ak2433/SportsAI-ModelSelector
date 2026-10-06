@@ -1,0 +1,17 @@
+{
+  "case_id": "case_04_phillies",
+  "kind": "single_case",
+  "evaluator": "auto",
+  "reference_answer": [
+    "Kyle Schwarber",
+    "Brandon Marsh",
+    "Bryce Harper",
+    "Nick Castellanos",
+    "J. T. Realmuto",
+    "Bryson Stott",
+    "Trea Turner",
+    "Johan Rojas",
+    "Alec Bohm"
+  ],
+  "optimized_runs_per_game": 5.178
+}
