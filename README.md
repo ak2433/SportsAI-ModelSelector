@@ -7,8 +7,8 @@ Given a task, which open-weight model is optimal once quality and cost are both 
 - Learn overview of different kinds of models and their capabilities
     - Parameters and active parameters
     - Context length
-    - Model length vs width
     - Tool calling and modalities
+    - Model length vs width
 - Create a HuggingFace scraper for model information
 - Learn about routing between a strong and weak model
 - Research if ways exist to expand routing to more than two models
