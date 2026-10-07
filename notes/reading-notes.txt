@@ -1,75 +1,32 @@
-The depth of a task characterises the length of the reasoning chain an agent must traverse, that is, the
-number of sequential inference or problem-solving steps required. In contrast, the width of a task
-captures the breadth of knowledge, skills, or alternatives that must be considered at each step, i.e., the
-range of capabilities an agent must draw upon. 
+Questions
+    - What are the authors trying to find out?
+    - Evidence: What did they do, and what did they find?
+    - Limits: What can't their study establish?
+    - Connection: What does it agree or disagree with other papers?
+    - What are you curious about next?
 
-The LLM Behavior: The researchers proved that when a task's depth increases, single-agent models suffer 
-from a dramatic collapse in logical consistency. However, splitting the task across specialized multi-agent 
-systems effectively distributed the "width" load and scaled much better against deep tasks (Tang Et Al.).
+On the Importance of Task Complexity in Evaluating LLM-Based Multi-Agent Systems: https://arxiv.org/pdf/2510.04311
 
-Source: https://arxiv.org/pdf/2510.04311 
+    The depth of a task characterises the length of the reasoning chain an agent must traverse, that is, the
+    number of sequential inference or problem-solving steps required. In contrast, the width of a task
+    captures the breadth of knowledge, skills, or alternatives that must be considered at each step, i.e., the
+    range of capabilities an agent must draw upon. 
 
-Initialize tree
+    The LLM Behavior: The researchers proved that when a task's depth increases, single-agent models suffer 
+    from a dramatic collapse in logical consistency. However, splitting the task across specialized multi-agent 
+    systems effectively distributed the "width" load and scaled much better against deep tasks (Tang Et Al.).
 
-repeat until LLM-call budget is exhausted:
-
-    1. Start at root
-
-    2. Use Thompson Sampling to choose:
-           - an existing branch to refine
-           - OR GEN to create a new branch
-
-    3. If GEN:
-           ask LLM for a new solution
-
-       Else:
-           ask LLM to refine the selected solution
-           using previous feedback
-
-    4. Evaluate the new solution
-
-    5. Back up its score through the tree
-
-    6. Repeat
-
-Return the highest-scoring solution
-
-Source: https://arxiv.org/html/2503.04412v1
-
-
-
-Readings
-
-- Todo: https://www.alphaxiv.org/abs/2602.13517
-- Todo: https://arxiv.org/pdf/2603.00582
-
-- ToDO: Which LLM Should I Use: https://arxiv.org/html/2402.01687v1
-  User study of which model fits which task. Evaluation design later, not a scorer.
-- ToDo: Model Distillation: https://arxiv.org/abs/2305.02301
-  Distilling Step-by-Step. Small models can absorb a larger model's reasoning,
-  so a 7B cutoff is a weak feature.
-
-Research CLI plan (not implemented): .cursor/plans/optimal_open_llm_cli.plan.md
-
-Routing and cost
-- RouterBench: https://arxiv.org/abs/2403.12031
-- RouteLLM: https://arxiv.org/abs/2406.18665
-- FrugalGPT: https://arxiv.org/abs/2305.05176
-- AutoMix: https://arxiv.org/abs/2310.12963
-- Hybrid LLM: https://arxiv.org/abs/2404.14618
-- LLM-Blender: https://arxiv.org/abs/2306.02561
-- AdaptiveLLM: https://arxiv.org/abs/2506.10525
-- Complexity-class to model tier: https://arxiv.org/pdf/2312.11511
-
-Model measurement
-- HELM: https://arxiv.org/abs/2211.09110
-- FLASK: https://arxiv.org/abs/2307.10928
-- Chatbot Arena: https://arxiv.org/abs/2403.04132
-- Chinchilla: https://arxiv.org/abs/2203.15556
-- Illusion of Thinking: https://arxiv.org/abs/2506.06941
-
-Task measurement
-- Tree of Thoughts: https://arxiv.org/abs/2305.10601
-- Wood 1986, Campbell 1988 (task complexity)
-
+RouteLLM https://arxiv.org/pdf/2406.18665
+    
+    Smaller models are way cheaper than frontier models, but less accurate. Is there a way to train a router (a cheap small model) to decide wether
+    to send the task to the more expensive or cheaper model, and when sending it to the cheaper model, can it achieve 90-95% accuracy of the frontier model?
+    
+    A model was trained on prefrence data: query (q) and corresponding win, loss, or tie for each model. The model is a win prediction model that is
+    trained on the prefrence data and the model parameters are adjusted to maximize win rate P(Strong Wins | q). Their is a threshhold: if the strong-win
+    probability is below the threshold, use the weaker model. If not, use the stronger one.
+    
+    Performance Gap Recovered: (router quality − weak quality) / (strong quality − weak quality). It's 0 if the router performs like the weak model, 1 
+    if it matches the strong model, so it's a "how much of the gap did we close" score. Not enough alone, since "always use the strong model" gets PGR = 1.
+    
+    
 

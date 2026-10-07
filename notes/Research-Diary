@@ -1,5 +1,0 @@
-Research CLI: given a task, pick an open-weight LLM under a quality and cost budget.
-Today: Hub metadata prior, interactive depth/width survey, smallest model that clears the bar.
-Next (see .cursor/plans/optimal_open_llm_cli.plan.md): reproducible profiles, rationales, curated catalog, Pareto set, skill vector. Not built yet.
-
-
