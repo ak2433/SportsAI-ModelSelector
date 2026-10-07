@@ -1,6 +1,6 @@
 ## Research question
 
-Given a task, which open-weight model is optimal once quality and cost are both counted? The deliverable is a CLI a researcher can rerun. Optimal means optimal under a budget (smallest model that still fits, and the quality–cost Pareto set), not the single largest checkpoint.
+Given a task, which open-weight model is optimal once quality and cost are both counted? Optimal means optimal under a budget (smallest model that still fits, and the quality–cost Pareto set), not the single largest checkpoint.
 
 ## Timeline 
 
