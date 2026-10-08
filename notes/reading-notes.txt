@@ -27,6 +27,22 @@ RouteLLM https://arxiv.org/pdf/2406.18665
     
     Performance Gap Recovered: (router quality − weak quality) / (strong quality − weak quality). It's 0 if the router performs like the weak model, 1 
     if it matches the strong model, so it's a "how much of the gap did we close" score. Not enough alone, since "always use the strong model" gets PGR = 1.
+
+    APGR, average PGR (Eqs. 7-8): sweep α so that 10%, 20%, ..., 100% of calls go to the strong model, compute PGR at each point, and average. It’s the 
+    area under the cost-vs-quality curve. A random router gets 0.5, so anything above 0.5 beats random. 
+    CPT(x%), call-performance threshold: the minimum fraction of strong-model calls needed to reach PGR = x%. For example, CPT(50%) = 30% means you 
+    recover half the gap while using GPT-4 on only 30% of queries. Lower is better.
+
+    Four types of routers: 
+    - Use cosine similarity technique to find a query from training set that matches user's query
+    - Matrix factorization (like recommendation systems) using a text-embedding-model and combining query and model for a score (easiest to implement)
+    - Finetune a BERT model to predict win rate using text classification
+
+    Results: Matrix factorization method worked the best.
+    Limitations: Only two models, router performance varies alot across routers and benchmarks, cost calculation assumes short prompts (95-264 tokens)
+
+    
+
     
     
 
