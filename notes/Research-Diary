@@ -1,0 +1,10 @@
+First learned about model width vs depth
+    Depth: direct mapping, single-step pivot, linear chain, iterative loop/refinement, deep tree search
+    Width (seems a bit less concrete): multi-domain synthesis, constraint density, contextual noise, perspective/persona juggling, ambiguity resolution
+Original plan was to make a scorer for the model that scores the model based on key words that show up in HuggingFace Scraper that likely correspond to an aspect
+of this estimation matrix (width x depth)
+
+Scratched most of the first plan because model scorer was too subjective. The scorer would have hard cutoffs at certain amount of params even though not backed by anything.
+
+
+
