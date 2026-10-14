@@ -41,6 +41,19 @@ RouteLLM https://arxiv.org/pdf/2406.18665
     Results: Matrix factorization method worked the best.
     Limitations: Only two models, router performance varies alot across routers and benchmarks, cost calculation assumes short prompts (95-264 tokens)
 
+HybridLLM https://arxiv.org/abs/2404.14618
+
+    The authors are trying to figure out how to balance using smaller models as wells as larger ones to reduce cost.
+
+    They were able to train a BERT model (~300m param) as a router. The model is so small that the overhead is negligible. 
+    Quality is measured with BART score, and the “quality gap” is H(x) = q(small response) − q(large response).
+
+    They built three model versions: deterministic, probabilistic, and probabilistic + transformative.
+        Deterministic: small model outputs assigned 0 if same or better than larger one (then trained on binary cross entropy)
+        Probabilistic: LLM outputs are random and they sample out of 10 responses sample 10 responses per model and use the fraction of times small ≥ large as a soft label
+        Probabilistic + Transformative: When the small model is much weaker (e.g., FLAN-T5 800M vs. Llama-2 13B), about 90% of labels are 0, which gives almost no training 
+        signal. The fix is to relax the label to “small is within t of large” and pick t by grid search to make the labels as spread out as possible.
+
     
 
     
