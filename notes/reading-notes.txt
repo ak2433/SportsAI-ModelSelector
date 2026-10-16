@@ -54,7 +54,31 @@ HybridLLM https://arxiv.org/abs/2404.14618
         Probabilistic + Transformative: When the small model is much weaker (e.g., FLAN-T5 800M vs. Llama-2 13B), about 90% of labels are 0, which gives almost no training 
         signal. The fix is to relax the label to “small is within t of large” and pick t by grid search to make the labels as spread out as possible.
 
+AutoMix: https://arxiv.org/abs/2310.12963 
+
+    Solving the same problem stated in other routing papers. Key difference is that here, the researchers are extending to N distinct language models. One thing worth noting 
+    is that they route based on a ranking of models using number of parameters as a metric of how smart/accurate a model is. This might not be the best metric given the Chinchilla 
+    paper which states that more params does not always lead to more accuracy, but rather a more optimal ratio of tokens per parameter. 
+
+    The researchers approach is to always use a smaller model unless the output seems unreliable, then AutoMix routes query to a larger model. The smaller model uses self-verification 
+    to decide if its own output is reliable. AutoMix samples reliability score multiple times to come up with "confidence" percent. 
+    Multi-model example: Small answers → assess the evidence → decide whether medium is worth trying, whether to jump directly to large, or whether to stop.
+
+    Partial Observable Markov Decision Process → 
+    R=P−λC where: P is the system's answer performance. C is the total cost. λ controls how much the system prioritizes saving money over improving performance.
+    If λ is high, expensive model calls are discouraged more strongly. If λ is low, the system is more willing to spend for better answers.
     
+    Worth the cost? (where m is mixing strategy): IBC(M)= (Cm - Csmall) / (Pm - Psmall)
+
+
+    Findings: 
+    - As little as 50 examples can be used to train AutoMix
+
+    Limitations:
+    - A model checking itself can still be wrong
+    - The self-verification method performs better when context is provided
+    - Calling the model a second time to access accuracy adds to expense (What if a Jev like model is used for this part?)
+
 
     
     
