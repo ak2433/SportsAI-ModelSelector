@@ -1,22 +1,36 @@
 import numpy as np
 
-# Optimization note: If you normalize every embedding to unit length ahead of time, cosine similarity becomes a simple dot product: cos⁡(q,xi)=q⋅xi
+# Unit-length embeddings make cosine similarity a dot product: cos(q, x) = q · x
+stored_embeddings = None
+max_similarities = None  # m' for each training query q'
 
-stored_embeddings = []
 
-def normalize_query_embeddings(vector):
-    stored_embeddings = np.asarray(vector, dtype=np.float32)
-    # Normalize once
+def store_training_embeddings(vectors):
+    """Store unit-length training embeddings and each query's m'.
+
+    m' is the highest cosine between a training query and any other
+    training query. The query itself is left out: cosine with itself is 1,
+    so including it would make every m' equal 1 and the division a no-op.
+    """
+    global stored_embeddings, max_similarities
+
+    stored_embeddings = np.asarray(vectors, dtype=np.float32)
     norms = np.linalg.norm(stored_embeddings, axis=1, keepdims=True)
     stored_embeddings /= np.maximum(norms, 1e-12)
 
-def find_most_similar(current_embedding):
-    q = np.asarray(current_embedding, dtype=np.float32)
+    if len(stored_embeddings) == 1:
+        max_similarities = np.ones(1, dtype=np.float32)
+        return
 
-    # Normalize the current query
-    q /= max(np.linalg.norm(q), 1e-12)
+    pairwise = stored_embeddings @ stored_embeddings.T
+    np.fill_diagonal(pairwise, -np.inf)
+    max_similarities = np.maximum(pairwise.max(axis=1), 1e-12)
 
-    # Cosine similarities; one optimized matrix-vector operation
-    scores = stored_embeddings @ q
-    
-    return np.argmax(scores) # Must normalize this according to paper
+
+def similarity_scores(current_embedding):
+    """S(q, q') = cos(q, q') / m' for every stored training query."""
+    q = np.asarray(current_embedding, dtype=np.float32).copy()
+    q /= max(float(np.linalg.norm(q)), 1e-12)
+
+    cosines = stored_embeddings @ q
+    return cosines / max_similarities
