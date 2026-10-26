@@ -33,4 +33,6 @@ def similarity_scores(current_embedding):
     q /= max(float(np.linalg.norm(q)), 1e-12)
 
     cosines = stored_embeddings @ q
-    return cosines / max_similarities
+    nearest_cosine = cosines / max_similarities
+    return nearest_cosine
+    
