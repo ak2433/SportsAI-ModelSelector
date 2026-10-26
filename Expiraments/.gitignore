@@ -1,0 +1,6 @@
+.env
+openjev_embeddings.npy
+runs/
+__pycache__/
+*.pyc
+.venv/

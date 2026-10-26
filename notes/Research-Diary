@@ -6,5 +6,12 @@ of this estimation matrix (width x depth)
 
 Scratched most of the first plan because model scorer was too subjective. The scorer would have hard cutoffs at certain amount of params even though not backed by anything.
 
+Open-Jev cosine router experiment (setup, not run yet)
+    Stack: MiniLM bank embeddings + max_cos threshold τ
+        → Open-Jev-2B (Docker GPU, ZefanCai/Open-Jev-2B via official image build)
+        → else Ollama mistral:7b-instruct-q4_K_M (Docker, CPU so 1080 Ti stays with Jev)
+    Code under Expiraments/: docker-compose.yml, decision.py, clients.py, sweep_tau.py
+    Next: build embeddings, export eval set, docker compose up, sweep τ
+
 
 

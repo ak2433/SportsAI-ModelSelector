@@ -27,12 +27,33 @@ def store_training_embeddings(vectors):
     max_similarities = np.maximum(pairwise.max(axis=1), 1e-12)
 
 
-def similarity_scores(current_embedding):
-    """S(q, q') = cos(q, q') / m' for every stored training query."""
+def _unit_query(current_embedding):
     q = np.asarray(current_embedding, dtype=np.float32).copy()
     q /= max(float(np.linalg.norm(q)), 1e-12)
+    return q
 
-    cosines = stored_embeddings @ q
-    nearest_cosine = cosines / max_similarities
-    return nearest_cosine
-    
+
+def raw_cosines(current_embedding):
+    """cos(q, q') for every stored training query (unit-length assumed)."""
+    if stored_embeddings is None:
+        raise RuntimeError("Call store_training_embeddings() first")
+    return stored_embeddings @ _unit_query(current_embedding)
+
+
+def max_cosine(current_embedding):
+    """Highest raw cosine to the bank — use this for the Jev on/off gate."""
+    return float(raw_cosines(current_embedding).max())
+
+
+def similarity_scores(current_embedding):
+    """S(q, q') = cos(q, q') / m' for every stored training query."""
+    if max_similarities is None:
+        raise RuntimeError("Call store_training_embeddings() first")
+    return raw_cosines(current_embedding) / max_similarities
+
+
+def load_bank_embeddings(path):
+    """Load a .npy bank and register it for routing."""
+    vectors = np.load(path)
+    store_training_embeddings(vectors)
+    return stored_embeddings
