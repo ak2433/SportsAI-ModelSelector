@@ -1,4 +1,4 @@
-"""Sweep cosine thresholds τ (RouteLLM α analogue). Gate-only by default.
+"""Sweep cosine thresholds τ against the tool-description bank.
 
 Gate-only (no model servers required):
 
@@ -21,13 +21,20 @@ import numpy as np
 import pandas as pd
 from sentence_transformers import SentenceTransformer
 
-from decision import embed_text, route, run_models_for_row, score_row
+from decision import (
+    embed_text,
+    load_bank_meta,
+    query_text_from_row,
+    route,
+    run_models_for_row,
+    score_row,
+)
 from helpers import load_bank_embeddings
 
 DIR = Path(__file__).resolve().parent
-EMBEDDINGS_PATH = DIR / "openjev_embeddings.npy"
-HOLDOUT_PATH = DIR / "eval_holdout.jsonl"
-OOD_PATH = DIR / "eval_ood_sports.jsonl"
+EMBEDDINGS_PATH = DIR / "jev_candidate_embeddings.npy"
+BANK_PATH = DIR / "jev_candidate_bank.jsonl"
+EVAL_PATH = DIR / "eval_jev_candidates.jsonl"
 OUT_PATH = DIR / "runs" / "tau_sweep.csv"
 DEFAULT_TAUS = [round(x, 2) for x in np.linspace(0.15, 0.75, 13)]
 
@@ -55,47 +62,41 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    if not EMBEDDINGS_PATH.exists():
-        raise SystemExit(f"Missing {EMBEDDINGS_PATH}. Run build_embeddings.py first.")
-    if not HOLDOUT_PATH.exists() or not OOD_PATH.exists():
-        raise SystemExit("Missing eval JSONL. Run export_eval_set.py first.")
+    if not EMBEDDINGS_PATH.exists() or not BANK_PATH.exists():
+        raise SystemExit(
+            "Missing description bank. Run export_eval_set.py then build_embeddings.py."
+        )
+    if not EVAL_PATH.exists():
+        raise SystemExit(f"Missing {EVAL_PATH}. Run export_eval_set.py first.")
 
     load_bank_embeddings(EMBEDDINGS_PATH)
+    load_bank_meta(BANK_PATH)
     model = SentenceTransformer(
         __import__("os").environ.get(
             "EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2"
         )
     )
 
-    holdout = load_jsonl(HOLDOUT_PATH)
-    ood = load_jsonl(OOD_PATH)
+    holdout = load_jsonl(EVAL_PATH)
     if args.limit:
         holdout = holdout[: args.limit]
-        ood = ood[: args.limit]
 
-    # Pre-embed once
-    for row in holdout + ood:
-        row["_emb"] = embed_text(model, row["embed_text"])
+    for row in holdout:
+        row["_emb"] = embed_text(model, query_text_from_row(row))
 
     records = []
     for tau in args.taus:
         id_gate = [route(r["_emb"], tau) for r in holdout]
-        ood_gate = [route(r["_emb"], tau) for r in ood]
         id_jev_rate = float(np.mean([g["use_jev"] for g in id_gate]))
-        ood_jev_rate = float(np.mean([g["use_jev"] for g in ood_gate]))
 
         row_out = {
             "tau": tau,
-            "in_domain_n": len(holdout),
-            "ood_n": len(ood),
-            "in_domain_jev_rate": id_jev_rate,
-            "ood_jev_rate": ood_jev_rate,
-            "mean_max_cos_in_domain": float(np.mean([g["max_cos"] for g in id_gate])),
-            "mean_max_cos_ood": float(np.mean([g["max_cos"] for g in ood_gate])),
+            "n": len(holdout),
+            "jev_rate": id_jev_rate,
+            "mean_max_cos": float(np.mean([g["max_cos"] for g in id_gate])),
         }
 
         if args.call:
-            # Router policy accuracy on in-domain only
             correct = []
             always_jev = []
             always_mistral = []
