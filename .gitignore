@@ -28,3 +28,15 @@ benchmarks/runtime_data/
 benchmarks/evaluator_private/
 benchmarks/upgrade_backups/
 **/__pycache__/
+# Large sports datasets (download locally; never commit)
+datasets/retrosheet/raw/
+datasets/retrosheet/processed/
+datasets/nflverse/raw/
+datasets/nflverse/processed/
+datasets/cricsheet/raw/
+datasets/cricsheet/processed/
+datasets/statsbomb/raw/
+datasets/statsbomb/processed/
+
+# Generated experiment results
+experiments/generated_experiments.jsonl
