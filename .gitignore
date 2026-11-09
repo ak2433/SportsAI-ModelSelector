@@ -40,3 +40,6 @@ datasets/statsbomb/processed/
 
 # Generated experiment results
 experiments/generated_experiments.jsonl
+
+# Router fine-tune checkpoints and Trainer logs
+router/outputs/

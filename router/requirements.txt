@@ -1,0 +1,9 @@
+# DistilBERT prompt classifier (host Python).
+torch
+transformers
+datasets
+scikit-learn
+accelerate
+pyarrow
+pandas
+numpy
