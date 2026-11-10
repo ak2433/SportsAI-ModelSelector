@@ -1,0 +1,1098 @@
+{
+  "version": 1,
+  "purpose": "SportsAI-ModelSelector master sports data source registry",
+  "sports": [
+    {
+      "sport": "baseball",
+      "competition": "MLB / historical",
+      "provider": "Retrosheet",
+      "tier": "deep",
+      "modality": [
+        "play_by_play",
+        "player_stats",
+        "team_stats"
+      ],
+      "status": "existing"
+    },
+    {
+      "sport": "american_football",
+      "competition": "NFL",
+      "provider": "nflverse",
+      "tier": "deep",
+      "modality": [
+        "play_by_play",
+        "advanced_metrics"
+      ],
+      "status": "existing"
+    },
+    {
+      "sport": "cricket",
+      "competition": "multi-competition",
+      "provider": "Cricsheet",
+      "tier": "deep",
+      "modality": [
+        "ball_by_ball",
+        "match"
+      ],
+      "status": "existing"
+    },
+    {
+      "sport": "soccer",
+      "competition": "StatsBomb open competitions",
+      "provider": "StatsBomb Open Data",
+      "tier": "deep",
+      "modality": [
+        "event_stream",
+        "lineups",
+        "matches"
+      ],
+      "status": "existing"
+    },
+    {
+      "sport": "basketball",
+      "competition": "NBA",
+      "provider": "SportsDataverse",
+      "module": "sportsdataverse.nba",
+      "tier": "deep",
+      "modality": [
+        "play_by_play",
+        "box_score",
+        "roster",
+        "schedule",
+        "shots"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "basketball",
+      "competition": "WNBA",
+      "provider": "SportsDataverse",
+      "module": "sportsdataverse.wnba",
+      "tier": "deep",
+      "modality": [
+        "play_by_play",
+        "box_score",
+        "roster",
+        "schedule"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "basketball",
+      "competition": "NCAA men",
+      "provider": "SportsDataverse",
+      "module": "sportsdataverse.mbb",
+      "tier": "deep",
+      "modality": [
+        "play_by_play",
+        "box_score",
+        "schedule"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "basketball",
+      "competition": "NCAA women",
+      "provider": "SportsDataverse",
+      "module": "sportsdataverse.wbb",
+      "tier": "deep",
+      "modality": [
+        "play_by_play",
+        "box_score",
+        "schedule"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "basketball",
+      "competition": "international",
+      "provider": "SportsDataverse",
+      "tier": "deep",
+      "modality": [
+        "play_by_play",
+        "box_score",
+        "schedule"
+      ],
+      "status": "planned",
+      "subcompetitions": [
+        "FIBA",
+        "EuroLeague",
+        "Olympics men",
+        "Olympics women",
+        "NBL Australia",
+        "ACB",
+        "CBA",
+        "B.LEAGUE",
+        "KBL",
+        "CEBL"
+      ]
+    },
+    {
+      "sport": "american_football",
+      "competition": "NCAA",
+      "provider": "SportsDataverse",
+      "module": "sportsdataverse.cfb",
+      "tier": "deep",
+      "modality": [
+        "play_by_play",
+        "box_score",
+        "schedule",
+        "recruiting"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "american_football",
+      "competition": "CFL",
+      "provider": "SportsDataverse",
+      "module": "sportsdataverse.football.cfl",
+      "tier": "medium",
+      "modality": [
+        "schedule",
+        "box_score",
+        "events"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "american_football",
+      "competition": "UFL",
+      "provider": "SportsDataverse",
+      "module": "sportsdataverse.football.ufl",
+      "tier": "medium",
+      "modality": [
+        "schedule",
+        "box_score",
+        "events"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "ice_hockey",
+      "competition": "NHL",
+      "provider": "SportsDataverse",
+      "module": "sportsdataverse.nhl",
+      "tier": "deep",
+      "modality": [
+        "play_by_play",
+        "box_score",
+        "roster",
+        "schedule",
+        "tracking"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "ice_hockey",
+      "competition": "PWHL",
+      "provider": "SportsDataverse",
+      "module": "sportsdataverse.pwhl",
+      "tier": "deep",
+      "modality": [
+        "play_by_play",
+        "box_score",
+        "schedule"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "ice_hockey",
+      "competition": "AHL",
+      "provider": "SportsDataverse",
+      "module": "sportsdataverse.hockey.ahl",
+      "tier": "medium",
+      "modality": [
+        "events",
+        "box_score",
+        "schedule"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "ice_hockey",
+      "competition": "ECHL",
+      "provider": "SportsDataverse",
+      "module": "sportsdataverse.hockey.echl",
+      "tier": "medium",
+      "modality": [
+        "events",
+        "box_score",
+        "schedule"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "ice_hockey",
+      "competition": "junior",
+      "provider": "SportsDataverse",
+      "tier": "medium",
+      "modality": [
+        "events",
+        "box_score",
+        "schedule"
+      ],
+      "status": "planned",
+      "subcompetitions": [
+        "OHL",
+        "WHL",
+        "QMJHL",
+        "USHL",
+        "BCHL",
+        "AJHL",
+        "SJHL",
+        "OJHL",
+        "CCHL",
+        "GOJHL",
+        "MHL",
+        "NOJHL",
+        "VIJHL",
+        "KIJHL",
+        "MJHL"
+      ]
+    },
+    {
+      "sport": "ice_hockey",
+      "competition": "college men",
+      "provider": "SportsDataverse",
+      "module": "sportsdataverse.hockey.mch",
+      "tier": "medium",
+      "modality": [
+        "schedule",
+        "box_score",
+        "events"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "ice_hockey",
+      "competition": "college women",
+      "provider": "SportsDataverse",
+      "module": "sportsdataverse.hockey.wch",
+      "tier": "medium",
+      "modality": [
+        "schedule",
+        "box_score",
+        "events"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "ice_hockey",
+      "competition": "Europe",
+      "provider": "SportsDataverse",
+      "tier": "medium",
+      "modality": [
+        "events",
+        "box_score",
+        "schedule"
+      ],
+      "status": "planned",
+      "subcompetitions": [
+        "SHL",
+        "Liiga",
+        "KHL",
+        "VHL",
+        "DEL",
+        "ICEHL",
+        "EIHL",
+        "Swiss National League",
+        "Czech Extraliga",
+        "Ligue Magnus"
+      ]
+    },
+    {
+      "sport": "baseball",
+      "competition": "NCAA",
+      "provider": "SportsDataverse",
+      "module": "sportsdataverse.baseball.college_baseball",
+      "tier": "medium",
+      "modality": [
+        "schedule",
+        "box_score",
+        "events"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "softball",
+      "competition": "NCAA",
+      "provider": "SportsDataverse",
+      "module": "sportsdataverse.baseball.college_softball",
+      "tier": "medium",
+      "modality": [
+        "schedule",
+        "box_score",
+        "events"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "soccer",
+      "competition": "major leagues",
+      "provider": "SportsDataverse",
+      "tier": "medium",
+      "modality": [
+        "schedule",
+        "results",
+        "events",
+        "team_stats"
+      ],
+      "status": "planned",
+      "subcompetitions": [
+        "EPL",
+        "LaLiga",
+        "Bundesliga",
+        "Serie A",
+        "Ligue 1",
+        "MLS",
+        "Liga MX",
+        "UCL",
+        "UEL",
+        "NWSL",
+        "FIFA World Cup",
+        "FIFA Women's World Cup"
+      ]
+    },
+    {
+      "sport": "tennis",
+      "competition": "ATP",
+      "provider": "Jeff Sackmann archive",
+      "tier": "deep",
+      "modality": [
+        "match",
+        "ranking",
+        "player"
+      ],
+      "status": "planned",
+      "license": "CC BY-NC-SA 4.0"
+    },
+    {
+      "sport": "tennis",
+      "competition": "WTA",
+      "provider": "Jeff Sackmann archive",
+      "tier": "deep",
+      "modality": [
+        "match",
+        "ranking",
+        "player"
+      ],
+      "status": "planned",
+      "license": "CC BY-NC-SA 4.0"
+    },
+    {
+      "sport": "tennis",
+      "competition": "Grand Slams",
+      "provider": "Jeff Sackmann archive",
+      "tier": "deep",
+      "modality": [
+        "point_by_point",
+        "match"
+      ],
+      "status": "planned",
+      "license": "CC BY-NC-SA 4.0"
+    },
+    {
+      "sport": "formula_1",
+      "competition": "historical",
+      "provider": "Jolpica F1",
+      "tier": "deep",
+      "modality": [
+        "race",
+        "qualifying",
+        "laps",
+        "pit_stops",
+        "standings"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "formula_1",
+      "competition": "telemetry since 2023",
+      "provider": "OpenF1",
+      "tier": "deep",
+      "modality": [
+        "telemetry",
+        "laps",
+        "weather",
+        "position"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "mma",
+      "competition": "UFC",
+      "provider": "UFCStats-derived archive",
+      "tier": "deep",
+      "modality": [
+        "fight",
+        "round_stats",
+        "fighter",
+        "event"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "powerlifting",
+      "competition": "global",
+      "provider": "OpenPowerlifting",
+      "tier": "deep",
+      "modality": [
+        "competition_result",
+        "athlete",
+        "lift"
+      ],
+      "status": "planned",
+      "license": "public domain"
+    },
+    {
+      "sport": "rowing",
+      "competition": "World Rowing",
+      "provider": "World Rowing Data Platform",
+      "tier": "deep",
+      "modality": [
+        "race_result",
+        "gps",
+        "stroke_by_stroke"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "athletics",
+      "competition": "global",
+      "provider": "World Athletics / approved result collectors",
+      "tier": "medium",
+      "modality": [
+        "competition_result",
+        "ranking"
+      ],
+      "status": "planned",
+      "notes": "Official site is authoritative, but not presented as a simple open bulk API; acquisition must respect terms."
+    },
+    {
+      "sport": "swimming",
+      "competition": "World Aquatics",
+      "provider": "World Aquatics",
+      "tier": "medium",
+      "modality": [
+        "event_result",
+        "time",
+        "ranking"
+      ],
+      "status": "planned",
+      "notes": "Results and media books are public; bulk extraction method must respect site terms."
+    },
+    {
+      "sport": "water_polo",
+      "competition": "World Aquatics",
+      "provider": "World Aquatics",
+      "tier": "medium",
+      "modality": [
+        "match_result",
+        "score",
+        "ranking"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "diving",
+      "competition": "World Aquatics",
+      "provider": "World Aquatics",
+      "tier": "medium",
+      "modality": [
+        "judged_score",
+        "event_result"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "open_water_swimming",
+      "competition": "World Aquatics",
+      "provider": "World Aquatics",
+      "tier": "medium",
+      "modality": [
+        "race_result",
+        "time"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "cycling",
+      "competition": "road / stage racing",
+      "provider": "broad-provider / specialized source TBD",
+      "tier": "medium",
+      "modality": [
+        "stage_result",
+        "general_classification",
+        "rider"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "triathlon",
+      "competition": "global",
+      "provider": "broad-provider / specialized source TBD",
+      "tier": "medium",
+      "modality": [
+        "race_result",
+        "split"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "rugby_union",
+      "competition": "multi-league",
+      "provider": "TheSportsDB / specialized source",
+      "tier": "broad",
+      "modality": [
+        "schedule",
+        "result",
+        "team",
+        "player"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "rugby_league",
+      "competition": "multi-league",
+      "provider": "TheSportsDB / specialized source",
+      "tier": "broad",
+      "modality": [
+        "schedule",
+        "result",
+        "team",
+        "player"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "australian_rules",
+      "competition": "AFL",
+      "provider": "TheSportsDB / specialized source",
+      "tier": "broad",
+      "modality": [
+        "schedule",
+        "result",
+        "team",
+        "player"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "gaelic_football",
+      "competition": "GAA",
+      "provider": "broad-provider / specialized source TBD",
+      "tier": "broad",
+      "modality": [
+        "schedule",
+        "result"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "lacrosse",
+      "competition": "multi-league",
+      "provider": "TheSportsDB / specialized source",
+      "tier": "broad",
+      "modality": [
+        "schedule",
+        "result",
+        "team",
+        "player"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "field_hockey",
+      "competition": "multi-league",
+      "provider": "TheSportsDB / specialized source",
+      "tier": "broad",
+      "modality": [
+        "schedule",
+        "result",
+        "team"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "volleyball",
+      "competition": "multi-league",
+      "provider": "TheSportsDB / specialized source",
+      "tier": "broad",
+      "modality": [
+        "match",
+        "set",
+        "team",
+        "player"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "beach_volleyball",
+      "competition": "global",
+      "provider": "broad-provider / specialized source TBD",
+      "tier": "broad",
+      "modality": [
+        "match",
+        "set",
+        "team"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "badminton",
+      "competition": "global",
+      "provider": "TheSportsDB / specialized source",
+      "tier": "broad",
+      "modality": [
+        "match",
+        "game",
+        "player"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "table_tennis",
+      "competition": "global",
+      "provider": "TheSportsDB / specialized source",
+      "tier": "broad",
+      "modality": [
+        "match",
+        "game",
+        "player"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "squash",
+      "competition": "global",
+      "provider": "TheSportsDB / specialized source",
+      "tier": "broad",
+      "modality": [
+        "match",
+        "game",
+        "player"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "golf",
+      "competition": "PGA/LPGA/DPWT/LIV",
+      "provider": "TheSportsDB / specialized source",
+      "tier": "broad",
+      "modality": [
+        "tournament_result",
+        "round",
+        "player"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "boxing",
+      "competition": "global",
+      "provider": "TheSportsDB / specialized source",
+      "tier": "broad",
+      "modality": [
+        "fight",
+        "fighter",
+        "event"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "wrestling",
+      "competition": "global",
+      "provider": "broad-provider / specialized source TBD",
+      "tier": "broad",
+      "modality": [
+        "bout",
+        "athlete",
+        "event"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "judo",
+      "competition": "global",
+      "provider": "broad-provider / specialized source TBD",
+      "tier": "broad",
+      "modality": [
+        "bout",
+        "athlete",
+        "event"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "taekwondo",
+      "competition": "global",
+      "provider": "broad-provider / specialized source TBD",
+      "tier": "broad",
+      "modality": [
+        "bout",
+        "athlete",
+        "event"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "bjj",
+      "competition": "global",
+      "provider": "broad-provider / specialized source TBD",
+      "tier": "broad",
+      "modality": [
+        "bout",
+        "athlete",
+        "event"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "weightlifting",
+      "competition": "global",
+      "provider": "broad-provider / specialized source TBD",
+      "tier": "broad",
+      "modality": [
+        "competition_result",
+        "lift",
+        "athlete"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "nascar",
+      "competition": "Cup/Xfinity/Truck",
+      "provider": "TheSportsDB / specialized source",
+      "tier": "broad",
+      "modality": [
+        "race_result",
+        "driver",
+        "team"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "indycar",
+      "competition": "IndyCar",
+      "provider": "TheSportsDB / specialized source",
+      "tier": "broad",
+      "modality": [
+        "race_result",
+        "driver",
+        "team"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "motogp",
+      "competition": "MotoGP",
+      "provider": "TheSportsDB / specialized source",
+      "tier": "broad",
+      "modality": [
+        "race_result",
+        "qualifying",
+        "rider"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "formula_e",
+      "competition": "Formula E",
+      "provider": "TheSportsDB / specialized source",
+      "tier": "broad",
+      "modality": [
+        "race_result",
+        "qualifying",
+        "driver"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "wrc",
+      "competition": "World Rally Championship",
+      "provider": "specialized source TBD",
+      "tier": "broad",
+      "modality": [
+        "stage_result",
+        "driver",
+        "car"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "wec",
+      "competition": "World Endurance Championship",
+      "provider": "specialized source TBD",
+      "tier": "broad",
+      "modality": [
+        "race_result",
+        "stint",
+        "driver",
+        "car"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "alpine_skiing",
+      "competition": "global",
+      "provider": "TheSportsDB / specialized source",
+      "tier": "broad",
+      "modality": [
+        "race_result",
+        "run",
+        "athlete"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "cross_country_skiing",
+      "competition": "global",
+      "provider": "specialized source TBD",
+      "tier": "broad",
+      "modality": [
+        "race_result",
+        "split",
+        "athlete"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "biathlon",
+      "competition": "global",
+      "provider": "specialized source TBD",
+      "tier": "broad",
+      "modality": [
+        "race_result",
+        "split",
+        "shooting"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "ski_jumping",
+      "competition": "global",
+      "provider": "specialized source TBD",
+      "tier": "broad",
+      "modality": [
+        "jump_score",
+        "distance",
+        "athlete"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "snowboarding",
+      "competition": "global",
+      "provider": "TheSportsDB / specialized source",
+      "tier": "broad",
+      "modality": [
+        "event_result",
+        "judged_score"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "speed_skating",
+      "competition": "global",
+      "provider": "specialized source TBD",
+      "tier": "broad",
+      "modality": [
+        "race_result",
+        "lap_split"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "figure_skating",
+      "competition": "global",
+      "provider": "specialized source TBD",
+      "tier": "broad",
+      "modality": [
+        "judged_score",
+        "event_result"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "bobsleigh",
+      "competition": "global",
+      "provider": "specialized source TBD",
+      "tier": "broad",
+      "modality": [
+        "race_result",
+        "split"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "luge",
+      "competition": "global",
+      "provider": "specialized source TBD",
+      "tier": "broad",
+      "modality": [
+        "race_result",
+        "split"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "skeleton",
+      "competition": "global",
+      "provider": "specialized source TBD",
+      "tier": "broad",
+      "modality": [
+        "race_result",
+        "split"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "gymnastics",
+      "competition": "global",
+      "provider": "specialized source TBD",
+      "tier": "broad",
+      "modality": [
+        "judged_score",
+        "apparatus",
+        "athlete"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "archery",
+      "competition": "global",
+      "provider": "specialized source TBD",
+      "tier": "broad",
+      "modality": [
+        "score",
+        "round",
+        "athlete"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "shooting",
+      "competition": "global",
+      "provider": "specialized source TBD",
+      "tier": "broad",
+      "modality": [
+        "score",
+        "round",
+        "athlete"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "fencing",
+      "competition": "global",
+      "provider": "specialized source TBD",
+      "tier": "broad",
+      "modality": [
+        "bout",
+        "score",
+        "athlete"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "modern_pentathlon",
+      "competition": "global",
+      "provider": "specialized source TBD",
+      "tier": "broad",
+      "modality": [
+        "event_component",
+        "score",
+        "athlete"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "sport_climbing",
+      "competition": "global",
+      "provider": "specialized source TBD",
+      "tier": "broad",
+      "modality": [
+        "route_result",
+        "time",
+        "score"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "surfing",
+      "competition": "global",
+      "provider": "specialized source TBD",
+      "tier": "broad",
+      "modality": [
+        "heat",
+        "judged_score",
+        "athlete"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "esports_lol",
+      "competition": "League of Legends",
+      "provider": "Riot Games API",
+      "tier": "deep",
+      "modality": [
+        "match",
+        "timeline",
+        "player",
+        "ranked"
+      ],
+      "status": "planned",
+      "requires_api_key": true
+    },
+    {
+      "sport": "esports_valorant",
+      "competition": "VALORANT",
+      "provider": "Riot Games API",
+      "tier": "deep",
+      "modality": [
+        "match",
+        "player",
+        "ranked"
+      ],
+      "status": "planned",
+      "requires_api_key": true
+    },
+    {
+      "sport": "esports_dota2",
+      "competition": "Dota 2",
+      "provider": "OpenDota / specialized source",
+      "tier": "deep",
+      "modality": [
+        "match",
+        "player",
+        "hero",
+        "timeline"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "esports_counter_strike",
+      "competition": "Counter-Strike",
+      "provider": "specialized source TBD",
+      "tier": "medium",
+      "modality": [
+        "match",
+        "map",
+        "player",
+        "team"
+      ],
+      "status": "planned"
+    },
+    {
+      "sport": "esports_rocket_league",
+      "competition": "Rocket League",
+      "provider": "specialized source TBD",
+      "tier": "medium",
+      "modality": [
+        "match",
+        "player",
+        "team"
+      ],
+      "status": "planned"
+    }
+  ]
+}
