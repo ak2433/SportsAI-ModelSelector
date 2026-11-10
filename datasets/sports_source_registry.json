@@ -1,6 +1,7 @@
 {
-  "version": 1,
-  "purpose": "SportsAI-ModelSelector master sports data source registry",
+  "version": "2.0",
+  "purpose": "Sports source registry with concrete providers, URLs, access constraints, and local/planned status for SportsAI-ModelSelector.",
+  "verified_on": "2026-11-09",
   "sports": [
     {
       "sport": "baseball",
@@ -12,7 +13,13 @@
         "player_stats",
         "team_stats"
       ],
-      "status": "existing"
+      "status": "existing",
+      "source_url": "https://www.retrosheet.org/downloads/csvdownloads.html",
+      "access_status": "existing_local",
+      "authentication": "none",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official downloadable historical baseball files/CSV archives; already populated locally."
     },
     {
       "sport": "american_football",
@@ -23,7 +30,13 @@
         "play_by_play",
         "advanced_metrics"
       ],
-      "status": "existing"
+      "status": "existing",
+      "source_url": "https://github.com/nflverse/nflverse-data/releases",
+      "access_status": "existing_local",
+      "authentication": "none",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "Public nflverse release data; already populated locally."
     },
     {
       "sport": "cricket",
@@ -34,7 +47,13 @@
         "ball_by_ball",
         "match"
       ],
-      "status": "existing"
+      "status": "existing",
+      "source_url": "https://cricsheet.org/downloads/",
+      "access_status": "existing_local",
+      "authentication": "none",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official Cricsheet bulk match downloads; already populated locally."
     },
     {
       "sport": "soccer",
@@ -46,13 +65,18 @@
         "lineups",
         "matches"
       ],
-      "status": "existing"
+      "status": "existing",
+      "source_url": "https://github.com/statsbomb/open-data",
+      "access_status": "existing_local",
+      "authentication": "none",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "Public StatsBomb open-data repository; already populated locally."
     },
     {
       "sport": "basketball",
       "competition": "NBA",
-      "provider": "SportsDataverse",
-      "module": "sportsdataverse.nba",
+      "provider": "SportsDataverse (sportsdataverse-py)",
       "tier": "deep",
       "modality": [
         "play_by_play",
@@ -61,13 +85,18 @@
         "schedule",
         "shots"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://sportsdataverse-py.sportsdataverse.org/docs/intro",
+      "access_status": "public_package",
+      "authentication": "none_or_provider_specific",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "Installed Python package exposes loaders/wrappers and release datasets; exact depth varies by league/provider."
     },
     {
       "sport": "basketball",
       "competition": "WNBA",
-      "provider": "SportsDataverse",
-      "module": "sportsdataverse.wnba",
+      "provider": "SportsDataverse (sportsdataverse-py)",
       "tier": "deep",
       "modality": [
         "play_by_play",
@@ -75,38 +104,18 @@
         "roster",
         "schedule"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://sportsdataverse-py.sportsdataverse.org/docs/intro",
+      "access_status": "public_package",
+      "authentication": "none_or_provider_specific",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "Installed Python package exposes loaders/wrappers and release datasets; exact depth varies by league/provider."
     },
     {
       "sport": "basketball",
       "competition": "NCAA men",
-      "provider": "SportsDataverse",
-      "module": "sportsdataverse.mbb",
-      "tier": "deep",
-      "modality": [
-        "play_by_play",
-        "box_score",
-        "schedule"
-      ],
-      "status": "planned"
-    },
-    {
-      "sport": "basketball",
-      "competition": "NCAA women",
-      "provider": "SportsDataverse",
-      "module": "sportsdataverse.wbb",
-      "tier": "deep",
-      "modality": [
-        "play_by_play",
-        "box_score",
-        "schedule"
-      ],
-      "status": "planned"
-    },
-    {
-      "sport": "basketball",
-      "competition": "international",
-      "provider": "SportsDataverse",
+      "provider": "SportsDataverse (sportsdataverse-py)",
       "tier": "deep",
       "modality": [
         "play_by_play",
@@ -114,24 +123,53 @@
         "schedule"
       ],
       "status": "planned",
-      "subcompetitions": [
-        "FIBA",
-        "EuroLeague",
-        "Olympics men",
-        "Olympics women",
-        "NBL Australia",
-        "ACB",
-        "CBA",
-        "B.LEAGUE",
-        "KBL",
-        "CEBL"
-      ]
+      "source_url": "https://sportsdataverse-py.sportsdataverse.org/docs/intro",
+      "access_status": "public_package",
+      "authentication": "none_or_provider_specific",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "Installed Python package exposes loaders/wrappers and release datasets; exact depth varies by league/provider."
+    },
+    {
+      "sport": "basketball",
+      "competition": "NCAA women",
+      "provider": "SportsDataverse (sportsdataverse-py)",
+      "tier": "deep",
+      "modality": [
+        "play_by_play",
+        "box_score",
+        "schedule"
+      ],
+      "status": "planned",
+      "source_url": "https://sportsdataverse-py.sportsdataverse.org/docs/intro",
+      "access_status": "public_package",
+      "authentication": "none_or_provider_specific",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "Installed Python package exposes loaders/wrappers and release datasets; exact depth varies by league/provider."
+    },
+    {
+      "sport": "basketball",
+      "competition": "international",
+      "provider": "SportsDataverse (sportsdataverse-py)",
+      "tier": "deep",
+      "modality": [
+        "play_by_play",
+        "box_score",
+        "schedule"
+      ],
+      "status": "planned",
+      "source_url": "https://sportsdataverse-py.sportsdataverse.org/docs/intro",
+      "access_status": "public_package",
+      "authentication": "none_or_provider_specific",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "Installed Python package exposes loaders/wrappers and release datasets; exact depth varies by league/provider."
     },
     {
       "sport": "american_football",
       "competition": "NCAA",
-      "provider": "SportsDataverse",
-      "module": "sportsdataverse.cfb",
+      "provider": "SportsDataverse (sportsdataverse-py)",
       "tier": "deep",
       "modality": [
         "play_by_play",
@@ -139,39 +177,54 @@
         "schedule",
         "recruiting"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://sportsdataverse-py.sportsdataverse.org/docs/intro",
+      "access_status": "public_package",
+      "authentication": "none_or_provider_specific",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "Installed Python package exposes loaders/wrappers and release datasets; exact depth varies by league/provider."
     },
     {
       "sport": "american_football",
       "competition": "CFL",
-      "provider": "SportsDataverse",
-      "module": "sportsdataverse.football.cfl",
+      "provider": "SportsDataverse (sportsdataverse-py)",
       "tier": "medium",
       "modality": [
         "schedule",
         "box_score",
         "events"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://sportsdataverse-py.sportsdataverse.org/docs/intro",
+      "access_status": "public_package",
+      "authentication": "none_or_provider_specific",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "Installed Python package exposes loaders/wrappers and release datasets; exact depth varies by league/provider."
     },
     {
       "sport": "american_football",
       "competition": "UFL",
-      "provider": "SportsDataverse",
-      "module": "sportsdataverse.football.ufl",
+      "provider": "SportsDataverse (sportsdataverse-py)",
       "tier": "medium",
       "modality": [
         "schedule",
         "box_score",
         "events"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://sportsdataverse-py.sportsdataverse.org/docs/intro",
+      "access_status": "public_package",
+      "authentication": "none_or_provider_specific",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "Installed Python package exposes loaders/wrappers and release datasets; exact depth varies by league/provider."
     },
     {
       "sport": "ice_hockey",
       "competition": "NHL",
-      "provider": "SportsDataverse",
-      "module": "sportsdataverse.nhl",
+      "provider": "SportsDataverse (sportsdataverse-py)",
       "tier": "deep",
       "modality": [
         "play_by_play",
@@ -180,51 +233,72 @@
         "schedule",
         "tracking"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://sportsdataverse-py.sportsdataverse.org/docs/intro",
+      "access_status": "public_package",
+      "authentication": "none_or_provider_specific",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "Installed Python package exposes loaders/wrappers and release datasets; exact depth varies by league/provider."
     },
     {
       "sport": "ice_hockey",
       "competition": "PWHL",
-      "provider": "SportsDataverse",
-      "module": "sportsdataverse.pwhl",
+      "provider": "SportsDataverse (sportsdataverse-py)",
       "tier": "deep",
       "modality": [
         "play_by_play",
         "box_score",
         "schedule"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://sportsdataverse-py.sportsdataverse.org/docs/intro",
+      "access_status": "public_package",
+      "authentication": "none_or_provider_specific",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "Installed Python package exposes loaders/wrappers and release datasets; exact depth varies by league/provider."
     },
     {
       "sport": "ice_hockey",
       "competition": "AHL",
-      "provider": "SportsDataverse",
-      "module": "sportsdataverse.hockey.ahl",
+      "provider": "SportsDataverse (sportsdataverse-py)",
       "tier": "medium",
       "modality": [
         "events",
         "box_score",
         "schedule"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://sportsdataverse-py.sportsdataverse.org/docs/intro",
+      "access_status": "public_package",
+      "authentication": "none_or_provider_specific",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "Installed Python package exposes loaders/wrappers and release datasets; exact depth varies by league/provider."
     },
     {
       "sport": "ice_hockey",
       "competition": "ECHL",
-      "provider": "SportsDataverse",
-      "module": "sportsdataverse.hockey.echl",
+      "provider": "SportsDataverse (sportsdataverse-py)",
       "tier": "medium",
       "modality": [
         "events",
         "box_score",
         "schedule"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://sportsdataverse-py.sportsdataverse.org/docs/intro",
+      "access_status": "public_package",
+      "authentication": "none_or_provider_specific",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "Installed Python package exposes loaders/wrappers and release datasets; exact depth varies by league/provider."
     },
     {
       "sport": "ice_hockey",
       "competition": "junior",
-      "provider": "SportsDataverse",
+      "provider": "SportsDataverse (sportsdataverse-py)",
       "tier": "medium",
       "modality": [
         "events",
@@ -232,54 +306,53 @@
         "schedule"
       ],
       "status": "planned",
-      "subcompetitions": [
-        "OHL",
-        "WHL",
-        "QMJHL",
-        "USHL",
-        "BCHL",
-        "AJHL",
-        "SJHL",
-        "OJHL",
-        "CCHL",
-        "GOJHL",
-        "MHL",
-        "NOJHL",
-        "VIJHL",
-        "KIJHL",
-        "MJHL"
-      ]
+      "source_url": "https://sportsdataverse-py.sportsdataverse.org/docs/intro",
+      "access_status": "public_package",
+      "authentication": "none_or_provider_specific",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "Installed Python package exposes loaders/wrappers and release datasets; exact depth varies by league/provider."
     },
     {
       "sport": "ice_hockey",
       "competition": "college men",
-      "provider": "SportsDataverse",
-      "module": "sportsdataverse.hockey.mch",
+      "provider": "SportsDataverse (sportsdataverse-py)",
       "tier": "medium",
       "modality": [
         "schedule",
         "box_score",
         "events"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://sportsdataverse-py.sportsdataverse.org/docs/intro",
+      "access_status": "public_package",
+      "authentication": "none_or_provider_specific",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "Installed Python package exposes loaders/wrappers and release datasets; exact depth varies by league/provider."
     },
     {
       "sport": "ice_hockey",
       "competition": "college women",
-      "provider": "SportsDataverse",
-      "module": "sportsdataverse.hockey.wch",
+      "provider": "SportsDataverse (sportsdataverse-py)",
       "tier": "medium",
       "modality": [
         "schedule",
         "box_score",
         "events"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://sportsdataverse-py.sportsdataverse.org/docs/intro",
+      "access_status": "public_package",
+      "authentication": "none_or_provider_specific",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "Installed Python package exposes loaders/wrappers and release datasets; exact depth varies by league/provider."
     },
     {
       "sport": "ice_hockey",
       "competition": "Europe",
-      "provider": "SportsDataverse",
+      "provider": "SportsDataverse (sportsdataverse-py)",
       "tier": "medium",
       "modality": [
         "events",
@@ -287,49 +360,53 @@
         "schedule"
       ],
       "status": "planned",
-      "subcompetitions": [
-        "SHL",
-        "Liiga",
-        "KHL",
-        "VHL",
-        "DEL",
-        "ICEHL",
-        "EIHL",
-        "Swiss National League",
-        "Czech Extraliga",
-        "Ligue Magnus"
-      ]
+      "source_url": "https://sportsdataverse-py.sportsdataverse.org/docs/intro",
+      "access_status": "public_package",
+      "authentication": "none_or_provider_specific",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "Installed Python package exposes loaders/wrappers and release datasets; exact depth varies by league/provider."
     },
     {
       "sport": "baseball",
       "competition": "NCAA",
-      "provider": "SportsDataverse",
-      "module": "sportsdataverse.baseball.college_baseball",
+      "provider": "SportsDataverse (sportsdataverse-py)",
       "tier": "medium",
       "modality": [
         "schedule",
         "box_score",
         "events"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://sportsdataverse-py.sportsdataverse.org/docs/intro",
+      "access_status": "public_package",
+      "authentication": "none_or_provider_specific",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "Installed Python package exposes loaders/wrappers and release datasets; exact depth varies by league/provider."
     },
     {
       "sport": "softball",
       "competition": "NCAA",
-      "provider": "SportsDataverse",
-      "module": "sportsdataverse.baseball.college_softball",
+      "provider": "SportsDataverse (sportsdataverse-py)",
       "tier": "medium",
       "modality": [
         "schedule",
         "box_score",
         "events"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://sportsdataverse-py.sportsdataverse.org/docs/intro",
+      "access_status": "public_package",
+      "authentication": "none_or_provider_specific",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "Installed Python package exposes loaders/wrappers and release datasets; exact depth varies by league/provider."
     },
     {
       "sport": "soccer",
       "competition": "major leagues",
-      "provider": "SportsDataverse",
+      "provider": "SportsDataverse (sportsdataverse-py)",
       "tier": "medium",
       "modality": [
         "schedule",
@@ -338,25 +415,17 @@
         "team_stats"
       ],
       "status": "planned",
-      "subcompetitions": [
-        "EPL",
-        "LaLiga",
-        "Bundesliga",
-        "Serie A",
-        "Ligue 1",
-        "MLS",
-        "Liga MX",
-        "UCL",
-        "UEL",
-        "NWSL",
-        "FIFA World Cup",
-        "FIFA Women's World Cup"
-      ]
+      "source_url": "https://sportsdataverse-py.sportsdataverse.org/docs/intro",
+      "access_status": "public_package",
+      "authentication": "none_or_provider_specific",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "Installed Python package exposes loaders/wrappers and release datasets; exact depth varies by league/provider."
     },
     {
       "sport": "tennis",
       "competition": "ATP",
-      "provider": "Jeff Sackmann archive",
+      "provider": "Jeff Sackmann tennis archive",
       "tier": "deep",
       "modality": [
         "match",
@@ -364,12 +433,18 @@
         "player"
       ],
       "status": "planned",
-      "license": "CC BY-NC-SA 4.0"
+      "source_url": "https://github.com/Aneeshers/tennis-sackmann-archive",
+      "access_status": "public_bulk_archive",
+      "authentication": "none",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "license": "CC BY-NC-SA 4.0",
+      "access_notes": "Downloadable ATP/WTA CSV archives through 2026; Grand Slam point-by-point archive through 2024."
     },
     {
       "sport": "tennis",
       "competition": "WTA",
-      "provider": "Jeff Sackmann archive",
+      "provider": "Jeff Sackmann tennis archive",
       "tier": "deep",
       "modality": [
         "match",
@@ -377,19 +452,31 @@
         "player"
       ],
       "status": "planned",
-      "license": "CC BY-NC-SA 4.0"
+      "source_url": "https://github.com/Aneeshers/tennis-sackmann-archive",
+      "access_status": "public_bulk_archive",
+      "authentication": "none",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "license": "CC BY-NC-SA 4.0",
+      "access_notes": "Downloadable ATP/WTA CSV archives through 2026; Grand Slam point-by-point archive through 2024."
     },
     {
       "sport": "tennis",
       "competition": "Grand Slams",
-      "provider": "Jeff Sackmann archive",
+      "provider": "Jeff Sackmann tennis archive",
       "tier": "deep",
       "modality": [
         "point_by_point",
         "match"
       ],
       "status": "planned",
-      "license": "CC BY-NC-SA 4.0"
+      "source_url": "https://github.com/Aneeshers/tennis-sackmann-archive",
+      "access_status": "public_bulk_archive",
+      "authentication": "none",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "license": "CC BY-NC-SA 4.0",
+      "access_notes": "Downloadable ATP/WTA CSV archives through 2026; Grand Slam point-by-point archive through 2024."
     },
     {
       "sport": "formula_1",
@@ -403,7 +490,13 @@
         "pit_stops",
         "standings"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://api.jolpi.ca/docs/",
+      "access_status": "public_api_and_delayed_bulk",
+      "authentication": "none_for_noncommercial_delayed_dump",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "Historical API plus downloadable delayed database dumps; free non-commercial dump access."
     },
     {
       "sport": "formula_1",
@@ -416,12 +509,18 @@
         "weather",
         "position"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://openf1.org/docs/",
+      "access_status": "public_api",
+      "authentication": "none_for_historical",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Historical telemetry/session data from 2023 onward is free without authentication; JSON/CSV API."
     },
     {
       "sport": "mma",
       "competition": "UFC",
-      "provider": "UFCStats-derived archive",
+      "provider": "Greco1899 UFCStats CSV archive",
       "tier": "deep",
       "modality": [
         "fight",
@@ -429,7 +528,13 @@
         "fighter",
         "event"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://github.com/Greco1899/scrape_ufc_stats",
+      "access_status": "public_bulk_archive",
+      "authentication": "none",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "Repository contains downloadable event, fight, fighter and round-stat CSV files; fresh scraping may be blocked by UFCStats anti-bot measures."
     },
     {
       "sport": "powerlifting",
@@ -442,36 +547,55 @@
         "lift"
       ],
       "status": "planned",
-      "license": "public domain"
+      "source_url": "https://openpowerlifting.gitlab.io/opl-csv/bulk-csv.html",
+      "access_status": "public_bulk",
+      "authentication": "none",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "license": "Public Domain / CC0-style waiver",
+      "access_notes": "Complete OpenPowerlifting dataset is published as a bulk ZIP. New versions are published nightly.",
+      "download_url": "https://openpowerlifting.gitlab.io/opl-csv/files/openpowerlifting-latest.zip"
     },
     {
       "sport": "rowing",
       "competition": "World Rowing",
-      "provider": "World Rowing Data Platform",
+      "provider": "World Rowing Data Platform / Race Analysis",
       "tier": "deep",
       "modality": [
         "race_result",
         "gps",
         "stroke_by_stroke"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://raceanalysis.worldrowing.com/",
+      "access_status": "restricted_bulk",
+      "authentication": "none_for_public_view",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Rich public race/GPS/stroke data exists, but unauthorized large-scale automated extraction is not treated as permitted bulk access."
     },
     {
       "sport": "athletics",
       "competition": "global",
-      "provider": "World Athletics / approved result collectors",
+      "provider": "World Athletics Results + approved data collectors",
       "tier": "medium",
       "modality": [
         "competition_result",
         "ranking"
       ],
       "status": "planned",
-      "notes": "Official site is authoritative, but not presented as a simple open bulk API; acquisition must respect terms."
+      "source_url": "https://worldathletics.org/competition/calendar-results",
+      "access_status": "public_results_no_verified_bulk",
+      "authentication": "none_for_public_view",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "secondary_url": "https://worldathletics.org/organisation/competition-results-data-collectors",
+      "access_notes": "Official results are public; World Athletics uses licensed/approved result collectors and no general public bulk-download route was verified."
     },
     {
       "sport": "swimming",
       "competition": "World Aquatics",
-      "provider": "World Aquatics",
+      "provider": "World Aquatics Results",
       "tier": "medium",
       "modality": [
         "event_result",
@@ -479,69 +603,104 @@
         "ranking"
       ],
       "status": "planned",
-      "notes": "Results and media books are public; bulk extraction method must respect site terms."
+      "source_url": "https://www.worldaquatics.com/results",
+      "access_status": "public_results_no_verified_bulk",
+      "authentication": "none_for_public_view",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official public results across aquatics disciplines; no documented general-purpose bulk export/API verified."
     },
     {
       "sport": "water_polo",
       "competition": "World Aquatics",
-      "provider": "World Aquatics",
+      "provider": "World Aquatics Results",
       "tier": "medium",
       "modality": [
         "match_result",
         "score",
         "ranking"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.worldaquatics.com/results",
+      "access_status": "public_results_no_verified_bulk",
+      "authentication": "none_for_public_view",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official public results across aquatics disciplines; no documented general-purpose bulk export/API verified."
     },
     {
       "sport": "diving",
       "competition": "World Aquatics",
-      "provider": "World Aquatics",
+      "provider": "World Aquatics Results",
       "tier": "medium",
       "modality": [
         "judged_score",
         "event_result"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.worldaquatics.com/results",
+      "access_status": "public_results_no_verified_bulk",
+      "authentication": "none_for_public_view",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official public results across aquatics disciplines; no documented general-purpose bulk export/API verified."
     },
     {
       "sport": "open_water_swimming",
       "competition": "World Aquatics",
-      "provider": "World Aquatics",
+      "provider": "World Aquatics Results",
       "tier": "medium",
       "modality": [
         "race_result",
         "time"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.worldaquatics.com/results",
+      "access_status": "public_results_no_verified_bulk",
+      "authentication": "none_for_public_view",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official public results across aquatics disciplines; no documented general-purpose bulk export/API verified."
     },
     {
       "sport": "cycling",
       "competition": "road / stage racing",
-      "provider": "broad-provider / specialized source TBD",
+      "provider": "ProCyclingStats API",
       "tier": "medium",
       "modality": [
         "stage_result",
         "general_classification",
         "rider"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.procyclingstats.com/info/api",
+      "access_status": "approval_required",
+      "authentication": "provider_approval",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Global pro road cycling data; API access requests are limited and require contacting ProCyclingStats."
     },
     {
       "sport": "triathlon",
       "competition": "global",
-      "provider": "broad-provider / specialized source TBD",
+      "provider": "World Triathlon API",
       "tier": "medium",
       "modality": [
         "race_result",
         "split"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://developers.triathlon.org/",
+      "access_status": "api_key_required",
+      "authentication": "app_key",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official event/program/results API. Use the API rather than automated scraping of World Triathlon web pages."
     },
     {
       "sport": "rugby_union",
       "competition": "multi-league",
-      "provider": "TheSportsDB / specialized source",
+      "provider": "TheSportsDB API",
       "tier": "broad",
       "modality": [
         "schedule",
@@ -549,12 +708,18 @@
         "team",
         "player"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.thesportsdb.com/API.php",
+      "access_status": "public_api_limited",
+      "authentication": "shared_free_v1_key_123",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Broad schedules/results/team/player coverage; free v1 is rate/record limited, premium expands limits."
     },
     {
       "sport": "rugby_league",
       "competition": "multi-league",
-      "provider": "TheSportsDB / specialized source",
+      "provider": "TheSportsDB API",
       "tier": "broad",
       "modality": [
         "schedule",
@@ -562,12 +727,18 @@
         "team",
         "player"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.thesportsdb.com/API.php",
+      "access_status": "public_api_limited",
+      "authentication": "shared_free_v1_key_123",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Broad schedules/results/team/player coverage; free v1 is rate/record limited."
     },
     {
       "sport": "australian_rules",
       "competition": "AFL",
-      "provider": "TheSportsDB / specialized source",
+      "provider": "Squiggle AFL API",
       "tier": "broad",
       "modality": [
         "schedule",
@@ -575,23 +746,35 @@
         "team",
         "player"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://api.squiggle.com.au/",
+      "access_status": "public_api",
+      "authentication": "none",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Public AFL fixtures, results, ladders and model predictions; identify requests with an appropriate User-Agent."
     },
     {
       "sport": "gaelic_football",
       "competition": "GAA",
-      "provider": "broad-provider / specialized source TBD",
+      "provider": "GAA Fixtures & Results",
       "tier": "broad",
       "modality": [
         "schedule",
         "result"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.gaa.ie/fixtures-results",
+      "access_status": "public_results_no_verified_bulk",
+      "authentication": "none_for_public_view",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official GAA fixtures/results source; no general public bulk API verified."
     },
     {
       "sport": "lacrosse",
       "competition": "multi-league",
-      "provider": "TheSportsDB / specialized source",
+      "provider": "TheSportsDB API",
       "tier": "broad",
       "modality": [
         "schedule",
@@ -599,24 +782,36 @@
         "team",
         "player"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.thesportsdb.com/API.php",
+      "access_status": "public_api_limited",
+      "authentication": "shared_free_v1_key_123",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Broad cross-league fallback for schedules/results/teams; not a deep play-by-play source."
     },
     {
       "sport": "field_hockey",
       "competition": "multi-league",
-      "provider": "TheSportsDB / specialized source",
+      "provider": "FIH Tournament Management System",
       "tier": "broad",
       "modality": [
         "schedule",
         "result",
         "team"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://tms.fih.ch/competitions",
+      "access_status": "public_results_no_verified_bulk",
+      "authentication": "none_for_public_view",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official FIH competition/results portal; no supported bulk export verified."
     },
     {
       "sport": "volleyball",
       "competition": "multi-league",
-      "provider": "TheSportsDB / specialized source",
+      "provider": "TheSportsDB API",
       "tier": "broad",
       "modality": [
         "match",
@@ -624,204 +819,307 @@
         "team",
         "player"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.thesportsdb.com/API.php",
+      "access_status": "public_api_limited",
+      "authentication": "shared_free_v1_key_123",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Broad multi-league schedules/results fallback; free v1 limits apply."
     },
     {
       "sport": "beach_volleyball",
       "competition": "global",
-      "provider": "broad-provider / specialized source TBD",
+      "provider": "Volleyball World Beach Pro Tour",
       "tier": "broad",
       "modality": [
         "match",
         "set",
         "team"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://en.volleyballworld.com/beachvolleyball/competitions/beach-pro-tour/",
+      "access_status": "public_results_no_verified_bulk",
+      "authentication": "none_for_public_view",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official Volleyball World Beach Pro Tour schedules, events, rankings and results. No documented general public bulk API verified."
     },
     {
       "sport": "badminton",
       "competition": "global",
-      "provider": "TheSportsDB / specialized source",
+      "provider": "BWF Match Data archive",
       "tier": "broad",
       "modality": [
         "match",
         "game",
         "player"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://github.com/SahilMotyar/bwf-match-data",
+      "access_status": "public_bulk_archive",
+      "authentication": "none",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "Downloadable CSV archive of elite BWF-sanctioned matches from 2007 through 2026."
     },
     {
       "sport": "table_tennis",
       "competition": "global",
-      "provider": "TheSportsDB / specialized source",
+      "provider": "TheSportsDB API",
       "tier": "broad",
       "modality": [
         "match",
         "game",
         "player"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.thesportsdb.com/API.php",
+      "access_status": "public_api_limited",
+      "authentication": "shared_free_v1_key_123",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Broad results/events fallback; not a deep ITTF point-level dataset."
     },
     {
       "sport": "squash",
       "competition": "global",
-      "provider": "TheSportsDB / specialized source",
+      "provider": "PSA Squash Tour Results",
       "tier": "broad",
       "modality": [
         "match",
         "game",
         "player"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.psasquashtour.com/",
+      "access_status": "public_results_no_verified_bulk",
+      "authentication": "none_for_public_view",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official PSA public tournament/results pages; no supported bulk API verified."
     },
     {
       "sport": "golf",
       "competition": "PGA/LPGA/DPWT/LIV",
-      "provider": "TheSportsDB / specialized source",
+      "provider": "TheSportsDB API",
       "tier": "broad",
       "modality": [
         "tournament_result",
         "round",
         "player"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.thesportsdb.com/API.php",
+      "access_status": "public_api_limited",
+      "authentication": "shared_free_v1_key_123",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Broad tournament/event/player fallback; not shot-level PGA tracking."
     },
     {
       "sport": "boxing",
       "competition": "global",
-      "provider": "TheSportsDB / specialized source",
+      "provider": "TheSportsDB API",
       "tier": "broad",
       "modality": [
         "fight",
         "fighter",
         "event"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.thesportsdb.com/API.php",
+      "access_status": "public_api_limited",
+      "authentication": "shared_free_v1_key_123",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Broad event/fighter fallback. BoxRec scraping is intentionally not used because its terms restrict automated extraction."
     },
     {
       "sport": "wrestling",
       "competition": "global",
-      "provider": "broad-provider / specialized source TBD",
+      "provider": "United World Wrestling Results",
       "tier": "broad",
       "modality": [
         "bout",
         "athlete",
         "event"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://uww.org/athletes-results",
+      "access_status": "public_results_no_verified_bulk",
+      "authentication": "none_for_public_view",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official UWW rankings and historical results; no supported general bulk API verified."
     },
     {
       "sport": "judo",
       "competition": "global",
-      "provider": "broad-provider / specialized source TBD",
+      "provider": "International Judo Federation public API",
       "tier": "broad",
       "modality": [
         "bout",
         "athlete",
         "event"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://data.ijf.org/",
+      "access_status": "public_api",
+      "authentication": "none",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "IJF public JSON API exposes competitions, categories, contests and match details."
     },
     {
       "sport": "taekwondo",
       "competition": "global",
-      "provider": "broad-provider / specialized source TBD",
+      "provider": "World Taekwondo Results",
       "tier": "broad",
       "modality": [
         "bout",
         "athlete",
         "event"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://results.worldtaekwondo.org/competitions",
+      "access_status": "public_results_downloads",
+      "authentication": "none",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official competition results with downloadable result books/draw sheets; no single bulk archive endpoint verified."
     },
     {
       "sport": "bjj",
       "competition": "global",
-      "provider": "broad-provider / specialized source TBD",
+      "provider": "IBJJF Results",
       "tier": "broad",
       "modality": [
         "bout",
         "athlete",
         "event"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://ibjjf.com/events/results",
+      "access_status": "public_results_no_verified_bulk",
+      "authentication": "none_for_public_view",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official IBJJF event results; no general public bulk API verified."
     },
     {
       "sport": "weightlifting",
       "competition": "global",
-      "provider": "broad-provider / specialized source TBD",
+      "provider": "International Weightlifting Federation Results",
       "tier": "broad",
       "modality": [
         "competition_result",
         "lift",
         "athlete"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://iwf.sport/results/results-by-events/",
+      "access_status": "public_results_no_verified_bulk",
+      "authentication": "none_for_public_view",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official IWF event-results archive. Public in a browser, although automated probes may receive anti-bot HTTP 403 responses. No general public bulk API verified."
     },
     {
       "sport": "nascar",
       "competition": "Cup/Xfinity/Truck",
-      "provider": "TheSportsDB / specialized source",
+      "provider": "NASCAR Feed API",
       "tier": "broad",
       "modality": [
         "race_result",
         "driver",
         "team"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://feed.nascar.com/swagger/ui/index",
+      "access_status": "public_api",
+      "authentication": "none",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Public NASCAR feed Swagger endpoints include races and race results by season/series."
     },
     {
       "sport": "indycar",
       "competition": "IndyCar",
-      "provider": "TheSportsDB / specialized source",
+      "provider": "IndyCar Official Results",
       "tier": "broad",
       "modality": [
         "race_result",
         "driver",
         "team"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.indycar.com/Results",
+      "access_status": "public_results_no_verified_bulk",
+      "authentication": "none_for_public_view",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official race/session result pages; no documented bulk API verified."
     },
     {
       "sport": "motogp",
       "competition": "MotoGP",
-      "provider": "TheSportsDB / specialized source",
+      "provider": "MotoGP Pulselive Results API",
       "tier": "broad",
       "modality": [
         "race_result",
         "qualifying",
         "rider"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/seasons",
+      "access_status": "public_undocumented_api",
+      "authentication": "none",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "secondary_url": "https://github.com/robschmitt/MotoGP-API",
+      "access_notes": "Read-only JSON backend used by motogp.com; historical seasons/results available without a key, but the API is undocumented."
     },
     {
       "sport": "formula_e",
       "competition": "Formula E",
-      "provider": "TheSportsDB / specialized source",
+      "provider": "Formula E Official Results",
       "tier": "broad",
       "modality": [
         "race_result",
         "qualifying",
         "driver"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.fiaformulae.com/en/results",
+      "access_status": "public_results_no_verified_bulk",
+      "authentication": "none_for_public_view",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official Formula E results/standings; no supported public bulk API verified."
     },
     {
       "sport": "wrc",
       "competition": "World Rally Championship",
-      "provider": "specialized source TBD",
+      "provider": "WRC Official Results & Standings",
       "tier": "broad",
       "modality": [
         "stage_result",
         "driver",
         "car"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.wrc.com/en/results-and-standings",
+      "access_status": "public_results_no_verified_bulk",
+      "authentication": "none_for_public_view",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official WRC results/standings. Avoid relying on outdated third-party scrapers as the primary source."
     },
     {
       "sport": "wec",
       "competition": "World Endurance Championship",
-      "provider": "specialized source TBD",
+      "provider": "FIA World Endurance Championship Results",
       "tier": "broad",
       "modality": [
         "race_result",
@@ -829,210 +1127,325 @@
         "driver",
         "car"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.fiawec.com/en/page/resultats-1",
+      "access_status": "public_structured_results",
+      "authentication": "none_for_public_view",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official structured WEC session/race results; no documented bulk API verified."
     },
     {
       "sport": "alpine_skiing",
       "competition": "global",
-      "provider": "TheSportsDB / specialized source",
+      "provider": "FIS Calendar & Results / XML",
       "tier": "broad",
       "modality": [
         "race_result",
         "run",
         "athlete"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.fis-ski.com/DB",
+      "access_status": "public_results_xml",
+      "authentication": "none",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "secondary_url": "https://assets.fis-ski.com/f/252177/1bc53d82fa/xmldescription.pdf",
+      "access_notes": "Official FIS results database with machine-readable XML result format documented by FIS."
     },
     {
       "sport": "cross_country_skiing",
       "competition": "global",
-      "provider": "specialized source TBD",
+      "provider": "FIS Calendar & Results / XML",
       "tier": "broad",
       "modality": [
         "race_result",
         "split",
         "athlete"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.fis-ski.com/DB",
+      "access_status": "public_results_xml",
+      "authentication": "none",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "secondary_url": "https://assets.fis-ski.com/f/252177/1bc53d82fa/xmldescription.pdf",
+      "access_notes": "Official FIS results database and documented XML result schema."
     },
     {
       "sport": "biathlon",
       "competition": "global",
-      "provider": "specialized source TBD",
+      "provider": "International Biathlon Union Results",
       "tier": "broad",
       "modality": [
         "race_result",
         "split",
         "shooting"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.biathlonworld.com/results",
+      "access_status": "public_results_no_verified_bulk",
+      "authentication": "none_for_results",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "secondary_url": "https://www.biathlonworld.com/datacenter",
+      "access_notes": "Official IBU results/standings are public; Datacenter provides richer access, but no general bulk export was verified."
     },
     {
       "sport": "ski_jumping",
       "competition": "global",
-      "provider": "specialized source TBD",
+      "provider": "FIS Calendar & Results / XML",
       "tier": "broad",
       "modality": [
         "jump_score",
         "distance",
         "athlete"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.fis-ski.com/DB",
+      "access_status": "public_results_xml",
+      "authentication": "none",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "secondary_url": "https://assets.fis-ski.com/f/252177/1bc53d82fa/xmldescription.pdf",
+      "access_notes": "Official FIS results database and documented XML result schema."
     },
     {
       "sport": "snowboarding",
       "competition": "global",
-      "provider": "TheSportsDB / specialized source",
+      "provider": "FIS Calendar & Results / XML",
       "tier": "broad",
       "modality": [
         "event_result",
         "judged_score"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.fis-ski.com/DB",
+      "access_status": "public_results_xml",
+      "authentication": "none",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "secondary_url": "https://assets.fis-ski.com/f/252177/1bc53d82fa/xmldescription.pdf",
+      "access_notes": "Official FIS results database and documented XML result schema."
     },
     {
       "sport": "speed_skating",
       "competition": "global",
-      "provider": "specialized source TBD",
+      "provider": "ISU Speed Skating Results",
       "tier": "broad",
       "modality": [
         "race_result",
         "lap_split"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://isu-skating.com/en/speed-skating/results/",
+      "access_status": "public_results_no_verified_bulk",
+      "authentication": "none_for_public_view",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official ISU speed-skating competition and results pages. No general public bulk-download API verified."
     },
     {
       "sport": "figure_skating",
       "competition": "global",
-      "provider": "specialized source TBD",
+      "provider": "ISU Figure Skating Results",
       "tier": "broad",
       "modality": [
         "judged_score",
         "event_result"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://isu-skating.com/en/figure-skating/results/",
+      "access_status": "public_results_no_verified_bulk",
+      "authentication": "none_for_public_view",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official ISU figure-skating competition and results pages. No general public bulk-download API verified."
     },
     {
       "sport": "bobsleigh",
       "competition": "global",
-      "provider": "specialized source TBD",
+      "provider": "IBSF Results & Rankings",
       "tier": "broad",
       "modality": [
         "race_result",
         "split"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.ibsf.org/en/races-and-results",
+      "access_status": "public_results_no_verified_bulk",
+      "authentication": "none_for_public_view",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official IBSF races, results and rankings for bobsleigh. No general public bulk endpoint verified."
     },
     {
       "sport": "luge",
       "competition": "global",
-      "provider": "specialized source TBD",
+      "provider": "International Luge Federation Results",
       "tier": "broad",
       "modality": [
         "race_result",
         "split"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.fil-luge.org/en/results",
+      "access_status": "public_results_no_verified_bulk",
+      "authentication": "none",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official FIL event/results database; no general bulk endpoint verified."
     },
     {
       "sport": "skeleton",
       "competition": "global",
-      "provider": "specialized source TBD",
+      "provider": "IBSF Results & Rankings",
       "tier": "broad",
       "modality": [
         "race_result",
         "split"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.ibsf.org/en/races-and-results",
+      "access_status": "public_results_no_verified_bulk",
+      "authentication": "none_for_public_view",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official IBSF races, results and rankings for skeleton. No general public bulk endpoint verified."
     },
     {
       "sport": "gymnastics",
       "competition": "global",
-      "provider": "specialized source TBD",
+      "provider": "World Gymnastics Results",
       "tier": "broad",
       "modality": [
         "judged_score",
         "apparatus",
         "athlete"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.gymnastics.sport/site/events/results.php",
+      "access_status": "public_results_no_verified_bulk",
+      "authentication": "none",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official FIG/World Gymnastics event results across disciplines; no public general bulk API verified."
     },
     {
       "sport": "archery",
       "competition": "global",
-      "provider": "specialized source TBD",
+      "provider": "World Archery Results API",
       "tier": "broad",
       "modality": [
         "score",
         "round",
         "athlete"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://api.worldarchery.org/",
+      "access_status": "public_undocumented_api",
+      "authentication": "none",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "secondary_url": "https://www.worldarchery.sport/events/results",
+      "access_notes": "World Archery results are backed by a public JSON endpoint; API is not presented as a formal developer product."
     },
     {
       "sport": "shooting",
       "competition": "global",
-      "provider": "specialized source TBD",
+      "provider": "ISSF Results Archive",
       "tier": "broad",
       "modality": [
         "score",
         "round",
         "athlete"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.issf-sports.org/competitions/results",
+      "access_status": "public_results_no_verified_bulk",
+      "authentication": "none",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official ISSF results archive with 100+ years of competition history; no general bulk API verified."
     },
     {
       "sport": "fencing",
       "competition": "global",
-      "provider": "specialized source TBD",
+      "provider": "FIE Results + public historical dataset",
       "tier": "broad",
       "modality": [
         "bout",
         "score",
         "athlete"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://fie.org/competitions",
+      "access_status": "public_results_plus_archive",
+      "authentication": "none",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "secondary_url": "https://github.com/amichaelsen/fie-fencing-dataset",
+      "access_notes": "Official FIE competition results for current lookup; public GitHub historical CSV dataset is available for analysis."
     },
     {
       "sport": "modern_pentathlon",
       "competition": "global",
-      "provider": "specialized source TBD",
+      "provider": "UIPM Results / XML / Excel",
       "tier": "broad",
       "modality": [
         "event_component",
         "score",
         "athlete"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://uipmworld.org/events",
+      "access_status": "public_downloads",
+      "authentication": "none",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "access_notes": "UIPM event pages expose structured results and downloadable XML/Excel files for competitions."
     },
     {
       "sport": "sport_climbing",
       "competition": "global",
-      "provider": "specialized source TBD",
+      "provider": "IFSC Distribution API",
       "tier": "broad",
       "modality": [
         "route_result",
         "time",
         "score"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://dapi.ifsc-climbing.org/",
+      "access_status": "public_api",
+      "authentication": "none",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official IFSC distribution/results API endpoint is publicly reachable; suitable for competition/result retrieval."
     },
     {
       "sport": "surfing",
       "competition": "global",
-      "provider": "specialized source TBD",
+      "provider": "World Surf League Events & Results",
       "tier": "broad",
       "modality": [
         "heat",
         "judged_score",
         "athlete"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://www.worldsurfleague.com/events",
+      "access_status": "public_results_no_verified_bulk",
+      "authentication": "none_for_public_view",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Official WSL events/results pages; no supported public bulk API verified."
     },
     {
       "sport": "esports_lol",
       "competition": "League of Legends",
-      "provider": "Riot Games API",
+      "provider": "Riot Games League API",
       "tier": "deep",
       "modality": [
         "match",
@@ -1041,12 +1454,18 @@
         "ranked"
       ],
       "status": "planned",
-      "requires_api_key": true
+      "source_url": "https://developer.riotgames.com/apis",
+      "access_status": "api_key_required",
+      "authentication": "personal_or_production_key",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "secondary_url": "https://developer.riotgames.com/docs/portal",
+      "access_notes": "Personal API keys are available for personal research; rate limits apply."
     },
     {
       "sport": "esports_valorant",
       "competition": "VALORANT",
-      "provider": "Riot Games API",
+      "provider": "Riot Games VALORANT API",
       "tier": "deep",
       "modality": [
         "match",
@@ -1054,12 +1473,18 @@
         "ranked"
       ],
       "status": "planned",
-      "requires_api_key": true
+      "source_url": "https://developer.riotgames.com/apis",
+      "access_status": "production_approval_required",
+      "authentication": "production_key",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "secondary_url": "https://developer.riotgames.com/docs/faqs",
+      "access_notes": "Riot does not offer VALORANT personal API keys; production access/approval is required."
     },
     {
       "sport": "esports_dota2",
       "competition": "Dota 2",
-      "provider": "OpenDota / specialized source",
+      "provider": "OpenDota API",
       "tier": "deep",
       "modality": [
         "match",
@@ -1067,12 +1492,19 @@
         "hero",
         "timeline"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://api.opendota.com/api",
+      "access_status": "public_api",
+      "authentication": "none_for_basic_free_tier",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "secondary_url": "https://opendota.apidocumentation.com/",
+      "access_notes": "Detailed Dota 2 match/player/hero/replay-derived data; free tier with rate limits."
     },
     {
       "sport": "esports_counter_strike",
       "competition": "Counter-Strike",
-      "provider": "specialized source TBD",
+      "provider": "CS2 Demo Archive + demoparser2",
       "tier": "medium",
       "modality": [
         "match",
@@ -1080,19 +1512,33 @@
         "player",
         "team"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://huggingface.co/datasets/Vasy7777/cs2-demo-archive",
+      "access_status": "public_bulk_archive",
+      "authentication": "none",
+      "bulk_download": true,
+      "verified_on": "2026-11-09",
+      "secondary_url": "https://github.com/LaihoE/demoparser",
+      "access_notes": "Public ~113 GB CS2 demo/video/tick archive plus open-source demo parser. For broader pro coverage, additional public demo sources can be ingested separately."
     },
     {
       "sport": "esports_rocket_league",
       "competition": "Rocket League",
-      "provider": "specialized source TBD",
+      "provider": "ballchasing.com API",
       "tier": "medium",
       "modality": [
         "match",
         "player",
         "team"
       ],
-      "status": "planned"
+      "status": "planned",
+      "source_url": "https://ballchasing.com/doc/api",
+      "access_status": "api_token_required",
+      "authentication": "api_token",
+      "bulk_download": false,
+      "verified_on": "2026-11-09",
+      "access_notes": "Replay metadata, player/team statistics and replay-file API. All API calls require a ballchasing token and rate limits apply. The documentation URL may return a false-negative to simple automated probes.",
+      "api_base_url": "https://ballchasing.com/api"
     }
   ]
 }
