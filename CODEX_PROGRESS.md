@@ -8,9 +8,19 @@
   `z-ai/glm-5.3` and `anthropic/claude-fable-5.2`, and neither exact
   candidate has a listed free variant. No configured OpenRouter key was
   present. Local Ollama has Qwen2.5 3B and Phi-3.5 Mini.
-- Next: record hosted blocks without a generation request, test durable
-  split selection/execution/scoring, and run the existing 16 items with
-  one installed model as a separately labeled local control.
+- Hosted preflight recorded 16 configuration blocks and made zero hosted
+  generation requests. The actual selector repeated all 16 IDs, prompt
+  hashes and decisions.
+- Qwen local control completed all 16 items across a four-item batch and
+  resume. Strict 10/16, normalized 11/16; every raw answer matched its
+  existing Phase 2 subset. Unchanged native benchmark files are preserved.
+- Thirty-two benchmark tests passed, including six new adapter tests for
+  provider/identity errors, unknown metadata and interrupted requests.
+  Next: validate replay and publish the final report and demo updates.
+- Local checkpoints and saved scores are under
+  `Sports Analytics/benchmarks/results/research-v1.3/`. Use
+  `python -m benchmarks.research.routed_execution --help` from
+  `Sports Analytics/` to replay or resume.
 
 ## Phase 3 checkpoint
 

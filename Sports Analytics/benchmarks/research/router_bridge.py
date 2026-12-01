@@ -82,29 +82,44 @@ def select(public, router, out):
     return summary
 
 
-def score_receipts(public, private, selection, receipts):
-    _, references = validate_references(public, private)
+def selection_records(public, selection):
     if (selection.get("version") != VERSION or selection.get("kind") != "selection_only"
             or selection.get("benchmark_version") != public["version"]
             or selection.get("benchmark_sha256") != digest(public)):
         raise ValueError("Selection and benchmark do not match")
-    if (receipts.get("version") != VERSION or receipts.get("selection_sha256") != digest(selection)
-            or receipts.get("kind") not in {"external", "fixture"}):
-        raise ValueError("Use a versioned response receipt tied to this exact selection")
     rows = index(selection["decisions"])
     scoped = selection_subset(public)
     if list(rows) != [q["id"] for q in scoped]:
         raise ValueError("Selection does not cover the fixed router subset")
-    answers = index(receipts["predictions"])
-    for key, answer in answers.items():
-        selected = rows.get(key, {}).get("selected_model")
-        if not selected or selected != answer.get("model"):
-            raise ValueError(f"{key}: response model must match a successful selection")
+    for q in scoped:
+        decision = rows[q["id"]]
+        labels = (decision.get("category_label"), decision.get("complexity_label"))
+        if labels != LABELS[q["category"]] or decision.get("prompt_sha256") != digest(SYSTEM + "\n\n" + prompt(q)):
+            raise ValueError(f"{q['id']}: selection used different labels or prompt")
+    return rows, scoped
+
+
+def scoped_benchmark(public, private, scoped):
+    _, references = validate_references(public, private)
     scoped_public = {**public, "version": f"{public['version']}-router-subset",
                      "questions": scoped, "kind": "router_subset",
                      "counts": dict(Counter(q["sport"] for q in scoped))}
     scoped_private = {"version": scoped_public["version"], "benchmark_sha256": digest(scoped_public),
                       "references": [references[q["id"]] for q in scoped]}
+    return scoped_public, scoped_private
+
+
+def score_receipts(public, private, selection, receipts):
+    rows, scoped = selection_records(public, selection)
+    if (receipts.get("version") != VERSION or receipts.get("selection_sha256") != digest(selection)
+            or receipts.get("kind") not in {"external", "fixture"}):
+        raise ValueError("Use a versioned response receipt tied to this exact selection")
+    answers = index(receipts["predictions"])
+    for key, answer in answers.items():
+        selected = rows.get(key, {}).get("selected_model")
+        if not selected or selected != answer.get("model"):
+            raise ValueError(f"{key}: response model must match a successful selection")
+    scoped_public, scoped_private = scoped_benchmark(public, private, scoped)
     metadata = {"run_kind": f"router_receipts_{receipts['kind']}",
                 "full_benchmark_sha256": digest(public), "selection_sha256": digest(selection),
                 "router_file_sha256": selection["router_file_sha256"],
