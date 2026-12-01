@@ -1,5 +1,20 @@
 # SportsAI research release checkpoint
 
+## Phase 2 checkpoint
+
+- Baseline verified against open draft PR #1 at `dcc4f2e`; original
+  benchmark, predictions and v1.0 reports are preserved.
+- Comparator selected before inference: Phi-3.5 Mini `phi3.5:3.8b`,
+  3.82B Q4_0, MIT, 2.2 GB. This is the only new model download. Ollama
+  listed only `qwen2.5:3b`, no active model, and 51 GiB of disk was free.
+  Host memory reported by `memory_pressure -Q` was 16 GiB. Use one model
+  at a time, 2,048 context, and the locked v1.0 prompt and settings.
+- Next: independently reconcile all question evidence to Parquet, reproduce
+  strict and normalized baseline results, then run both checkpoints on the
+  unchanged benchmark into `Sports Analytics/benchmarks/results/research-v1.1/`.
+- Source references: [Phi model card](https://huggingface.co/microsoft/Phi-3.5-mini-instruct)
+  and [Ollama package](https://ollama.com/library/phi3.5:3.8b).
+
 ## Release checkpoint
 
 - Branch: `oles-data-evaluation-final-2026`, based on upstream
