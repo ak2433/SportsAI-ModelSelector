@@ -139,3 +139,10 @@ bytes were separately retained and its replacement verified.
 | Four candidates for later removal | `datasets/acquisition_diagnostics/summary.csv` and `datasets/acquisition_diagnostics/summary.md` only after confirming the retained JSON and event log; `datasets/download_logs/acquire_remaining_verified.pid` and `datasets/download_logs/long_run.pid` only after checking that neither currently identifies an active job. The diagnostic views are reproducible, and stale PIDs are operational markers. No deletion is authorized or executed here. |
 
 [Current acquisition handoff and selection](ACQUISITION_AND_DATASET_HANDOFF.md).
+
+## Integration preservation
+
+The [historical runner snapshot](archive/README.md) is an exact, inert
+archive of `datasets/acquire_long_run.py`. The maintained script represents
+the only other original source file. The fourteen original paths remain
+untouched. Generated logs, data and recovery state are left locally.

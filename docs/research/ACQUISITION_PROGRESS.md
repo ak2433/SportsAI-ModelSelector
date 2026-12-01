@@ -32,3 +32,9 @@ in the separate acquisition clone.
   files until the explicit cleanup review.
 - Keep the original 14 files and all raw archives local. No large crawl,
   dataset move or evaluation change is in scope.
+
+## Reconciliation checkpoint
+
+The shared data ignore rules live next to the datasets. The acquisition
+quick link lives in the dataset README. The historical runner is preserved
+as inert text and its SHA-256 matches the original Desktop bytes.

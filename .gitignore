@@ -175,12 +175,3 @@ datasets/wrc/raw/
 datasets/wrc/processed/
 datasets/wrestling/raw/
 datasets/wrestling/processed/
-# Acquisition archives and runtime state in the reorganized analytics tree
-/Sports Analytics/datasets/*/raw/
-/Sports Analytics/datasets/*/processed/
-/Sports Analytics/datasets/acquisition_state/
-/Sports Analytics/datasets/acquisition_diagnostics/
-/Sports Analytics/datasets/download_logs/
-/Sports Analytics/datasets/esports_dota2/metadata/opendota_cursor.json
-/Sports Analytics/datasets/esports_dota2/metadata/opendota_resume_v2.json
-/Sports Analytics/datasets/esports_dota2/metadata/opendota_resume_v2.lock

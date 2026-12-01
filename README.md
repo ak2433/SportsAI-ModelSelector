@@ -46,7 +46,3 @@ Task measurement:
 - Shojaee et al., [Illusion of Thinking](https://arxiv.org/abs/2506.06941)
 - [“Which LLM should I use?”](https://arxiv.org/abs/2402.01687) is a student user study. Use it later as a human-agreement evaluation, not as a scoring function.
 
-
-## Acquisition and dataset selection
-
-The [acquisition handoff](docs/research/ACQUISITION_AND_DATASET_HANDOFF.md) documents read-only audits, targeted downloads, OpenDota recovery, and the selected NBA and OpenF1 pilots. Raw archive files stay local.
