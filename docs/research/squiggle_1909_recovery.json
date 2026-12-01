@@ -1,0 +1,13 @@
+{
+  "status": "recovered",
+  "source": "https://api.squiggle.com.au/?q=games;year=1909",
+  "retrieved_at": "2026-12-01T19:35:58.115405+00:00",
+  "original_sha256": "8ae4efed3b65d11a30dfb9dc997a7de7efbec834a75b70bdd808831d46d08dae",
+  "backup_file": "1909.corrupt-8ae4efed3b65d11a30dfb9dc997a7de7efbec834a75b70bdd808831d46d08dae.json.gz",
+  "upstream_json_sha256": "3cf3a453680b557ed69866ba139a611c4f126afa4145a0f5a53c70785da68fa5",
+  "archive_sha256": "6a5917e9822ac41f85392de7a67d9d82c9a25a7a9d3a84ed82f53ce692cd2c4a",
+  "games": 94,
+  "finals": 4,
+  "from": "1909-05-01",
+  "through": "1909-10-02"
+}
