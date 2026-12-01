@@ -12,6 +12,7 @@ from .datasets import SOURCES
 from .report import report
 from .runner import run
 from .scoring import evaluate, validate_references
+from .validation import audit
 
 
 def positive(value):
@@ -55,6 +56,10 @@ def fixture(out):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(required=True, dest="command")
+    validate_cmd = sub.add_parser("validate", help="Audit local Parquet schemas and coverage")
+    validate_cmd.add_argument("--data-root", type=Path, default=Path("datasets"))
+    validate_cmd.add_argument("--out", type=Path, required=True)
+    validate_cmd.add_argument("--sport", choices=SOURCES, action="append")
     build_cmd = sub.add_parser("build", help="Generate deterministic public questions and references")
     build_cmd.add_argument("--data-root", type=Path, default=Path("datasets"))
     build_cmd.add_argument("--out", type=Path, required=True)
@@ -85,7 +90,14 @@ def main(argv=None):
 
     args = parser.parse_args(argv)
     try:
-        if args.command == "build":
+        if args.command == "validate":
+            manifest = audit(args.data_root, args.out, dict.fromkeys(args.sport or SOURCES))
+            statuses = [table["status"] for source in manifest["datasets"].values()
+                        for table in source["tables"].values()]
+            print(f"Audited {len(statuses)} table locations. See {args.out / 'DATA_VALIDATION.md'}.")
+            if set(statuses) - {"audited", "audited_with_flags"}:
+                return 1
+        elif args.command == "build":
             public, private = build(args.data_root, args.out, dict.fromkeys(args.sport or SOURCES),
                                     args.per_sport, args.seed)
             validate_references(public, private)
@@ -120,4 +132,4 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

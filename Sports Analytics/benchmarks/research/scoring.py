@@ -1,7 +1,7 @@
 """Validate third-party predictions and score a fixed benchmark."""
 
 from collections import Counter
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, InvalidOperation, localcontext
 import math
 import re
 from statistics import mean
@@ -76,7 +76,9 @@ def score_answer(answer, row, reference):
         tolerance = number(rule.get("absolute_tolerance", 0))
         if value is None:
             return "invalid"
-        correct = abs(value - number(target)) <= tolerance
+        with localcontext() as context:
+            context.prec = 384
+            correct = abs(value - number(target)) <= tolerance
     elif kind == "choice":
         if not isinstance(answer, str) or answer.strip().upper() not in row["options"]:
             return "invalid"

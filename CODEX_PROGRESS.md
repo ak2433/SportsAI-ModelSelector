@@ -18,3 +18,21 @@ produced tables and PNGs in the clone's ignored
 Earlier tests passed: 7 historical benchmark unittest cases and 8 statistics
 pytest cases. Next, add the other three source queries and run the fixed
 30-per-sport benchmark.
+
+## Four-sport benchmark and fixed run
+
+The 30-per-sport build and the second build produced byte-identical public and
+private files. The full Qwen2.5 3B run attempted 120 items and scored 71/120.
+It checkpointed predictions after each response. Raw predictions, private
+references, per-question outputs, coverage audit and figures are locally
+available in the clone's `Sports Analytics/benchmarks/results/research-v1/`.
+Run metadata and the benchmark hash are in the local `evaluation.json`.
+The core source audit completed for eight tables. It detected source-wide
+Retrosheet, nflverse and StatsBomb flags. The tests passed 14 historical and
+new benchmark checks. The legacy strict external validation passed with the
+prior prepared inputs and a copy of the existing index, including 1,701
+SPORTU videos. No new downloads were needed.
+
+Resume from `Sports Analytics/`: run `python -m unittest discover -s benchmarks/tests -v`
+and `python -m benchmarks.research --help`. Next, publish the aggregate
+result package, methodology, reproducibility instructions and review handoff.

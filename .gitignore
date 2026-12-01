@@ -175,3 +175,11 @@ datasets/wrc/raw/
 datasets/wrc/processed/
 datasets/wrestling/raw/
 datasets/wrestling/processed/
+# Local research data and outputs after the analytics directory move
+/Sports Analytics/benchmarks/results/
+/Sports Analytics/benchmarks/external_data/
+/Sports Analytics/benchmarks/runtime_data/
+/Sports Analytics/benchmarks/evaluator_private/
+/Sports Analytics/benchmarks/data/*.db*
+/Sports Analytics/datasets/*/raw/
+/Sports Analytics/datasets/*/processed/

@@ -1,6 +1,9 @@
 """Render saved evaluation aggregates as tables and figures."""
 
 import csv
+from pathlib import Path
+
+STATS_BOMB_LOGO = Path(__file__).resolve().parents[3] / "docs/research/assets/statsbomb-logo.png"
 
 
 def report(summary, out, figures=True):
@@ -53,6 +56,7 @@ def plot(summary, out):
         ("accuracy_by_task", summary["groups"]["category"], "Accuracy", "accuracy", None, "#26547c"),
         ("latency_by_sport", sport, "Client latency p50 (s)", "latency_ms", "p50", "#96540e"),
     ]
+    logo = plt.imread(STATS_BOMB_LOGO) if "soccer" in sport else None
     for filename, groups, label, metric, nested, color in panels:
         values = [(name.replace("_", " ").title(), row[metric] if nested is None else row[metric][nested],
                    row["scoreable"] if nested is None else row[metric]["n"]) for name, row in groups.items()]
@@ -61,7 +65,17 @@ def plot(summary, out):
         if not values:
             continue
         labels, measures, counts = zip(*values)
-        figure, ax = plt.subplots(figsize=(7.1, 3.25), layout="constrained")
+        if logo is None:
+            figure, ax = plt.subplots(figsize=(7.1, 3.25), layout="constrained")
+        else:
+            figure, (ax, footer) = plt.subplots(
+                2, 1, height_ratios=(1, 0.15), figsize=(7.1, 3.6), layout="constrained"
+            )
+            footer.set_axis_off()
+            footer.text(0, 0.5, "Soccer source: StatsBomb Open Data", va="center", fontsize=8)
+            logo_ax = footer.inset_axes((0.74, 0, 0.26, 1))
+            logo_ax.imshow(logo)
+            logo_ax.set_axis_off()
         bars = ax.barh(labels, measures, color=color, height=0.55)
         ax.invert_yaxis()
         ax.set_xlabel(label)
