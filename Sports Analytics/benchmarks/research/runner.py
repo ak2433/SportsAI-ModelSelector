@@ -1,7 +1,6 @@
 """Run an already-installed Ollama model against public question payloads."""
 
 from contextlib import contextmanager
-import fcntl
 import json
 import os
 from pathlib import Path
@@ -81,6 +80,11 @@ def checkpoint(path, value):
 
 @contextmanager
 def run_lock(path):
+    try:
+        import fcntl
+    except ImportError as exc:
+        raise ValueError("The native inference runner requires POSIX file locking") from exc
+
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.with_suffix(path.suffix + ".lock").open("a") as lock:
         try:

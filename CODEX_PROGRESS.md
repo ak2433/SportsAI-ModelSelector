@@ -1,5 +1,25 @@
 # SportsAI research release checkpoint
 
+## Phase 3 checkpoint
+
+- Verified the configured GitHub branches and draft PR #1. The current router
+  ships on upstream `main` at `22c124b`. No newer router branch or fork was
+  listed by the configured repository. Phase 3 continues from `7eba2c7`.
+- Actual router command works with explicit labels and the checked-in
+  470-record catalog snapshot. Local classifier checkpoints are absent.
+  Hosted inference has no completed sports evaluation in this checkout.
+- The selection bridge exercised 16 locked benchmark items. It obtained
+  12 GLM-5.3 and 4 Claude Fable decisions, without hosted inference.
+  The evaluator receipt bridge was tested using labeled fixtures.
+- Twenty-six benchmark and router tests passed after the bridge. Current
+  hardware details and matching historical Metal traces were located.
+  Next: clean-export portability, acquisition inventory, meeting brief, and
+  final GitHub verification. Original v1.0 and v1.1 results are preserved.
+- From `Sports Analytics/`, run
+  `python -m benchmarks.research.router_bridge --help`.
+  The selection run is saved locally in
+  `benchmarks/results/research-v1.2/router/selection.json`.
+
 ## Phase 2 checkpoint
 
 - Baseline verified against open draft PR #1 at `dcc4f2e`; original
