@@ -1,57 +1,80 @@
 # Supervisor demo
 
-Allow 5–10 minutes. Use the saved experiment for the research result and
-the CLI to show that the workflow is reproducible.
+Allow 5–10 minutes. Use the recorded model outputs for the comparison.
+Commands are run from the release clone root with the researcher Python
+environment active. Save time by using the published figures if the raw
+local artifacts are unavailable.
 
-## Start with the result (2 minutes)
+## 1. Show the sports data and benchmark (2 minutes)
 
-Open the [results report](RESULTS.md) and its accuracy-by-task figure. Point
-to 32/32 direct table lookups and 3/28 multi-step items. Explain that each
-question supplies a small table derived from sports records. Strict
-formatting affected the multiple-choice questions. The single model and
-repeated templates limit the scope of the findings.
-
-## Show the reproducible scorer (2 minutes)
-
-From the repository root, using Python 3.12:
+Open the [source audit](DATA_VALIDATION.md). Point out Retrosheet baseball
+plays, nflverse American football plays, Cricsheet cricket deliveries,
+and StatsBomb soccer events. The v1.1 verifier reconstructed all 120
+questions, 30 per sport. The complete regenerated benchmark is local.
 
 ```bash
 cd "Sports Analytics"
+BASE=benchmarks/results/research-v1
+NEXT=benchmarks/results/research-v1.1
+python -c 'import json, sys; b=json.load(open(sys.argv[1])); print(b["version"], b["counts"])' \
+  "$BASE/benchmark/questions.json"
+```
+
+## 2. Show actual model responses and deterministic scoring (2 minutes)
+
+```bash
+python - "$BASE" "$NEXT" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+base, runs = map(Path, sys.argv[1:])
+questions = json.loads((base / "benchmark/questions.json").read_text())["questions"]
+refs = {r["id"]: r["answer"] for r in json.loads(
+    (base / "benchmark/references.json").read_text())["references"]}
+answers = {
+    model: {r["id"]: r["raw_response"] for r in json.loads(
+        (runs / model / "predictions.json").read_text())["predictions"]}
+    for model in ("qwen", "phi")
+}
+for q in [questions[0], questions[3], next(
+    q for q in questions if q["category"] == "filtering"
+    and str(answers["qwen"][q["id"]]).strip().endswith(".")
+)]:
+    key = q["id"]
+    print(q["evidence"], q["question"], q.get("options", {}), sep="\n")
+    print("Expected:", refs[key], "Qwen:", repr(answers["qwen"][key]),
+          "Phi:", repr(answers["phi"][key]), "\n")
+PY
+python -m benchmarks.research compare --benchmark "$BASE/benchmark" \
+  --predictions "$NEXT/qwen/predictions.json" "$NEXT/phi/predictions.json" \
+  --out "$NEXT/supervisor-replay"
+```
+
+The comparer prints Qwen **71 strict / 81 normalized** and Phi **85 strict /
+85 normalized**, each out of 120. The punctuated answer demonstrates the
+normalization change. The arithmetic example exposes cases where the
+required value is recoverable from the evidence despite wrong answers.
+
+## 3. Interpret the comparison and show the handoff (2–4 minutes)
+
+Open the [accuracy-by-task figure](results/v1.1/model_accuracy_by_category.png).
+Both models scored 32/32 on direct lookups and 3/28 on multi-step arithmetic.
+Phi did better on two-cell addition (31/32 vs 25/32). The paired overall
+interval includes zero. The [latency figure](results/v1.1/model_latency.png)
+shows Qwen's faster observed responses.
+
+Show the [aggregate JSON](results/v1.1/comparison.json) and explain that Tony
+can join task scores, invalid rates and latency to a checkpoint digest. The
+sample is evidence-assisted, uses repeated templates and two checkpoints,
+and reflects one run per model on this host. More models and independently
+designed tasks would be needed to evaluate a general routing policy.
+[Full results and arithmetic probe](RESULTS_V1_1.md).
+
+If running without the original data and predictions, execute the synthetic
+software demo alongside the saved charts:
+
+```bash
 python -m benchmarks.research demo --out benchmarks/results/research-fixture
 cat benchmarks/results/research-fixture/summary.md
 ```
-
-The summary shows 1/2 correct for an intentionally synthetic fixture,
-with per-question scores and resource fields available beside it. Open
-`benchmarks/results/research-fixture/per_question.csv` to show the difference
-between the submitted and expected answers.
-
-## Show a real four-item run if the data and model are installed (3 minutes)
-
-Run from the analytics directory. Use the same environment as the
-[reproducibility guide](README.md).
-
-```bash
-DATA="/Users/oles_spodin/Desktop/SportsAI-ModelSelector-team/datasets"
-RUN=benchmarks/results/supervisor-live
-python -m benchmarks.research build --data-root "$DATA" --out "$RUN/benchmark" \
-  --sport baseball --per-sport 4
-python -m benchmarks.research run --questions "$RUN/benchmark/questions.json" \
-  --out "$RUN/predictions.json" --model qwen2.5:3b
-python -m benchmarks.research evaluate --benchmark "$RUN/benchmark" \
-  --predictions "$RUN/predictions.json" --out "$RUN"
-```
-
-The build reports four baseball questions. The native runner prints one
-progress line per response and the scorer prints the correct count. The
-earlier pilot scored 3/4. Present the saved full-run figure if Ollama
-is unavailable or loading takes too long.
-
-## Finish with the handoff (1 minute)
-
-Show the [data audit](DATA_VALIDATION.md) and
-[aggregate JSON](results/v1.0/evaluation.json). Explain why file fingerprints,
-benchmark identity, attempted counts and absent cost values matter before
-the selector compares different models. The four evaluated sports each
-have 30 questions. The historical benchmark cases remain available for
-other research questions.

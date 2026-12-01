@@ -1,0 +1,33 @@
+{
+  "version": "sportsai-arithmetic-steps-v1",
+  "n": 28,
+  "model": "qwen2.5:3b",
+  "outcomes": {
+    "original_correct": 3,
+    "exploratory_valid": 7,
+    "exploratory_final_correct": 2,
+    "exploratory_all_three_correct": 1,
+    "gained": 2,
+    "lost": 3
+  },
+  "overlapping_wrong_answer_matches": {
+    "absolute_sum_of_signed_team_differences": 2,
+    "absolute_gap_first_metric": 6,
+    "absolute_difference_first_team_only": 5,
+    "absolute_difference_second_team_only": 2,
+    "absolute_gap_second_metric": 2
+  },
+  "fixed_output_tokens_by_category": {
+    "calculation": 94,
+    "filtering": 68,
+    "multi_step": 69,
+    "retrieval": 84
+  },
+  "probe_output_tokens": 268,
+  "settings": {
+    "temperature": 0,
+    "seed": 4900,
+    "num_predict": 96,
+    "num_ctx": 2048
+  }
+}

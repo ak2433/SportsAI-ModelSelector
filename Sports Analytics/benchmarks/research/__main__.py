@@ -7,6 +7,7 @@ from urllib.error import URLError
 
 from benchmarks.common import iter_jsonl, read_json, write_json
 
+from .arithmetic import arithmetic_analysis
 from .benchmark import SEED, build, write_benchmark
 from .comparison import compare_files
 from .datasets import SOURCES
@@ -81,6 +82,8 @@ def main(argv=None):
     run_cmd.add_argument("--model", default="qwen2.5:3b")
     run_cmd.add_argument("--max-requests", type=positive)
     run_cmd.add_argument("--timeout", type=positive, default=90)
+    run_cmd.add_argument("--arithmetic-probe", action="store_true",
+                         help="Exploratory multi-step prompt; use a separate output file")
 
     evaluate_cmd = sub.add_parser("evaluate", help="Score saved JSON or JSONL predictions")
     evaluate_cmd.add_argument("--benchmark", type=Path, required=True)
@@ -93,6 +96,12 @@ def main(argv=None):
     compare_cmd.add_argument("--benchmark", type=Path, required=True)
     compare_cmd.add_argument("--predictions", type=Path, nargs=2, required=True, metavar=("LEFT", "RIGHT"))
     compare_cmd.add_argument("--out", type=Path, required=True)
+
+    probe_cmd = sub.add_parser("analyze-arithmetic", help="Analyze the separate exploratory run")
+    probe_cmd.add_argument("--benchmark", type=Path, required=True)
+    probe_cmd.add_argument("--fixed", type=Path, required=True)
+    probe_cmd.add_argument("--probe", type=Path, required=True)
+    probe_cmd.add_argument("--out", type=Path, required=True)
 
     report_cmd = sub.add_parser("report", help="Generate a table and figures from evaluation JSON")
     report_cmd.add_argument("--evaluation", type=Path, required=True)
@@ -120,7 +129,8 @@ def main(argv=None):
             validate_references(public, private)
             print(public["counts"])
         elif args.command == "run":
-            run(read_json(args.questions), args.out, args.model, args.max_requests, args.timeout)
+            run(read_json(args.questions), args.out, args.model, args.max_requests, args.timeout,
+                arithmetic_probe=args.arithmetic_probe)
         elif args.command == "evaluate":
             public = read_json(args.benchmark / "questions.json")
             private = read_json(args.benchmark / "references.json")
@@ -146,6 +156,9 @@ def main(argv=None):
             for name, scores in summary["groups"][0]["models"].items():
                 print(f"{name}: " + ", ".join(
                     f"{mode} {row['correct']}/{row['n']}" for mode, row in scores.items()))
+        elif args.command == "analyze-arithmetic":
+            summary = arithmetic_analysis(args.benchmark, args.fixed, args.probe, args.out)
+            print(summary["outcomes"])
         elif args.command == "report":
             report(read_json(args.evaluation), args.out, figures=not args.no_figures)
         else:

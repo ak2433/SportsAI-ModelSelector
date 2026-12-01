@@ -122,3 +122,58 @@ by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org"
 Generated evidence tables, references, raw predictions and full per-question
 outputs stay in ignored local directories. Git tracks the source digests,
 audit statistics, original code, aggregate measurements, and figures.
+
+## Phase 2 reproducibility
+
+The [v1.1 results](RESULTS_V1_1.md) use the locked v1.0 benchmark and a new
+optional normalized scoring policy. Run the following from
+`Sports Analytics/` after the setup above. With the original predictions on
+disk, strict and normalized replay requires no model start.
+
+```bash
+BASE=benchmarks/results/research-v1
+NEXT=benchmarks/results/research-v1.1
+python -m benchmarks.research verify --benchmark "$BASE/benchmark" \
+  --lock ../docs/research/results/v1.0/benchmark_lock.json \
+  --data-root "$DATA" --out "$NEXT/verification"
+python -m benchmarks.research evaluate --benchmark "$BASE/benchmark" \
+  --predictions "$BASE/predictions.json" --out "$NEXT/baseline-strict"
+cmp "$BASE/evaluation.json" "$NEXT/baseline-strict/evaluation.json"
+python -m benchmarks.research evaluate --benchmark "$BASE/benchmark" \
+  --predictions "$BASE/predictions.json" --scoring normalized \
+  --out "$NEXT/baseline-normalized"
+```
+
+For two fresh runs, check the installed tags and executable digests using
+`ollama list`. Run one at a time. Let the first model expire before starting
+the next and confirm `ollama ps` is idle. Reuse the existing output path to
+resume a partial run, or use separate paths for an independent repeat.
+
+```bash
+python -m benchmarks.research run --questions "$BASE/benchmark/questions.json" \
+  --model phi3.5:3.8b --out "$NEXT/phi/predictions.json"
+
+# Wait for 'ollama ps' to show no active runner.
+python -m benchmarks.research run --questions "$BASE/benchmark/questions.json" \
+  --model qwen2.5:3b --out "$NEXT/qwen/predictions.json"
+python -m benchmarks.research compare --benchmark "$BASE/benchmark" \
+  --predictions "$NEXT/qwen/predictions.json" "$NEXT/phi/predictions.json" \
+  --out "$NEXT/comparison"
+```
+
+The comparator requires two different checkpoint digests, matching
+benchmark and protocol metadata, and an attempted prediction for every
+question. It saves strict and normalized per-question results privately
+and writes the aggregate JSON, CSV and PNGs. The committed aggregate and
+figures are in `docs/research/results/v1.1/`. Build the benchmark first from
+the pinned Parquet if the original generated question files are absent.
+
+The optional probe uses a separate prediction path and command:
+
+```bash
+python -m benchmarks.research run --questions "$BASE/benchmark/questions.json" \
+  --model qwen2.5:3b --arithmetic-probe --out "$NEXT/probe/predictions.json"
+python -m benchmarks.research analyze-arithmetic --benchmark "$BASE/benchmark" \
+  --fixed "$NEXT/qwen/predictions.json" --probe "$NEXT/probe/predictions.json" \
+  --out "$NEXT/probe-analysis"
+```

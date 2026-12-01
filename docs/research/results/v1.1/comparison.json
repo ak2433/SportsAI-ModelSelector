@@ -1,0 +1,1398 @@
+{
+  "version": "sportsai-comparison-v1.1",
+  "benchmark_version": "sportsai-structured-v1.0",
+  "benchmark_sha256": "9940a0a85ba03ba86441f46595b91a5dd2f9f79bfefa34ac3776a359a6daab81",
+  "model_order": [
+    "qwen2.5:3b",
+    "phi3.5:3.8b"
+  ],
+  "runs": {
+    "qwen2.5:3b": {
+      "model": "qwen2.5:3b",
+      "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "provider": "Ollama",
+      "runtime_version": "0.40.16",
+      "run_kind": "real_model",
+      "benchmark_version": "sportsai-structured-v1.0",
+      "benchmark_sha256": "9940a0a85ba03ba86441f46595b91a5dd2f9f79bfefa34ac3776a359a6daab81",
+      "prompt_version": "sportsai-evidence-prompt-v1",
+      "settings": {
+        "temperature": 0,
+        "seed": 4900,
+        "num_predict": 32,
+        "num_ctx": 2048
+      },
+      "timeout_seconds": 90
+    },
+    "phi3.5:3.8b": {
+      "model": "phi3.5:3.8b",
+      "model_digest": "61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba",
+      "provider": "Ollama",
+      "runtime_version": "0.40.16",
+      "run_kind": "real_model",
+      "benchmark_version": "sportsai-structured-v1.0",
+      "benchmark_sha256": "9940a0a85ba03ba86441f46595b91a5dd2f9f79bfefa34ac3776a359a6daab81",
+      "prompt_version": "sportsai-evidence-prompt-v1",
+      "settings": {
+        "temperature": 0,
+        "seed": 4900,
+        "num_predict": 32,
+        "num_ctx": 2048
+      },
+      "timeout_seconds": 90
+    }
+  },
+  "scoring_versions": {
+    "strict": "sportsai-scoring-v1",
+    "normalized": "sportsai-scoring-v1.1-normalized"
+  },
+  "intervals": {
+    "individual": "Wilson 95%",
+    "paired": "paired percentile bootstrap 95%, by sport",
+    "replicates": 10000,
+    "seed": 4900,
+    "gap": "second model minus first model"
+  },
+  "groups": [
+    {
+      "axis": "overall",
+      "group": "all",
+      "models": {
+        "qwen2.5:3b": {
+          "strict": {
+            "n": 120,
+            "correct": 71,
+            "invalid": 12,
+            "missing": 0,
+            "accuracy": 0.5916666666666667,
+            "wilson_95": [
+              0.5022078316314156,
+              0.6754386545251554
+            ]
+          },
+          "normalized": {
+            "n": 120,
+            "correct": 81,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 0.675,
+            "wilson_95": [
+              0.5869018408594733,
+              0.7522414508939805
+            ]
+          }
+        },
+        "phi3.5:3.8b": {
+          "strict": {
+            "n": 120,
+            "correct": 85,
+            "invalid": 8,
+            "missing": 0,
+            "accuracy": 0.7083333333333334,
+            "wilson_95": [
+              0.6215576502025923,
+              0.7821843637896146
+            ]
+          },
+          "normalized": {
+            "n": 120,
+            "correct": 85,
+            "invalid": 8,
+            "missing": 0,
+            "accuracy": 0.7083333333333334,
+            "wilson_95": [
+              0.6215576502025923,
+              0.7821843637896146
+            ]
+          }
+        }
+      },
+      "paired": {
+        "strict": {
+          "n": 120,
+          "both_correct": 67,
+          "left_only": 4,
+          "right_only": 18,
+          "neither": 31,
+          "gap": 0.11666666666666667,
+          "bootstrap_95": [
+            0.041666666666666664,
+            0.19166666666666668
+          ]
+        },
+        "normalized": {
+          "n": 120,
+          "both_correct": 76,
+          "left_only": 5,
+          "right_only": 9,
+          "neither": 30,
+          "gap": 0.03333333333333333,
+          "bootstrap_95": [
+            -0.025,
+            0.09166666666666666
+          ]
+        }
+      }
+    },
+    {
+      "axis": "sport",
+      "group": "american_football",
+      "models": {
+        "qwen2.5:3b": {
+          "strict": {
+            "n": 30,
+            "correct": 18,
+            "invalid": 3,
+            "missing": 0,
+            "accuracy": 0.6,
+            "wilson_95": [
+              0.42320360253322475,
+              0.7540937188319815
+            ]
+          },
+          "normalized": {
+            "n": 30,
+            "correct": 20,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 0.6666666666666666,
+            "wilson_95": [
+              0.4878005164454384,
+              0.8076950191632386
+            ]
+          }
+        },
+        "phi3.5:3.8b": {
+          "strict": {
+            "n": 30,
+            "correct": 21,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 0.7,
+            "wilson_95": [
+              0.5212421254128504,
+              0.8333525173175619
+            ]
+          },
+          "normalized": {
+            "n": 30,
+            "correct": 21,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 0.7,
+            "wilson_95": [
+              0.5212421254128504,
+              0.8333525173175619
+            ]
+          }
+        }
+      },
+      "paired": {
+        "strict": {
+          "n": 30,
+          "both_correct": 17,
+          "left_only": 1,
+          "right_only": 4,
+          "neither": 8,
+          "gap": 0.1,
+          "bootstrap_95": [
+            -0.03333333333333333,
+            0.23333333333333334
+          ]
+        },
+        "normalized": {
+          "n": 30,
+          "both_correct": 19,
+          "left_only": 1,
+          "right_only": 2,
+          "neither": 8,
+          "gap": 0.03333333333333333,
+          "bootstrap_95": [
+            -0.06666666666666667,
+            0.16666666666666666
+          ]
+        }
+      }
+    },
+    {
+      "axis": "sport",
+      "group": "baseball",
+      "models": {
+        "qwen2.5:3b": {
+          "strict": {
+            "n": 30,
+            "correct": 19,
+            "invalid": 2,
+            "missing": 0,
+            "accuracy": 0.6333333333333333,
+            "wilson_95": [
+              0.4551356365479487,
+              0.7812607919389929
+            ]
+          },
+          "normalized": {
+            "n": 30,
+            "correct": 21,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 0.7,
+            "wilson_95": [
+              0.5212421254128504,
+              0.8333525173175619
+            ]
+          }
+        },
+        "phi3.5:3.8b": {
+          "strict": {
+            "n": 30,
+            "correct": 22,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 0.7333333333333333,
+            "wilson_95": [
+              0.555520383048111,
+              0.8581733668040368
+            ]
+          },
+          "normalized": {
+            "n": 30,
+            "correct": 22,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 0.7333333333333333,
+            "wilson_95": [
+              0.555520383048111,
+              0.8581733668040368
+            ]
+          }
+        }
+      },
+      "paired": {
+        "strict": {
+          "n": 30,
+          "both_correct": 19,
+          "left_only": 0,
+          "right_only": 3,
+          "neither": 8,
+          "gap": 0.1,
+          "bootstrap_95": [
+            0.0,
+            0.2
+          ]
+        },
+        "normalized": {
+          "n": 30,
+          "both_correct": 21,
+          "left_only": 0,
+          "right_only": 1,
+          "neither": 8,
+          "gap": 0.03333333333333333,
+          "bootstrap_95": [
+            0.0,
+            0.1
+          ]
+        }
+      }
+    },
+    {
+      "axis": "sport",
+      "group": "cricket",
+      "models": {
+        "qwen2.5:3b": {
+          "strict": {
+            "n": 30,
+            "correct": 18,
+            "invalid": 3,
+            "missing": 0,
+            "accuracy": 0.6,
+            "wilson_95": [
+              0.42320360253322475,
+              0.7540937188319815
+            ]
+          },
+          "normalized": {
+            "n": 30,
+            "correct": 20,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 0.6666666666666666,
+            "wilson_95": [
+              0.4878005164454384,
+              0.8076950191632386
+            ]
+          }
+        },
+        "phi3.5:3.8b": {
+          "strict": {
+            "n": 30,
+            "correct": 21,
+            "invalid": 2,
+            "missing": 0,
+            "accuracy": 0.7,
+            "wilson_95": [
+              0.5212421254128504,
+              0.8333525173175619
+            ]
+          },
+          "normalized": {
+            "n": 30,
+            "correct": 21,
+            "invalid": 2,
+            "missing": 0,
+            "accuracy": 0.7,
+            "wilson_95": [
+              0.5212421254128504,
+              0.8333525173175619
+            ]
+          }
+        }
+      },
+      "paired": {
+        "strict": {
+          "n": 30,
+          "both_correct": 16,
+          "left_only": 2,
+          "right_only": 5,
+          "neither": 7,
+          "gap": 0.1,
+          "bootstrap_95": [
+            -0.06666666666666667,
+            0.26666666666666666
+          ]
+        },
+        "normalized": {
+          "n": 30,
+          "both_correct": 18,
+          "left_only": 2,
+          "right_only": 3,
+          "neither": 7,
+          "gap": 0.03333333333333333,
+          "bootstrap_95": [
+            -0.1,
+            0.16666666666666666
+          ]
+        }
+      }
+    },
+    {
+      "axis": "sport",
+      "group": "soccer",
+      "models": {
+        "qwen2.5:3b": {
+          "strict": {
+            "n": 30,
+            "correct": 16,
+            "invalid": 4,
+            "missing": 0,
+            "accuracy": 0.5333333333333333,
+            "wilson_95": [
+              0.36142299619873297,
+              0.6976761109230025
+            ]
+          },
+          "normalized": {
+            "n": 30,
+            "correct": 20,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 0.6666666666666666,
+            "wilson_95": [
+              0.4878005164454384,
+              0.8076950191632386
+            ]
+          }
+        },
+        "phi3.5:3.8b": {
+          "strict": {
+            "n": 30,
+            "correct": 21,
+            "invalid": 6,
+            "missing": 0,
+            "accuracy": 0.7,
+            "wilson_95": [
+              0.5212421254128504,
+              0.8333525173175619
+            ]
+          },
+          "normalized": {
+            "n": 30,
+            "correct": 21,
+            "invalid": 6,
+            "missing": 0,
+            "accuracy": 0.7,
+            "wilson_95": [
+              0.5212421254128504,
+              0.8333525173175619
+            ]
+          }
+        }
+      },
+      "paired": {
+        "strict": {
+          "n": 30,
+          "both_correct": 15,
+          "left_only": 1,
+          "right_only": 6,
+          "neither": 8,
+          "gap": 0.16666666666666666,
+          "bootstrap_95": [
+            0.0,
+            0.3333333333333333
+          ]
+        },
+        "normalized": {
+          "n": 30,
+          "both_correct": 18,
+          "left_only": 2,
+          "right_only": 3,
+          "neither": 7,
+          "gap": 0.03333333333333333,
+          "bootstrap_95": [
+            -0.1,
+            0.16666666666666666
+          ]
+        }
+      }
+    },
+    {
+      "axis": "category",
+      "group": "retrieval",
+      "models": {
+        "qwen2.5:3b": {
+          "strict": {
+            "n": 32,
+            "correct": 32,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 1.0,
+            "wilson_95": [
+              0.8928208017449293,
+              1
+            ]
+          },
+          "normalized": {
+            "n": 32,
+            "correct": 32,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 1.0,
+            "wilson_95": [
+              0.8928208017449293,
+              1
+            ]
+          }
+        },
+        "phi3.5:3.8b": {
+          "strict": {
+            "n": 32,
+            "correct": 32,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 1.0,
+            "wilson_95": [
+              0.8928208017449293,
+              1
+            ]
+          },
+          "normalized": {
+            "n": 32,
+            "correct": 32,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 1.0,
+            "wilson_95": [
+              0.8928208017449293,
+              1
+            ]
+          }
+        }
+      },
+      "paired": {
+        "strict": {
+          "n": 32,
+          "both_correct": 32,
+          "left_only": 0,
+          "right_only": 0,
+          "neither": 0,
+          "gap": 0.0,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "normalized": {
+          "n": 32,
+          "both_correct": 32,
+          "left_only": 0,
+          "right_only": 0,
+          "neither": 0,
+          "gap": 0.0,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "axis": "category",
+      "group": "calculation",
+      "models": {
+        "qwen2.5:3b": {
+          "strict": {
+            "n": 32,
+            "correct": 25,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 0.78125,
+            "wilson_95": [
+              0.6124500635075647,
+              0.8897616374739581
+            ]
+          },
+          "normalized": {
+            "n": 32,
+            "correct": 25,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 0.78125,
+            "wilson_95": [
+              0.6124500635075647,
+              0.8897616374739581
+            ]
+          }
+        },
+        "phi3.5:3.8b": {
+          "strict": {
+            "n": 32,
+            "correct": 31,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 0.96875,
+            "wilson_95": [
+              0.8425573617998744,
+              0.9944621398359969
+            ]
+          },
+          "normalized": {
+            "n": 32,
+            "correct": 31,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 0.96875,
+            "wilson_95": [
+              0.8425573617998744,
+              0.9944621398359969
+            ]
+          }
+        }
+      },
+      "paired": {
+        "strict": {
+          "n": 32,
+          "both_correct": 25,
+          "left_only": 0,
+          "right_only": 6,
+          "neither": 1,
+          "gap": 0.1875,
+          "bootstrap_95": [
+            0.0625,
+            0.3125
+          ]
+        },
+        "normalized": {
+          "n": 32,
+          "both_correct": 25,
+          "left_only": 0,
+          "right_only": 6,
+          "neither": 1,
+          "gap": 0.1875,
+          "bootstrap_95": [
+            0.0625,
+            0.3125
+          ]
+        }
+      }
+    },
+    {
+      "axis": "category",
+      "group": "filtering",
+      "models": {
+        "qwen2.5:3b": {
+          "strict": {
+            "n": 28,
+            "correct": 11,
+            "invalid": 12,
+            "missing": 0,
+            "accuracy": 0.39285714285714285,
+            "wilson_95": [
+              0.2356568654157959,
+              0.5759095570340281
+            ]
+          },
+          "normalized": {
+            "n": 28,
+            "correct": 21,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 0.75,
+            "wilson_95": [
+              0.5664432968100104,
+              0.8732350508070668
+            ]
+          }
+        },
+        "phi3.5:3.8b": {
+          "strict": {
+            "n": 28,
+            "correct": 19,
+            "invalid": 4,
+            "missing": 0,
+            "accuracy": 0.6785714285714286,
+            "wilson_95": [
+              0.49338843180857617,
+              0.8206675307750504
+            ]
+          },
+          "normalized": {
+            "n": 28,
+            "correct": 19,
+            "invalid": 4,
+            "missing": 0,
+            "accuracy": 0.6785714285714286,
+            "wilson_95": [
+              0.49338843180857617,
+              0.8206675307750504
+            ]
+          }
+        }
+      },
+      "paired": {
+        "strict": {
+          "n": 28,
+          "both_correct": 8,
+          "left_only": 3,
+          "right_only": 11,
+          "neither": 6,
+          "gap": 0.2857142857142857,
+          "bootstrap_95": [
+            0.03571428571428571,
+            0.5
+          ]
+        },
+        "normalized": {
+          "n": 28,
+          "both_correct": 17,
+          "left_only": 4,
+          "right_only": 2,
+          "neither": 5,
+          "gap": -0.07142857142857142,
+          "bootstrap_95": [
+            -0.25,
+            0.10714285714285714
+          ]
+        }
+      }
+    },
+    {
+      "axis": "category",
+      "group": "multi_step",
+      "models": {
+        "qwen2.5:3b": {
+          "strict": {
+            "n": 28,
+            "correct": 3,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 0.10714285714285714,
+            "wilson_95": [
+              0.03711836682929999,
+              0.27195851548672156
+            ]
+          },
+          "normalized": {
+            "n": 28,
+            "correct": 3,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 0.10714285714285714,
+            "wilson_95": [
+              0.03711836682929999,
+              0.27195851548672156
+            ]
+          }
+        },
+        "phi3.5:3.8b": {
+          "strict": {
+            "n": 28,
+            "correct": 3,
+            "invalid": 4,
+            "missing": 0,
+            "accuracy": 0.10714285714285714,
+            "wilson_95": [
+              0.03711836682929999,
+              0.27195851548672156
+            ]
+          },
+          "normalized": {
+            "n": 28,
+            "correct": 3,
+            "invalid": 4,
+            "missing": 0,
+            "accuracy": 0.10714285714285714,
+            "wilson_95": [
+              0.03711836682929999,
+              0.27195851548672156
+            ]
+          }
+        }
+      },
+      "paired": {
+        "strict": {
+          "n": 28,
+          "both_correct": 2,
+          "left_only": 1,
+          "right_only": 1,
+          "neither": 24,
+          "gap": 0.0,
+          "bootstrap_95": [
+            -0.07142857142857142,
+            0.10714285714285714
+          ]
+        },
+        "normalized": {
+          "n": 28,
+          "both_correct": 2,
+          "left_only": 1,
+          "right_only": 1,
+          "neither": 24,
+          "gap": 0.0,
+          "bootstrap_95": [
+            -0.07142857142857142,
+            0.10714285714285714
+          ]
+        }
+      }
+    },
+    {
+      "axis": "difficulty",
+      "group": "easy",
+      "models": {
+        "qwen2.5:3b": {
+          "strict": {
+            "n": 32,
+            "correct": 32,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 1.0,
+            "wilson_95": [
+              0.8928208017449293,
+              1
+            ]
+          },
+          "normalized": {
+            "n": 32,
+            "correct": 32,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 1.0,
+            "wilson_95": [
+              0.8928208017449293,
+              1
+            ]
+          }
+        },
+        "phi3.5:3.8b": {
+          "strict": {
+            "n": 32,
+            "correct": 32,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 1.0,
+            "wilson_95": [
+              0.8928208017449293,
+              1
+            ]
+          },
+          "normalized": {
+            "n": 32,
+            "correct": 32,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 1.0,
+            "wilson_95": [
+              0.8928208017449293,
+              1
+            ]
+          }
+        }
+      },
+      "paired": {
+        "strict": {
+          "n": 32,
+          "both_correct": 32,
+          "left_only": 0,
+          "right_only": 0,
+          "neither": 0,
+          "gap": 0.0,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "normalized": {
+          "n": 32,
+          "both_correct": 32,
+          "left_only": 0,
+          "right_only": 0,
+          "neither": 0,
+          "gap": 0.0,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "axis": "difficulty",
+      "group": "medium",
+      "models": {
+        "qwen2.5:3b": {
+          "strict": {
+            "n": 60,
+            "correct": 36,
+            "invalid": 12,
+            "missing": 0,
+            "accuracy": 0.6,
+            "wilson_95": [
+              0.4736605349204075,
+              0.7143050946511744
+            ]
+          },
+          "normalized": {
+            "n": 60,
+            "correct": 46,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 0.7666666666666667,
+            "wilson_95": [
+              0.6456372962239805,
+              0.8556043826335717
+            ]
+          }
+        },
+        "phi3.5:3.8b": {
+          "strict": {
+            "n": 60,
+            "correct": 50,
+            "invalid": 4,
+            "missing": 0,
+            "accuracy": 0.8333333333333334,
+            "wilson_95": [
+              0.7196838683638547,
+              0.9068682302080855
+            ]
+          },
+          "normalized": {
+            "n": 60,
+            "correct": 50,
+            "invalid": 4,
+            "missing": 0,
+            "accuracy": 0.8333333333333334,
+            "wilson_95": [
+              0.7196838683638547,
+              0.9068682302080855
+            ]
+          }
+        }
+      },
+      "paired": {
+        "strict": {
+          "n": 60,
+          "both_correct": 33,
+          "left_only": 3,
+          "right_only": 17,
+          "neither": 7,
+          "gap": 0.23333333333333334,
+          "bootstrap_95": [
+            0.1,
+            0.36666666666666664
+          ]
+        },
+        "normalized": {
+          "n": 60,
+          "both_correct": 42,
+          "left_only": 4,
+          "right_only": 8,
+          "neither": 6,
+          "gap": 0.06666666666666667,
+          "bootstrap_95": [
+            -0.05,
+            0.18333333333333332
+          ]
+        }
+      }
+    },
+    {
+      "axis": "difficulty",
+      "group": "hard",
+      "models": {
+        "qwen2.5:3b": {
+          "strict": {
+            "n": 28,
+            "correct": 3,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 0.10714285714285714,
+            "wilson_95": [
+              0.03711836682929999,
+              0.27195851548672156
+            ]
+          },
+          "normalized": {
+            "n": 28,
+            "correct": 3,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 0.10714285714285714,
+            "wilson_95": [
+              0.03711836682929999,
+              0.27195851548672156
+            ]
+          }
+        },
+        "phi3.5:3.8b": {
+          "strict": {
+            "n": 28,
+            "correct": 3,
+            "invalid": 4,
+            "missing": 0,
+            "accuracy": 0.10714285714285714,
+            "wilson_95": [
+              0.03711836682929999,
+              0.27195851548672156
+            ]
+          },
+          "normalized": {
+            "n": 28,
+            "correct": 3,
+            "invalid": 4,
+            "missing": 0,
+            "accuracy": 0.10714285714285714,
+            "wilson_95": [
+              0.03711836682929999,
+              0.27195851548672156
+            ]
+          }
+        }
+      },
+      "paired": {
+        "strict": {
+          "n": 28,
+          "both_correct": 2,
+          "left_only": 1,
+          "right_only": 1,
+          "neither": 24,
+          "gap": 0.0,
+          "bootstrap_95": [
+            -0.07142857142857142,
+            0.10714285714285714
+          ]
+        },
+        "normalized": {
+          "n": 28,
+          "both_correct": 2,
+          "left_only": 1,
+          "right_only": 1,
+          "neither": 24,
+          "gap": 0.0,
+          "bootstrap_95": [
+            -0.07142857142857142,
+            0.10714285714285714
+          ]
+        }
+      }
+    },
+    {
+      "axis": "family",
+      "group": "numerical_reasoning",
+      "models": {
+        "qwen2.5:3b": {
+          "strict": {
+            "n": 60,
+            "correct": 28,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 0.4666666666666667,
+            "wilson_95": [
+              0.34627906041438494,
+              0.5910657297284211
+            ]
+          },
+          "normalized": {
+            "n": 60,
+            "correct": 28,
+            "invalid": 0,
+            "missing": 0,
+            "accuracy": 0.4666666666666667,
+            "wilson_95": [
+              0.34627906041438494,
+              0.5910657297284211
+            ]
+          }
+        },
+        "phi3.5:3.8b": {
+          "strict": {
+            "n": 60,
+            "correct": 34,
+            "invalid": 4,
+            "missing": 0,
+            "accuracy": 0.5666666666666667,
+            "wilson_95": [
+              0.44103438776125564,
+              0.6842760319531324
+            ]
+          },
+          "normalized": {
+            "n": 60,
+            "correct": 34,
+            "invalid": 4,
+            "missing": 0,
+            "accuracy": 0.5666666666666667,
+            "wilson_95": [
+              0.44103438776125564,
+              0.6842760319531324
+            ]
+          }
+        }
+      },
+      "paired": {
+        "strict": {
+          "n": 60,
+          "both_correct": 27,
+          "left_only": 1,
+          "right_only": 7,
+          "neither": 25,
+          "gap": 0.1,
+          "bootstrap_95": [
+            0.016666666666666666,
+            0.18333333333333332
+          ]
+        },
+        "normalized": {
+          "n": 60,
+          "both_correct": 27,
+          "left_only": 1,
+          "right_only": 7,
+          "neither": 25,
+          "gap": 0.1,
+          "bootstrap_95": [
+            0.016666666666666666,
+            0.18333333333333332
+          ]
+        }
+      }
+    }
+  ],
+  "telemetry": {
+    "qwen2.5:3b": {
+      "overall": {
+        "latency_ms": {
+          "n": 120,
+          "mean": 187.4992048474572,
+          "sum": 22499.904581694864,
+          "p50": 171.31016706116498,
+          "p95": 217.2784999711439
+        },
+        "input_tokens": {
+          "n": 120,
+          "mean": 136.45833333333334,
+          "sum": 16375
+        },
+        "output_tokens": {
+          "n": 120,
+          "mean": 2.625,
+          "sum": 315
+        },
+        "tool_calls": {
+          "n": 120,
+          "mean": 0,
+          "sum": 0
+        },
+        "cost_usd": {
+          "n": 0,
+          "mean": null,
+          "sum": null
+        }
+      },
+      "by_sport": {
+        "american_football": {
+          "latency_ms": {
+            "n": 30,
+            "mean": 178.18798884594193,
+            "sum": 5345.639665378258,
+            "p50": 176.19874991942197,
+            "p95": 202.84249994438142
+          },
+          "input_tokens": {
+            "n": 30,
+            "mean": 137.03333333333333,
+            "sum": 4111
+          },
+          "output_tokens": {
+            "n": 30,
+            "mean": 2.8666666666666667,
+            "sum": 86
+          },
+          "tool_calls": {
+            "n": 30,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "baseball": {
+          "latency_ms": {
+            "n": 30,
+            "mean": 211.04861807931835,
+            "sum": 6331.458542379551,
+            "p50": 155.47404205426574,
+            "p95": 207.53500005230308
+          },
+          "input_tokens": {
+            "n": 30,
+            "mean": 128.26666666666668,
+            "sum": 3848
+          },
+          "output_tokens": {
+            "n": 30,
+            "mean": 2.2333333333333334,
+            "sum": 67
+          },
+          "tool_calls": {
+            "n": 30,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "cricket": {
+          "latency_ms": {
+            "n": 30,
+            "mean": 182.7510652326358,
+            "sum": 5482.531956979074,
+            "p50": 178.93270903732628,
+            "p95": 217.2784999711439
+          },
+          "input_tokens": {
+            "n": 30,
+            "mean": 139.03333333333333,
+            "sum": 4171
+          },
+          "output_tokens": {
+            "n": 30,
+            "mean": 2.933333333333333,
+            "sum": 88
+          },
+          "tool_calls": {
+            "n": 30,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "soccer": {
+          "latency_ms": {
+            "n": 30,
+            "mean": 178.00914723193273,
+            "sum": 5340.274416957982,
+            "p50": 174.53891597688198,
+            "p95": 231.65391699876636
+          },
+          "input_tokens": {
+            "n": 30,
+            "mean": 141.5,
+            "sum": 4245
+          },
+          "output_tokens": {
+            "n": 30,
+            "mean": 2.466666666666667,
+            "sum": 74
+          },
+          "tool_calls": {
+            "n": 30,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        }
+      }
+    },
+    "phi3.5:3.8b": {
+      "overall": {
+        "latency_ms": {
+          "n": 120,
+          "mean": 308.26479518242803,
+          "sum": 36991.77542189136,
+          "p50": 244.5543750654906,
+          "p95": 576.5214579878375
+        },
+        "input_tokens": {
+          "n": 120,
+          "mean": 150.41666666666666,
+          "sum": 18050
+        },
+        "output_tokens": {
+          "n": 120,
+          "mean": 3.45,
+          "sum": 414
+        },
+        "tool_calls": {
+          "n": 120,
+          "mean": 0,
+          "sum": 0
+        },
+        "cost_usd": {
+          "n": 0,
+          "mean": null,
+          "sum": null
+        }
+      },
+      "by_sport": {
+        "american_football": {
+          "latency_ms": {
+            "n": 30,
+            "mean": 244.71176673735803,
+            "sum": 7341.353002120741,
+            "p50": 236.13870900589973,
+            "p95": 296.0675830254331
+          },
+          "input_tokens": {
+            "n": 30,
+            "mean": 153.46666666666667,
+            "sum": 4604
+          },
+          "output_tokens": {
+            "n": 30,
+            "mean": 2.566666666666667,
+            "sum": 77
+          },
+          "tool_calls": {
+            "n": 30,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "baseball": {
+          "latency_ms": {
+            "n": 30,
+            "mean": 341.7428570644309,
+            "sum": 10252.285711932927,
+            "p50": 220.07579205092043,
+            "p95": 349.26399996038526
+          },
+          "input_tokens": {
+            "n": 30,
+            "mean": 140.16666666666666,
+            "sum": 4205
+          },
+          "output_tokens": {
+            "n": 30,
+            "mean": 2.1333333333333333,
+            "sum": 64
+          },
+          "tool_calls": {
+            "n": 30,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "cricket": {
+          "latency_ms": {
+            "n": 30,
+            "mean": 273.6572902572031,
+            "sum": 8209.718707716092,
+            "p50": 257.7179999789223,
+            "p95": 402.3488329257816
+          },
+          "input_tokens": {
+            "n": 30,
+            "mean": 151.3,
+            "sum": 4539
+          },
+          "output_tokens": {
+            "n": 30,
+            "mean": 3.2,
+            "sum": 96
+          },
+          "tool_calls": {
+            "n": 30,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "soccer": {
+          "latency_ms": {
+            "n": 30,
+            "mean": 372.94726667072,
+            "sum": 11188.418000121601,
+            "p50": 252.93304200749844,
+            "p95": 1000.8061670232564
+          },
+          "input_tokens": {
+            "n": 30,
+            "mean": 156.73333333333332,
+            "sum": 4702
+          },
+          "output_tokens": {
+            "n": 30,
+            "mean": 5.9,
+            "sum": 177
+          },
+          "tool_calls": {
+            "n": 30,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        }
+      }
+    }
+  }
+}

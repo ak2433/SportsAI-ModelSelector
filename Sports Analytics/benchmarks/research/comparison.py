@@ -15,6 +15,8 @@ CONFIDENCE_Z = 1.959963984540054
 PROTOCOL_FIELDS = ("benchmark_version", "benchmark_sha256", "prompt_version", "settings",
                    "timeout_seconds", "provider", "runtime_version")
 DIFFICULTIES = ("easy", "medium", "hard")
+TASK_LABELS = {"retrieval": "Direct lookup", "calculation": "Two-cell addition",
+               "filtering": "Two-team comparison", "multi_step": "Multi-step arithmetic"}
 
 
 def wilson(correct, n):
@@ -175,9 +177,10 @@ def render_comparison(summary, out):
             ax.errorbar(points, y, color=color, fmt="o", capsize=3, label=name, lw=1.6,
                         xerr=[[max(0, p - r["wilson_95"][0]) for p, r in zip(points, rows)],
                               [max(0, r["wilson_95"][1] - p) for p, r in zip(points, rows)]])
-        ax.set_yticks(range(len(groups)), [
-            f"{row['group'].replace('_', ' ').title()} (n={row['paired']['normalized']['n']})"
-            for row in groups])
+        labels = [TASK_LABELS[row["group"]] if axis == "category" else row["group"].replace("_", " ").title()
+                  for row in groups]
+        counts = [row["paired"]["normalized"]["n"] for row in groups]
+        ax.set_yticks(range(len(groups)), [f"{label} (n={n})" for label, n in zip(labels, counts)])
         ax.set_ylim(len(groups) - .45, -.6)
         ax.set_xlim(-.025, 1.025)
         ax.set_xticks([0, .25, .50, .75, 1], ["0%", "25%", "50%", "75%", "100%"])

@@ -53,3 +53,6 @@ The [research release](docs/research/README.md) covers source validation,
 benchmark generation, local model inference, deterministic scoring and
 reproduction. The [results report](docs/research/RESULTS.md) summarizes the
 120-question Qwen2.5 3B run.
+
+Phase 2 independently verifies the fixed benchmark and compares Qwen2.5 3B
+with Phi-3.5 Mini. [v1.1 comparison report](docs/research/RESULTS_V1_1.md).

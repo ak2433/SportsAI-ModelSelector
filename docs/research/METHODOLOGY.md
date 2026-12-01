@@ -87,3 +87,43 @@ model on a single machine does not identify the best model for a router.
 Observed latency describes this local session and can vary across machines,
 runtime versions, warm-up state and workloads. No model comparison or
 population inference was attempted.
+
+## v1.1 dual scoring and matched comparison
+
+The v1.0 sections above describe the original baseline. A separate verifier
+reads selected Parquet rows, pins the inputs against the published benchmark
+lock, and reconstructs the evidence and labels independently of generator SQL.
+It checks identifiers, scope, task wording, operational difficulty, metric
+columns, choices, answer types, tolerances, and model-facing prompt fields.
+The verification completed with the same benchmark version and fingerprint.
+
+Strict scoring remains `sportsai-scoring-v1`, including its accepted case
+and whitespace handling. Normalized scoring is
+`sportsai-scoring-v1.1-normalized`. It preserves the denominator and compares
+one parsed answer with the reference. The policy was prompted by examining
+v1.0 Qwen responses and applied to both models.
+
+| Answer type | Normalized policy |
+| --- | --- |
+| Choice | Accept one offered ASCII letter, case-insensitive, with surrounding whitespace, one matched pair of parentheses, brackets, or quotes, and optional terminal period or exclamation mark. A bare single-letter list marker such as `B)` is also accepted. Reject answer prefixes, repeated or competing labels, extra prose and unlisted choices. |
+| Numeric | Parse one finite decimal or scientific numeral. Accept one matched wrapper, a terminal exclamation mark, and the Unicode minus sign. Compare using the declared absolute tolerance. A unit is accepted only as a whitespace-separated suffix explicitly allowlisted by the item, case-insensitively, with no conversion. The locked v1.0 items have no unit allowlists. Reject competing numerals, grouping separators, unsupported units and percentages. |
+| Exact or categorical | Preserve already-correct answers. Accept boundary whitespace and the same matched wrapper or terminal punctuation before the existing exact or categorical alias checks. Categorical matching uses the repository's case folding and whitespace rules. |
+
+For the fixed comparison, rerun both models on the same benchmark using
+the locked request protocol. Separate normalized correctness from response
+compliance. Mark invalid and missing answers unsuccessful and track each
+status. Reuse the same model-side measurements for both scoring policies.
+
+Use Wilson 95% intervals for descriptive accuracy and a paired 95%
+percentile bootstrap for the second-model-minus-first accuracy gap. Sample
+matched questions within each sport, preserving subgroup sport counts, with
+10,000 resamples and seed 4900. These intervals describe item-level
+uncertainty under a resampling model. They do not account for repeated
+templates, choice of checkpoint, or repeated runs. Lookup at ceiling has no
+observed paired disagreements, which yields a degenerate resampled gap.
+The descriptive subgroup intervals are unadjusted for multiple comparisons.
+
+The arithmetic probe keeps the original benchmark and evidence and evaluates
+the same 28 multi-step questions with a separate system instruction and
+output cap. It asks for three integers and validates intermediate and final
+values independently. Its outcomes are exploratory. [v1.1 results](RESULTS_V1_1.md).

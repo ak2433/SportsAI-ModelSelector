@@ -15,15 +15,27 @@
 - Original Qwen replay reproduced 71/120 strict, byte-identical to the
   published evaluation, and 81/120 normalized. Twenty benchmark tests passed
   after adding normalization, verification, and paired comparison checks.
-- Phi-3.5 completed all 120 requests. The batch waits for native Ollama
-  expiry before starting the matched Qwen rerun. Local runs, including the
-  original replay, are under `Sports Analytics/benchmarks/results/research-v1.1/`.
-- Resume from `Sports Analytics/` with
-  `python -m benchmarks.research compare --help` after both prediction
-  bundles are complete. Use the existing runner output path to resume
-  interrupted predictions. Next, analyze and document the comparison.
-- Source references: [Phi model card](https://huggingface.co/microsoft/Phi-3.5-mini-instruct)
-  and [Ollama package](https://ollama.com/library/phi3.5:3.8b).
+- Both matched runs completed 120 requests sequentially on Ollama 0.40.16.
+  Qwen's fresh raw responses match the original 120/120 and scored 71/81
+  strict/normalized. Phi scored 85/85. Both scored 32/32 lookup and 3/28
+  multi-step. The exploratory Qwen arithmetic run is complete (2/28 final
+  correct with only 7/28 valid arrays).
+- Verified 21 benchmark tests, 8 statistics tests, compilation, legacy
+  strict validation for seven cases, byte-identical aggregate replay, and the
+  commands in the supervisor demo. The original result and router paths have
+  no Phase 2 changes.
+- Saved raw files and per-question scores are in
+  `Sports Analytics/benchmarks/results/research-v1.1/`. The comparison,
+  verification, original replay and exploratory aggregate are published
+  under `docs/research/results/v1.1/`.
+- Resume from `Sports Analytics/` and regenerate without inference:
+  `python -m benchmarks.research compare --benchmark benchmarks/results/research-v1/benchmark
+  --predictions benchmarks/results/research-v1.1/qwen/predictions.json
+  benchmarks/results/research-v1.1/phi/predictions.json
+  --out benchmarks/results/research-v1.1/replay` (one shell line).
+  See `docs/research/RESULTS_V1_1.md` and `docs/research/DEMO.md` from the
+  clone root. Partial predictions resume at the original output path.
+  The additional evidence-ablation experiment was deferred.
 
 ## Release checkpoint
 

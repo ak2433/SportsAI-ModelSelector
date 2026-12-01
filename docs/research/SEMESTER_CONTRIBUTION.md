@@ -32,3 +32,25 @@ retrieval evaluation with a pinned corpus.
   checkpoints record the generated implementation and verification steps.
 - The student's handoff includes the method, exact run outputs, limitations
   and reproducibility instructions for review and discussion.
+
+## Phase 2 contribution
+
+I can present an independently verified benchmark and a comparison of two
+real local model checkpoints on the same 120 items. The original Qwen strict
+score of 71/120 was reproduced. A versioned normalization policy recovered
+ten correct, punctuated choices for 81/120. Phi scored 85/120 on the normalized
+scale. The overall paired interval spans zero. Phi answered six more
+two-cell addition questions, Qwen responded faster locally, and both
+checkpoints scored 3/28 in multi-step arithmetic despite perfect direct
+lookups. The exploratory intermediate-values prompt also exposed a
+format-compliance problem.
+
+The contribution is the validation, evaluation, experimental comparison,
+and reproducible handoff. Tony's responsibility is the model catalog and
+routing logic. Future work can validate task-specific routing with more
+models, workloads and prompts.
+
+Codex assisted with the independent validation implementation, scoring
+policy implementation, test and experiment execution, result aggregation,
+figures and drafting. The recorded runs, benchmark hashes, source checks and
+Git history are available for my review before presenting. [Phase 2 report](RESULTS_V1_1.md).

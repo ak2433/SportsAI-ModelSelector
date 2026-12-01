@@ -67,3 +67,20 @@ python -c 'import json; d=json.load(open("docs/research/results/v1.0/evaluation.
 A router can group historical measurements by task and compare quality and
 latency once there are comparable models. Keep sample size and benchmark
 identity alongside the numeric score.
+
+## v1.1 comparison feed
+
+The Phase 2 `comparison.json` has schema `sportsai-comparison-v1.1`.
+Each `groups` entry identifies an axis and group, and supplies strict and
+normalized results per model. Use the corresponding `scoring_versions`
+entry, the full benchmark hash, and the digest under `runs` when joining
+experiments. The `n`, `correct`, `invalid` and `missing` fields retain the
+denominators. The `paired` entry orders the effect as the second checkpoint
+minus the first. Runtime and token measurements live under `telemetry`.
+The v1 scorer and historical `evaluation.json` contract remain available.
+
+Use task differences and format-validity alongside latency. The example data
+suggest a targeted addition advantage for Phi and a latency advantage for
+Qwen on this host, with similar poor multi-step accuracy. The source JSON
+includes paired counts and intervals for auditing candidate rules. [Comparison feed](results/v1.1/comparison.json) ·
+[Findings and limitations](RESULTS_V1_1.md).

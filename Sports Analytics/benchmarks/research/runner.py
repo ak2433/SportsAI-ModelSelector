@@ -12,6 +12,7 @@ from urllib.request import OpenerDirector, ProxyHandler, Request, build_opener
 
 from benchmarks.common import read_json
 
+from .arithmetic import PROBE_SYSTEM, PROBE_VERSION, probe_steps
 from .benchmark import digest
 from .scoring import validate_predictions, validate_public
 
@@ -39,12 +40,12 @@ def api(client: OpenerDirector, route, payload=None, timeout=20):
         return json.load(response)
 
 
-def predict(client, question, model, timeout):
+def predict(client, question, model, timeout, *, system=SYSTEM, settings=SETTINGS):
     started = perf_counter()
     try:
         response = api(client, "/api/generate", {
-            "model": model, "prompt": prompt(question), "system": SYSTEM,
-            "options": SETTINGS, "stream": False, "keep_alive": "2m",
+            "model": model, "prompt": prompt(question), "system": system,
+            "options": settings, "stream": False, "keep_alive": "2m",
         }, timeout)
     except (URLError, TimeoutError, ConnectionError, ValueError) as exc:
         return {"id": question["id"], "answer": None,
@@ -89,10 +90,17 @@ def run_lock(path):
         yield
 
 
-def run(public, output, model, max_requests, timeout):
+def run(public, output, model, max_requests, timeout, *, arithmetic_probe=False):
     if public.get("kind") != "research":
         raise ValueError("Use a research benchmark for a real model run")
     questions = validate_public(public)
+    system, settings = SYSTEM, SETTINGS
+    if arithmetic_probe:
+        questions = {key: row for key, row in questions.items() if row["category"] == "multi_step"}
+        if not questions:
+            raise ValueError("No multi-step items are present for the arithmetic probe")
+        system = PROBE_SYSTEM
+        settings = {**SETTINGS, "num_predict": 96}
     client = build_opener(ProxyHandler({}))
     tags = api(client, "/api/tags")["models"]
     installed = next((tag for tag in tags if tag["name"] == model), None)
@@ -100,9 +108,10 @@ def run(public, output, model, max_requests, timeout):
         raise ValueError(f"{model} is not installed. Use an exact name from ollama list.")
     metadata = {"model": model, "model_digest": installed["digest"], "provider": "Ollama",
                 "runtime_version": api(client, "/api/version")["version"],
-                "run_kind": "real_model", "benchmark_version": public["version"],
-                "benchmark_sha256": digest(public), "prompt_version": PROMPT_VERSION,
-                "settings": SETTINGS, "timeout_seconds": timeout}
+                "run_kind": "exploratory" if arithmetic_probe else "real_model",
+                "benchmark_version": public["version"], "benchmark_sha256": digest(public),
+                "prompt_version": PROBE_VERSION if arithmetic_probe else PROMPT_VERSION,
+                "settings": settings, "timeout_seconds": timeout}
     with run_lock(output):
         if output.exists():
             bundle = read_json(output)
@@ -113,7 +122,13 @@ def run(public, output, model, max_requests, timeout):
         previous = validate_predictions(bundle["predictions"], questions)
         pending = [row for key, row in questions.items() if key not in previous]
         for row in pending[:max_requests]:
-            result = predict(client, row, model, timeout)
+            result = predict(client, row, model, timeout, system=system, settings=settings)
+            if arithmetic_probe and result["answer"] is not None:
+                steps = probe_steps(result["answer"])
+                result["intermediate_answers"] = steps
+                result["answer"] = steps[-1] if steps is not None else None
+                if steps is None:
+                    result["error"] = "Expected exactly three JSON integers"
             validate_predictions([result], questions)
             bundle["predictions"].append(result)
             checkpoint(output, bundle)
