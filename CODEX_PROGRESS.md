@@ -11,10 +11,23 @@
 - The selection bridge exercised 16 locked benchmark items. It obtained
   12 GLM-5.3 and 4 Claude Fable decisions, without hosted inference.
   The evaluator receipt bridge was tested using labeled fixtures.
-- Twenty-six benchmark and router tests passed after the bridge. Current
-  hardware details and matching historical Metal traces were located.
-  Next: clean-export portability, acquisition inventory, meeting brief, and
-  final GitHub verification. Original v1.0 and v1.1 results are preserved.
+- Final checks: 26 benchmark and router tests, 8 statistics tests, and all
+  seven historical case checks passed. The fresh export installed
+  requirements, ran the data-free fixture, scored real Phi predictions as
+  external JSONL without third-party imports (85/120), and replayed JSON
+  and CSV byte for byte. The Dec 8 demo commands passed with chart file
+  presence checked instead of launching the viewer.
+- Hardware provenance: historical Ollama logs identify Apple M5/Metal and
+  16 GiB for three runs. The current machine is a MacBook Pro Mac17,2.
+  The current OS build was not captured in the original runs.
+- Read-only archive inventory verified 9,768 SportsDataverse file sizes,
+  documented the other named archives, and retained the core four-source
+  benchmark. No experiments were repeated and v1.0/v1.1 artifacts remain
+  intact.
+- The meeting packet and exact no-inference demo are in
+  `docs/research/DECEMBER_8_RESEARCH_MEETING.md`. Future live routed
+  scoring needs a supported executor, stable served model IDs and
+  approved execution. Automatic labeling needs trained checkpoints.
 - From `Sports Analytics/`, run
   `python -m benchmarks.research.router_bridge --help`.
   The selection run is saved locally in

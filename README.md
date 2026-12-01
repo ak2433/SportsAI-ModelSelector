@@ -56,3 +56,6 @@ reproduction. The [results report](docs/research/RESULTS.md) summarizes the
 
 Phase 2 independently verifies the fixed benchmark and compares Qwen2.5 3B
 with Phi-3.5 Mini. [v1.1 comparison report](docs/research/RESULTS_V1_1.md).
+
+[December 8 meeting packet](docs/research/DECEMBER_8_RESEARCH_MEETING.md) ·
+[Verified prototype integration status](docs/research/TEAM_INTEGRATION_AND_CODE_AUDIT.md)

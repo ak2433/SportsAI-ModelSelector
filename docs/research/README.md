@@ -21,12 +21,12 @@ python -m pip install -r "Sports Analytics/requirements-research.txt"
 cd "Sports Analytics"
 ```
 
-The original Desktop checkout is one possible data root. The validator and
+Point `DATA` at the root of the normalized datasets. See the local checkpoint for the original Desktop checkout used in this study. The validator and
 builder locate each file at `$DATA/<source>/processed/<table>.parquet`. With no
 `--data-root` argument they look in `datasets` from the current directory.
 
 ```bash
-export DATA="/Users/oles_spodin/Desktop/SportsAI-ModelSelector-team/datasets"
+export DATA="/path/to/normalized/datasets"
 OUT=benchmarks/results/research-v1
 export MPLCONFIGDIR="${TMPDIR:-/tmp}/sportsai-matplotlib"
 ```
@@ -177,3 +177,10 @@ python -m benchmarks.research analyze-arithmetic --benchmark "$BASE/benchmark" \
   --fixed "$NEXT/qwen/predictions.json" --probe "$NEXT/probe/predictions.json" \
   --out "$NEXT/probe-analysis"
 ```
+
+## Team prototype integration
+
+The [December 8 meeting packet](DECEMBER_8_RESEARCH_MEETING.md) has the
+full no-inference demo. The verified bridge calls the real selector with
+explicit labels and captures decisions. The [integration audit](TEAM_INTEGRATION_AND_CODE_AUDIT.md)
+gives the exact response-receipt interface, limitations and test commands.

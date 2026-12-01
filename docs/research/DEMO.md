@@ -1,5 +1,7 @@
 # Supervisor demo
 
+For the full team demonstration on December 8, including the actual selector, use the [meeting packet](DECEMBER_8_RESEARCH_MEETING.md).
+
 Allow 5–10 minutes. Use the recorded model outputs for the comparison.
 Commands are run from the release clone root with the researcher Python
 environment active. Save time by using the published figures if the raw

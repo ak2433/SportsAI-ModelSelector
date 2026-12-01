@@ -84,3 +84,10 @@ suggest a targeted addition advantage for Phi and a latency advantage for
 Qwen on this host, with similar poor multi-step accuracy. The source JSON
 includes paired counts and intervals for auditing candidate rules. [Comparison feed](results/v1.1/comparison.json) ·
 [Findings and limitations](RESULTS_V1_1.md).
+
+## Verified prototype bridge
+
+Phase 3 uses the actual prototype CLI and leaves the two model-identity
+namespaces distinct. See the [team audit and executor receipt contract](TEAM_INTEGRATION_AND_CODE_AUDIT.md)
+for how to carry a selection into the deterministic scorer and what remains
+necessary for live execution.
