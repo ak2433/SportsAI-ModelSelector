@@ -13,7 +13,12 @@ in the separate acquisition clone.
   derives the checkpoint from validated pages, serializes writers, and
   persists 429 cooldown. Fourteen offline tests passed, including
   interruption, duplicates, malformed payload, and targeted acquisition.
-- Next: inventory all selected assets with bounded schema sampling, publish
-  the dataset-selection manifest, and complete compatibility verification.
+- Inventory finished for 9,768 size-matched assets, 621 schema/header
+  samples, and 27 occupied local dataset directories. The user-facing
+  full JSONL inventory is under `outputs/`; aggregates and selection
+  scopes are Git-tracked. The NBA and OpenF1 pilots both use existing files.
+- The evaluation branch independently verified all 120 original questions
+  with the original source fingerprints. No benchmark or model rerun was
+  needed. Next: finalize the licensing, cleanup and reproducibility notes.
 - Keep the original 14 files and all raw archives local. No large crawl,
   dataset move or evaluation change is in scope.
