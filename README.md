@@ -46,3 +46,10 @@ Task measurement:
 - Shojaee et al., [Illusion of Thinking](https://arxiv.org/abs/2506.06941)
 - [“Which LLM should I use?”](https://arxiv.org/abs/2402.01687) is a student user study. Use it later as a human-agreement evaluation, not as a scoring function.
 
+
+## SportsAI data and evaluation release
+
+The [research release](docs/research/README.md) covers source validation,
+benchmark generation, local model inference, deterministic scoring and
+reproduction. The [results report](docs/research/RESULTS.md) summarizes the
+120-question Qwen2.5 3B run.

@@ -1,5 +1,37 @@
 # SportsAI research release checkpoint
 
+## Release checkpoint
+
+- Branch: `oles-data-evaluation-final-2026`, based on upstream
+  `main` at `22c124b85e31f53c526ebf99a0fc2be1e2484fba`.
+- Last verified implementation checkpoint: `2271330`. For the latest
+  committed release and remote tracking state, run `git log -1 --oneline`
+  and `git status --short --branch`.
+- Status: eight source tables audited, 120 questions built, and the fixed
+  experiment completed (71/120 correct). All raw predictions and
+  per-question outputs are under `Sports Analytics/benchmarks/results/research-v1/`
+  in this clone. Aggregate results and figures are tracked under
+  `docs/research/results/v1.0/`.
+- Verification: 14 benchmark tests and 8 statistics tests passed, historical
+  strict validation passed on all seven cases, and `compileall` completed.
+  A fresh virtual environment installed both pinned dependencies. The
+  synthetic demo, build, score and report ran there; re-generated benchmark,
+  aggregate JSON and CSV matched the recorded artifacts byte for byte.
+- Acquisition: the two recorded acquisition PIDs no longer exist and the
+  associated logs recorded completion. System-wide process enumeration
+  remained unavailable. No acquisition jobs or model downloads were started.
+- Limitations: one model, a small fixed evidence-assisted benchmark, unverified
+  upstream retrieval dates, partial source metadata coverage, no Docker,
+  and no measured monetary cost.
+- Resume: from the clone, open `docs/research/README.md`. From
+  `Sports Analytics/`, run `python -m benchmarks.research demo --out
+  benchmarks/results/research-fixture`. For existing evidence, open
+  `docs/research/RESULTS.md` from the repo root. Use a new prediction output
+  file for an independent inference rerun. Keep the historical benchmarks and
+  router workflows separate.
+
+## Starting checkpoint
+
 - Objective — data validation, fixed sports benchmark, deterministic evaluation, local experiments and handoff. Router and catalog are outside scope.
 - Source checkout — `/Users/oles_spodin/Desktop/SportsAI-ModelSelector-team`. Release work uses a separate clone under this Codex chat's `work/SportsAI`. Feature branch `oles-data-evaluation-final-2026`.
 - Starting base — remote `main` at `22c124b85e31f53c526ebf99a0fc2be1e2484fba`. Run `git log -1 --oneline` for the current checkpoint commit.

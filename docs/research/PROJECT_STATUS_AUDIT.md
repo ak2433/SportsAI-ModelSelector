@@ -13,3 +13,37 @@ Git tracks the statistics toolkit, historical Cases 01–05, SPORTREASON, SPORTU
 ## Environment and constraints
 
 `gh repo view --json viewerPermission` reported WRITE for the private repository. Git operations can use the authenticated CLI helper scoped to each command. `ollama list` showed only `qwen2.5:3b` (ID prefix `357c53fb659c`). Ollama server version was 0.40.16. The repository venv lacked core packages, while Anaconda Python 3.12.4 provided DuckDB 2.0.0 and Matplotlib 3.8.4. Docker executable was unavailable. Direct process listing was sandbox-blocked. Acquisition logs and summaries dated November 10–17 were present, with later acquisition completeness unverified. No acquisitions were restarted. Router, catalog and model rankings are outside this release scope.
+
+## Additional checks
+
+- Verified the source registry count directly from JSON. It has 84 entries
+  across 65 sport identifiers. Registry membership describes sourcing
+  coverage. Local validation is recorded separately.
+- The locally saved SportsDataverse manifest has 9,111 rows. Its November 10
+  long-run summary recorded 7,485 downloads, 1,487 existing entries and 139
+  failures. The previously reported 9,768 checked and 1,972 new counts
+  could not be reconciled to this artifact. The November 17 diagnostics
+  report recorded successful OpenF1, TheSportsDB, MotoGP and IJF smoke tests,
+  partial acquisition warnings, and HTTP 401 for NASCAR. Archery and other
+  secondary-source output completeness was outside this release's four-source audit.
+- Verified 3,000 local SPORTREASON reference rows and 1,867 scoreable SPORTU
+  hard-MC rows from 10,973 upstream multiple-choice annotations. Legacy strict
+  validation passed on all seven cases and counted 1,701 videos after using
+  the prior prepared data and a sandbox-local copy of the existing index.
+  An initial direct check of the old checkout hit SQLite write-access
+  restrictions. The copied index allowed the same check to complete.
+- Git tracks historical Docker Compose for a JEV routing experiment. No
+  Docker run was possible on this machine. The research CLI ran directly
+  against Ollama.
+- The tracked OpenRouter history has one row. Previously described mock
+  accuracy and Qwen pilot results lacked a verified artifact suitable for
+  use here. The release evaluates a new real-model run with stored settings
+  and outputs.
+- Historical unit suites passed 7 benchmark and 8 statistics tests before
+  development. The final research suite adds 7 checks. See the
+  [release guide](README.md), [eight-table audit](DATA_VALIDATION.md) and
+  [verified run](RESULTS.md).
+
+The two saved acquisition PIDs returned “no such process” on a read-only
+existence check. The November 17 log ends with its completion summary.
+Whole-system process enumeration remained unavailable.
