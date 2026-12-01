@@ -1,5 +1,17 @@
 # SportsAI research release checkpoint
 
+## Phase 4 checkpoint
+
+- Started from clean Phase 3 head `acd6c54` and open draft PR #1. The
+  existing selector and locked benchmark require no changes.
+- OpenRouter's current public catalog showed positive rates for
+  `z-ai/glm-5.3` and `anthropic/claude-fable-5.2`, and neither exact
+  candidate has a listed free variant. No configured OpenRouter key was
+  present. Local Ollama has Qwen2.5 3B and Phi-3.5 Mini.
+- Next: record hosted blocks without a generation request, test durable
+  split selection/execution/scoring, and run the existing 16 items with
+  one installed model as a separately labeled local control.
+
 ## Phase 3 checkpoint
 
 - Verified the configured GitHub branches and draft PR #1. The current router
