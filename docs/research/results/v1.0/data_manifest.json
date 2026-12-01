@@ -1,0 +1,479 @@
+{
+  "schema_version": "sportsai-parquet-audit-v1",
+  "discovery": "--data-root/<source>/processed/<table>.parquet",
+  "datasets": {
+    "baseball": {
+      "source": "retrosheet",
+      "source_url": "https://www.retrosheet.org/downloads/csvdownloads.html",
+      "terms_url": "https://www.retrosheet.org/notice.txt",
+      "upstream_version": null,
+      "retrieved_on": null,
+      "limitations": "Historical records include deduced play-by-play; missing or repeated keys and date anomalies are reported.",
+      "tables": {
+        "gameinfo": {
+          "path": "retrosheet/processed/gameinfo.parquet",
+          "format": "parquet",
+          "bytes": 4927513,
+          "sha256": "90c32726d9a9bb4dd3f40859905bafc35d9aa4a198cace81d4bc4147d32272bc",
+          "schema_columns": 43,
+          "schema_missing": [],
+          "schema_wrong_types": {},
+          "key": [
+            "gid"
+          ],
+          "rows": 226221,
+          "missing_values": {
+            "gid": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "date": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "season": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "hometeam": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "visteam": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "gametype": {
+              "count": 2,
+              "rate": 8.840912205321345e-06
+            }
+          },
+          "null_key_rows": 0,
+          "unique_keys": 226221,
+          "duplicate_key_excess_rows": 0,
+          "invalid_constraint_rows": 7,
+          "orphan_rows": null,
+          "date_coverage": [
+            "1897-04-19",
+            "2025-11-01"
+          ],
+          "season_coverage": [
+            1897,
+            2025
+          ],
+          "status": "audited_with_flags"
+        },
+        "plays": {
+          "path": "retrosheet/processed/plays.parquet",
+          "format": "parquet",
+          "bytes": 448974125,
+          "sha256": "5bb1b2b1e71ab60a35826e1157aca48171e9a60cbe251ba177b4c23cc76bc9c6",
+          "schema_columns": 177,
+          "schema_missing": [],
+          "schema_wrong_types": {},
+          "key": [
+            "gid",
+            "pn"
+          ],
+          "rows": 16756076,
+          "missing_values": {
+            "gid": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "pn": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "date": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "inning": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "batteam": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "single": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "double": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "triple": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "hr": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "walk": {
+              "count": 0,
+              "rate": 0.0
+            }
+          },
+          "null_key_rows": 0,
+          "unique_keys": 16755883,
+          "duplicate_key_excess_rows": 193,
+          "invalid_constraint_rows": 0,
+          "orphan_rows": 0,
+          "date_coverage": [
+            "1903-09-12",
+            "2025-11-01"
+          ],
+          "season_coverage": null,
+          "status": "audited_with_flags"
+        }
+      }
+    },
+    "american_football": {
+      "source": "nflverse",
+      "source_url": "https://github.com/nflverse/nflverse-data/releases/tag/pbp",
+      "terms_url": "https://github.com/nflverse/nflverse-data/blob/main/LICENSE.md",
+      "upstream_version": null,
+      "retrieved_on": null,
+      "limitations": "Administrative rows can lack a possession team or play type. The latest season is partial.",
+      "tables": {
+        "plays": {
+          "path": "nflverse/processed/plays.parquet",
+          "format": "parquet",
+          "bytes": 313662027,
+          "sha256": "f7f205ed9758dc9b6b30c6e16315d78220fbafd0bdb3870e5665485c2d8de4a0",
+          "schema_columns": 372,
+          "schema_missing": [],
+          "schema_wrong_types": {},
+          "key": [
+            "game_id",
+            "play_id"
+          ],
+          "rows": 1298366,
+          "missing_values": {
+            "game_id": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "play_id": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "game_date": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "season": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "season_type": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "play_type": {
+              "count": 43651,
+              "rate": 0.03361994999869066
+            },
+            "posteam": {
+              "count": 64410,
+              "rate": 0.04960850792457597
+            },
+            "home_team": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "away_team": {
+              "count": 0,
+              "rate": 0.0
+            }
+          },
+          "null_key_rows": 0,
+          "unique_keys": 1298366,
+          "duplicate_key_excess_rows": 0,
+          "invalid_constraint_rows": 104,
+          "orphan_rows": null,
+          "date_coverage": [
+            "1999-09-12",
+            "2026-10-26"
+          ],
+          "season_coverage": [
+            1999,
+            2026
+          ],
+          "status": "audited_with_flags"
+        }
+      }
+    },
+    "cricket": {
+      "source": "cricsheet",
+      "source_url": "https://cricsheet.org/downloads/",
+      "terms_url": "https://cricsheet.org/licensing/",
+      "upstream_version": null,
+      "retrieved_on": null,
+      "limitations": "Coverage follows Cricsheet's released matches. Match date is the first listed date.",
+      "tables": {
+        "matches": {
+          "path": "cricsheet/processed/matches.parquet",
+          "format": "parquet",
+          "bytes": 389026,
+          "sha256": "dd30ef5a107403aa3a86cd982fe291c847d0313494aa4fb220de3ee6d074afce",
+          "schema_columns": 8,
+          "schema_missing": [],
+          "schema_wrong_types": {},
+          "key": [
+            "match_id"
+          ],
+          "rows": 23193,
+          "missing_values": {
+            "match_id": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "date": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "match_type": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "teams": {
+              "count": 0,
+              "rate": 0.0
+            }
+          },
+          "null_key_rows": 0,
+          "unique_keys": 23193,
+          "duplicate_key_excess_rows": 0,
+          "invalid_constraint_rows": 0,
+          "orphan_rows": null,
+          "date_coverage": [
+            "2001-12-19",
+            "2026-10-25"
+          ],
+          "season_coverage": null,
+          "status": "audited"
+        },
+        "deliveries": {
+          "path": "cricsheet/processed/deliveries.parquet",
+          "format": "parquet",
+          "bytes": 37507472,
+          "sha256": "a69db3e0e6fe4e600ddfe22d39f57fc69f30a1a4cabf077ba20c9631c673b49f",
+          "schema_columns": 12,
+          "schema_missing": [],
+          "schema_wrong_types": {},
+          "key": [
+            "match_id",
+            "inning",
+            "over",
+            "ball"
+          ],
+          "rows": 11715797,
+          "missing_values": {
+            "match_id": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "inning": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "over": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "ball": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "batting_team": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "runs_batter": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "runs_extras": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "runs_total": {
+              "count": 0,
+              "rate": 0.0
+            }
+          },
+          "null_key_rows": 0,
+          "unique_keys": 11715797,
+          "duplicate_key_excess_rows": 0,
+          "invalid_constraint_rows": 0,
+          "orphan_rows": 0,
+          "date_coverage": null,
+          "season_coverage": null,
+          "status": "audited"
+        }
+      }
+    },
+    "soccer": {
+      "source": "statsbomb",
+      "source_url": "https://github.com/statsbomb/open-data",
+      "terms_url": "https://github.com/statsbomb/open-data#terms--conditions",
+      "upstream_version": null,
+      "retrieved_on": null,
+      "limitations": "Open Data covers selected competitions. Event and lineup coverage depend on matches present locally.",
+      "tables": {
+        "matches": {
+          "path": "statsbomb/processed/matches.parquet",
+          "format": "parquet",
+          "bytes": 205103,
+          "sha256": "ba75b7bfdcf8783e343e265b2548e5fdd4f1cff171245d1b425420d72dbdbeb9",
+          "schema_columns": 33,
+          "schema_missing": [],
+          "schema_wrong_types": {},
+          "key": [
+            "match_id"
+          ],
+          "rows": 3961,
+          "missing_values": {
+            "match_id": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "match_date": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "competition_competition_name": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "home_team_home_team_id": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "away_team_away_team_id": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "home_score": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "away_score": {
+              "count": 0,
+              "rate": 0.0
+            }
+          },
+          "null_key_rows": 0,
+          "unique_keys": 3961,
+          "duplicate_key_excess_rows": 0,
+          "invalid_constraint_rows": 0,
+          "orphan_rows": null,
+          "date_coverage": [
+            "1958-06-24",
+            "2025-07-27"
+          ],
+          "season_coverage": null,
+          "status": "audited"
+        },
+        "events": {
+          "path": "statsbomb/processed/events.parquet",
+          "format": "parquet",
+          "bytes": 717576883,
+          "sha256": "808acb6c69e3f4315adc217214eae4007eb6d4256205d26fc96b3fbb3e224544",
+          "schema_columns": 48,
+          "schema_missing": [],
+          "schema_wrong_types": {},
+          "key": [
+            "match_id",
+            "event_id"
+          ],
+          "rows": 14874171,
+          "missing_values": {
+            "match_id": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "event_id": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "index": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "period": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "type_name": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "team_name": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "team_id": {
+              "count": 0,
+              "rate": 0.0
+            }
+          },
+          "null_key_rows": 0,
+          "unique_keys": 14874171,
+          "duplicate_key_excess_rows": 0,
+          "invalid_constraint_rows": 0,
+          "orphan_rows": 962185,
+          "date_coverage": null,
+          "season_coverage": null,
+          "status": "audited_with_flags"
+        },
+        "lineups": {
+          "path": "statsbomb/processed/lineups.parquet",
+          "format": "parquet",
+          "bytes": 1205314,
+          "sha256": "787d2d7d47a2e82207e4dd6b035722d7810a527c3a9705b4856be4efb8b2e888",
+          "schema_columns": 7,
+          "schema_missing": [],
+          "schema_wrong_types": {},
+          "key": [
+            "match_id",
+            "team_id",
+            "player_id"
+          ],
+          "rows": 161958,
+          "missing_values": {
+            "match_id": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "team_id": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "player_id": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "jersey_number": {
+              "count": 0,
+              "rate": 0.0
+            }
+          },
+          "null_key_rows": 0,
+          "unique_keys": 161958,
+          "duplicate_key_excess_rows": 0,
+          "invalid_constraint_rows": 0,
+          "orphan_rows": 9825,
+          "date_coverage": null,
+          "season_coverage": null,
+          "status": "audited_with_flags"
+        }
+      }
+    }
+  }
+}

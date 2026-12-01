@@ -1,0 +1,32 @@
+{
+  "version": "sportsai-structured-v1.0",
+  "kind": "research",
+  "seed": 4900,
+  "per_sport_limit": 30,
+  "counts": {
+    "baseball": 30,
+    "american_football": 30,
+    "cricket": 30,
+    "soccer": 30
+  },
+  "snapshots": {
+    "baseball": {
+      "retrosheet/processed/plays.parquet": "5bb1b2b1e71ab60a35826e1157aca48171e9a60cbe251ba177b4c23cc76bc9c6",
+      "retrosheet/processed/gameinfo.parquet": "90c32726d9a9bb4dd3f40859905bafc35d9aa4a198cace81d4bc4147d32272bc"
+    },
+    "american_football": {
+      "nflverse/processed/plays.parquet": "f7f205ed9758dc9b6b30c6e16315d78220fbafd0bdb3870e5665485c2d8de4a0"
+    },
+    "cricket": {
+      "cricsheet/processed/deliveries.parquet": "a69db3e0e6fe4e600ddfe22d39f57fc69f30a1a4cabf077ba20c9631c673b49f",
+      "cricsheet/processed/matches.parquet": "dd30ef5a107403aa3a86cd982fe291c847d0313494aa4fb220de3ee6d074afce"
+    },
+    "soccer": {
+      "statsbomb/processed/events.parquet": "808acb6c69e3f4315adc217214eae4007eb6d4256205d26fc96b3fbb3e224544",
+      "statsbomb/processed/matches.parquet": "ba75b7bfdcf8783e343e265b2548e5fdd4f1cff171245d1b425420d72dbdbeb9"
+    }
+  },
+  "benchmark_sha256": "9940a0a85ba03ba86441f46595b91a5dd2f9f79bfefa34ac3776a359a6daab81",
+  "questions_file_sha256": "1a23d63641638b5a5edac70227d252e9206b0371ee585839799201140aa0aa7b",
+  "references_file_sha256": "1f2e72b9baa8cb208a040ffe312b5adb3f5948f363dba5a8ef79a95bf7cf42e0"
+}
