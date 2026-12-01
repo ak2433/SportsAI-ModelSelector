@@ -17,10 +17,12 @@ import time
 import traceback
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, asdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable
 from urllib.parse import urlencode
+
+from opendota_checkpoint import inspect_archive, match_ids, read_state, retry_delay, single_writer
 
 try:
     import requests
@@ -59,12 +61,14 @@ RESULT_LOCK = threading.Lock()
 
 
 class AcquisitionError(RuntimeError):
-    def __init__(self, source: str, stage: str, message: str, *, retryable: bool = False):
+    def __init__(self, source: str, stage: str, message: str, *, retryable: bool = False,
+                 retry_after: int | None = None):
         super().__init__(message)
         self.source = source
         self.stage = stage
         self.message = message
         self.retryable = retryable
+        self.retry_after = retry_after
 
 
 @dataclass
@@ -185,13 +189,11 @@ def request_json(source: str, url: str, *, limiter: RateLimiter | None = None,
         try:
             r = SESSION.get(url, timeout=timeout)
             if r.status_code == 429:
-                retry_after = r.headers.get("Retry-After")
-                try:
-                    wait_s = max(5, int(float(retry_after))) if retry_after else min(120, 5 * attempt)
-                except Exception:
-                    wait_s = min(120, 5 * attempt)
-                last_error = f"HTTP 429 rate limited; retry-after={retry_after!r}"
-                say(f"WARN     {source:18} http         {last_error}; sleeping {wait_s}s")
+                wait_s = retry_delay(r.headers.get("Retry-After"),
+                                     fallback=60 if source == "opendota" else min(120, 5 * attempt))
+                if attempt == retries or wait_s > 120:
+                    raise AcquisitionError(source, "rate_limit", "HTTP 429", retryable=True, retry_after=wait_s)
+                say(f"WARN     {source:18} http         HTTP 429; waiting {wait_s}s")
                 time.sleep(wait_s)
                 continue
             if r.status_code not in acceptable:
@@ -302,7 +304,7 @@ def manifest_provider_coverage() -> dict[str, list[str]]:
     return providers
 
 
-def preflight(min_free_gb: float, allow_existing_job: bool = False) -> bool:
+def preflight(min_free_gb: float, allow_existing_job: bool = False, sources=None) -> bool:
     source = "preflight"
     ok = True
     checks: list[tuple[str, Callable[[], tuple[bool, str, dict[str, Any]]]]] = []
@@ -338,7 +340,7 @@ def preflight(min_free_gb: float, allow_existing_job: bool = False) -> bool:
     def gitignore_check():
         try:
             cp = subprocess.run(
-                ["git", "check-ignore", "-q", str((DATASETS / "tennis/raw/__probe__").relative_to(ROOT))],
+                ["git", "check-ignore", "-q", str((MANIFEST.parent / "tennis/raw/__probe__").relative_to(ROOT))],
                 cwd=ROOT,
                 capture_output=True,
                 timeout=20,
@@ -384,11 +386,12 @@ def preflight(min_free_gb: float, allow_existing_job: bool = False) -> bool:
         ("old_job", old_job_check),
     ])
 
-    hosts = [
+    host_by_source = dict(zip(SMOKE_FUNCS, (
         "api.github.com", "api.openf1.org", "api.squiggle.com.au", "api.opendota.com",
         "www.thesportsdb.com", "api.motogp.pulselive.com", "api.worldarchery.org",
         "feed.nascar.com", "data.ijf.org", "dapi.ifsc-climbing.org",
-    ]
+    )))
+    hosts = [host for name, host in host_by_source.items() if sources is None or name in sources]
     for host in hosts:
         def dns_check(h=host):
             try:
@@ -423,11 +426,11 @@ def verify_existing_downloads() -> None:
         n = count_files(path, pattern)
         size = dir_bytes(path)
         if n >= minimum:
-            record(name, "verify_local", "PASS", f"{n} matching files; {human_bytes(size)}", {"path": str(path.relative_to(ROOT)), "files": n, "bytes": size})
+            record(name, "verify_local", "PASS", f"{n} matching files; {human_bytes(size)}", {"path": str(path.relative_to(DATASETS)), "files": n, "bytes": size})
         elif path.exists():
-            record(name, "verify_local", "FAIL", f"only {n} matching files; expected at least {minimum}", {"path": str(path.relative_to(ROOT)), "files": n})
+            record(name, "verify_local", "FAIL", f"only {n} matching files; expected at least {minimum}", {"path": str(path.relative_to(DATASETS)), "files": n})
         else:
-            record(name, "verify_local", "WARN", "dataset directory not found", {"path": str(path.relative_to(ROOT))})
+            record(name, "verify_local", "WARN", "dataset directory not found", {"path": str(path.relative_to(DATASETS))})
 
 
 # ---------- source smoke tests ----------
@@ -454,7 +457,12 @@ def smoke_squiggle() -> bool:
 
 
 def smoke_opendota() -> bool:
-    obj = request_json("opendota", "https://api.opendota.com/api/heroes")
+    status = opendota_status(DATASETS)
+    due = status["retry_not_before"]
+    if due and datetime.now(timezone.utc) < datetime.fromisoformat(due):
+        record("opendota", "smoke", "BLOCKED", f"Retry-After active until {due}")
+        return False
+    obj = request_json("opendota", "https://api.opendota.com/api/heroes", retries=1)
     good = isinstance(obj, list) and len(obj) > 50 and "id" in obj[0]
     record("opendota", "smoke", "PASS" if good else "FAIL", f"heroes={len(obj) if isinstance(obj, list) else 0}")
     return good
@@ -528,9 +536,15 @@ SMOKE_FUNCS: dict[str, Callable[[], bool]] = {
 }
 
 
-def run_smoke_tests() -> dict[str, bool]:
+def run_smoke_tests(sources=None, skip=()) -> dict[str, bool]:
     results: dict[str, bool] = {}
     for name, fn in SMOKE_FUNCS.items():
+        if sources is not None and name not in sources:
+            continue
+        if name in skip:
+            # These bounded adapters handle their own preflight before network use.
+            results[name] = True
+            continue
         try:
             results[name] = bool(fn())
         except AcquisitionError as e:
@@ -623,9 +637,9 @@ def acquire_sportsdataverse(min_free_gb: float) -> dict[str, Any]:
         try:
             result = download_file(source, str(asset["browser_download_url"]), dest,
                                    min_free_gb=min_free_gb, expected_size=int(asset.get("size") or 0))
-            return result, str(dest.relative_to(ROOT)), ""
+            return result, str(dest.relative_to(DATASETS)), ""
         except Exception as e:
-            return "failed", str(dest.relative_to(ROOT)), f"{type(e).__name__}: {e}"
+            return "failed", str(dest.relative_to(DATASETS)), f"{type(e).__name__}: {e}"
 
     with ThreadPoolExecutor(max_workers=4) as ex:
         futures = [ex.submit(worker, item) for item in preferred]
@@ -707,6 +721,56 @@ def acquire_openf1(min_free_gb: float, include_heavy: bool = False) -> dict[str,
     return {"sessions": len(sessions), "completed": completed, "skipped": skipped, "endpoint_failures": bad}
 
 
+def acquire_openf1_session(min_free_gb: float, session_key: int) -> dict[str, Any]:
+    source = "openf1"
+    out = DATASETS / "formula_1/raw/openf1"
+    limiter = RateLimiter(2.05)
+    session = None
+    for path in sorted((out / "sessions").glob("*.json.gz")):
+        with gzip.open(path, "rt", encoding="utf-8") as handle:
+            rows = json.load(handle)
+        session = next((row for row in rows if row.get("session_key") == session_key), None)
+        if session is not None:
+            break
+
+    if session is None:
+        if not disk_ok(min_free_gb):
+            return {"session_key": session_key, "disk_guard": True}
+        rows = request_json(source, f"https://api.openf1.org/v1/sessions?session_key={session_key}",
+                            limiter=limiter)
+        if (not isinstance(rows, list) or len(rows) != 1 or not isinstance(rows[0], dict)
+                or rows[0].get("session_key") != session_key):
+            raise AcquisitionError(source, "schema", "Expected one matching OpenF1 session")
+        session = rows[0]
+    year = str(session.get("date_start", ""))[:4]
+    if not re.fullmatch(r"20[0-9]{2}", year):
+        raise AcquisitionError(source, "schema", "Missing or invalid session date")
+    folder = out / year / str(session_key)
+    sources = {folder / "session.json.gz": [session]}
+    for endpoint in ("drivers", "laps", "pit", "session_result"):
+        path = folder / f"{endpoint}.json.gz"
+        if path.exists():
+            if not validate_json_gz(path)[0]:
+                raise AcquisitionError(source, "local_integrity", f"Preserved invalid {endpoint} file")
+            continue
+        if not disk_ok(min_free_gb):
+            return {"session_key": session_key, "disk_guard": True}
+        rows = request_json(source, f"https://api.openf1.org/v1/{endpoint}?session_key={session_key}",
+                            limiter=limiter)
+        if not isinstance(rows, list) or any(not isinstance(row, dict) or row.get("session_key") != session_key for row in rows):
+            raise AcquisitionError(source, "schema", f"Invalid rows for OpenF1 {endpoint}")
+        sources[path] = rows
+    if not disk_ok(min_free_gb):
+        return {"session_key": session_key, "disk_guard": True}
+    saved = []
+    for path, rows in sources.items():
+        if not path.exists():
+            atomic_json_gz(path, rows)
+            saved.append(path.name)
+    record(source, "acquire", "PASS", f"session={session_key}; new files={len(saved)}")
+    return {"session_key": session_key, "saved": saved}
+
+
 def acquire_squiggle(min_free_gb: float) -> dict[str, Any]:
     source = "squiggle"
     started = now_iso()
@@ -740,73 +804,93 @@ def acquire_squiggle(min_free_gb: float) -> dict[str, Any]:
     return {"new": new, "disk_guard": blocked}
 
 
+def opendota_paths(root: Path) -> tuple[Path, Path, Path]:
+    directory = root / "esports_dota2"
+    return (directory / "raw/opendota", directory / "metadata/opendota_cursor.json",
+            directory / "metadata/opendota_resume_v2.json")
+
+
+def opendota_status(root: Path) -> dict[str, Any]:
+    out, legacy_path, state_path = opendota_paths(root)
+    state = read_state(state_path)
+    archive = inspect_archive(out / "pro_matches", read_state(legacy_path), state)
+    return {**asdict(archive), "resume_cache_present": state_path.is_file(),
+            "retry_not_before": state.get("retry_not_before")}
+
+
 def acquire_opendota(min_free_gb: float, page_budget: int = 2800) -> dict[str, Any]:
     source = "opendota"
+    out, legacy_path, state_path = opendota_paths(DATASETS)
+    with single_writer(state_path.with_suffix(".lock")):
+        return resume_opendota(out, legacy_path, state_path, min_free_gb, page_budget, source)
+
+
+def resume_opendota(out, legacy_path, state_path, min_free_gb, page_budget, source):
     started = now_iso()
+    pages_dir = out / "pro_matches"
+    state = read_state(state_path)
+    archive = inspect_archive(pages_dir, read_state(legacy_path), state)
+    cursor, pages, new = archive.cursor, archive.pages, 0
+    next_allowed = state.get("retry_not_before")
     limiter = RateLimiter(1.1)
-    out = DATASETS / "esports_dota2/raw/opendota"
-    meta = DATASETS / "esports_dota2/metadata"
-    meta.mkdir(parents=True, exist_ok=True)
+    now = datetime.now(timezone.utc)
 
-    static = {
-        "heroes": "/heroes",
-        "teams": "/teams",
-        "leagues": "/leagues",
-        "proPlayers": "/proPlayers",
-        "constants_heroes": "/constants/heroes",
-        "constants_game_mode": "/constants/game_mode",
-    }
-    for name, endpoint in static.items():
-        p = out / "static" / f"{name}.json.gz"
-        if not p.exists():
-            try:
-                atomic_json_gz(p, request_json(source, "https://api.opendota.com/api" + endpoint, limiter=limiter))
-            except AcquisitionError as e:
-                record(source, f"static:{name}", "WARN", f"{e.stage}: {e.message}")
+    def save_state(retry=None):
+        atomic_json(state_path, {"less_than_match_id": cursor, "pages_total": pages,
+                                 "retry_not_before": retry, "updated_at": now_iso()})
 
-    state_path = meta / "opendota_cursor.json"
-    state = json.loads(state_path.read_text()) if state_path.exists() else {}
-    cursor = state.get("less_than_match_id")
-    existing_pages = count_files(out / "pro_matches", "page_*.json.gz")
-    page_num = existing_pages + 1
-    pages_this_run = 0
-    stopped_reason = "budget"
+    def stop(reason):
+        record(source, "acquire", "PASS" if reason == "no_more_rows" else "PARTIAL",
+               f"pages this run={new}; cursor={cursor}; stopped={reason}", {}, started)
+        return {"pages": new, "cursor": cursor, "stopped": reason}
 
-    while pages_this_run < page_budget and disk_ok(min_free_gb):
-        url = "https://api.opendota.com/api/proMatches"
-        if cursor:
-            url += "?" + urlencode({"less_than_match_id": cursor})
-        try:
-            rows = request_json(source, url, limiter=limiter, retries=2)
-        except AcquisitionError as e:
-            stopped_reason = f"{e.stage}:{e.message}"
-            record(source, "crawl", "WARN", f"paused with cursor={cursor}: {stopped_reason}")
-            break
-        if not isinstance(rows, list) or not rows:
-            stopped_reason = "no_more_rows"
-            break
-        ids = [int(x["match_id"]) for x in rows if isinstance(x, dict) and x.get("match_id") is not None]
-        if not ids:
-            stopped_reason = "no_match_ids"
-            break
-        next_cursor = min(ids)
-        if cursor is not None and next_cursor >= int(cursor):
-            stopped_reason = "cursor_not_moving"
-            break
-        p = out / "pro_matches" / f"page_{page_num:06d}_{next_cursor}.json.gz"
-        atomic_json_gz(p, rows)
-        cursor = next_cursor
-        pages_this_run += 1
-        page_num += 1
-        atomic_json(state_path, {"less_than_match_id": cursor, "pages_total": page_num - 1, "updated_at": now_iso()})
-        if pages_this_run % 100 == 0:
-            say(f"INFO     {source:18} progress     pages={pages_this_run}; cursor={cursor}; free={free_gb():.1f}GB")
+    def fetch(endpoint):
+        return request_json(source, "https://api.opendota.com/api" + endpoint, limiter=limiter, retries=1)
 
+    if next_allowed and now < datetime.fromisoformat(next_allowed):
+        return stop("retry_after")
     if not disk_ok(min_free_gb):
-        stopped_reason = "disk_guard"
-    status = "PASS" if stopped_reason in {"no_more_rows"} else "PARTIAL"
-    record(source, "acquire", status, f"pages this run={pages_this_run}; cursor={cursor}; stopped={stopped_reason}", {}, started)
-    return {"pages": pages_this_run, "cursor": cursor, "stopped": stopped_reason}
+        return stop("disk_guard")
+    # Pages are authoritative. A stale cursor is safe to reconcile only after
+    # inspecting every committed page; keep the historical cursor untouched.
+    save_state()
+    static = {
+        "heroes": "/heroes", "teams": "/teams", "leagues": "/leagues", "proPlayers": "/proPlayers",
+        "constants_heroes": "/constants/heroes", "constants_game_mode": "/constants/game_mode",
+    }
+    try:
+        for name, endpoint in static.items():
+            path = out / "static" / f"{name}.json.gz"
+            if path.exists():
+                continue
+            if not disk_ok(min_free_gb):
+                return stop("disk_guard")
+            obj = fetch(endpoint)
+            if not isinstance(obj, (list, dict)) or not obj:
+                raise AcquisitionError(source, "schema", f"Invalid {name} response")
+            atomic_json_gz(path, obj)
+        while new < page_budget:
+            if not disk_ok(min_free_gb):
+                return stop("disk_guard")
+            query = "?" + urlencode({"less_than_match_id": cursor}) if cursor is not None else ""
+            rows = fetch("/proMatches" + query)
+            if rows == []:
+                return stop("no_more_rows")
+            ids = match_ids(rows, cursor)
+            next_cursor = min(ids)
+            path = pages_dir / f"page_{pages + 1:06d}_{next_cursor}.json.gz"
+            # Publish the validated page before advancing its derived cursor.
+            # If checkpointing then fails, inspection will recover this page.
+            atomic_json_gz(path, rows)
+            cursor, pages, new = next_cursor, pages + 1, new + 1
+            save_state()
+    except AcquisitionError as exc:
+        if exc.stage == "rate_limit":
+            due = datetime.now(timezone.utc) + timedelta(seconds=exc.retry_after if exc.retry_after is not None else 60)
+            save_state(due.isoformat())
+            return stop("rate_limit")
+        raise
+    return stop("budget")
 
 
 def acquire_thesportsdb(min_free_gb: float) -> dict[str, Any]:
@@ -1229,7 +1313,7 @@ def audit_sdv_assets(root: Path) -> dict[str, Any]:
     return {"manifest_present": True, **counts}
 
 
-def audit_local(root: Path) -> dict[str, Any]:
+def audit_local(root: Path, sources=None) -> dict[str, Any]:
     root = root.resolve(strict=True)
     if not root.is_dir():
         raise ValueError("Dataset root must be a directory")
@@ -1246,6 +1330,8 @@ def audit_local(root: Path) -> dict[str, Any]:
     }
     inventory = {}
     for source, paths in targets.items():
+        if sources is not None and source not in sources:
+            continue
         files = size = checked = invalid = 0
         samples = []
         for directory in paths:
@@ -1264,7 +1350,9 @@ def audit_local(root: Path) -> dict[str, Any]:
                             samples.append(path.relative_to(root).as_posix())
         inventory[source] = {"files": files, "bytes": size, "json_gzip_checked": checked,
                              "invalid_json_gzip": invalid, "invalid_path_sample": samples}
-    return {"sources": inventory, "sportsdataverse_selected": audit_sdv_assets(root)}
+    assets = (audit_sdv_assets(root) if sources is None or "sportsdataverse" in sources
+              else {"manifest_present": False, "status": "not_selected"})
+    return {"sources": inventory, "sportsdataverse_selected": assets}
 
 
 def audit_failed(report: dict[str, Any]) -> bool:
@@ -1274,8 +1362,8 @@ def audit_failed(report: dict[str, Any]) -> bool:
     )
 
 
-def verify_new_acquisitions() -> bool:
-    report = audit_local(DATASETS)
+def verify_new_acquisitions(sources=None) -> bool:
+    report = audit_local(DATASETS, sources)
     for source, row in report["sources"].items():
         status = "FAIL" if row["invalid_json_gzip"] else "PASS" if row["files"] else "WARN"
         record(source, "post_verify", status,
@@ -1285,7 +1373,8 @@ def verify_new_acquisitions() -> bool:
     status = "WARN"
     if assets["manifest_present"]:
         status = "FAIL" if any(assets[k] for k in ("missing", "size_mismatches", "invalid_or_duplicate_paths")) else "PASS"
-    record("sportsdataverse", "post_verify", status, "Selected asset presence and byte lengths", assets)
+    if assets.get("status") != "not_selected":
+        record("sportsdataverse", "post_verify", status, "Selected asset presence and byte lengths", assets)
     return not audit_failed(report)
 
 
@@ -1330,7 +1419,10 @@ def acquire_all(args: argparse.Namespace, smoke: dict[str, bool]) -> dict[str, A
     if smoke.get("sportsdataverse"):
         jobs["sportsdataverse"] = lambda: acquire_sportsdataverse(args.min_free_gb)
     if smoke.get("openf1"):
-        jobs["openf1"] = lambda: acquire_openf1(args.min_free_gb, args.include_heavy_openf1)
+        if args.openf1_session is None:
+            jobs["openf1"] = lambda: acquire_openf1(args.min_free_gb, args.include_heavy_openf1)
+        else:
+            jobs["openf1"] = lambda: acquire_openf1_session(args.min_free_gb, args.openf1_session)
     if smoke.get("squiggle"):
         jobs["squiggle"] = lambda: acquire_squiggle(args.min_free_gb)
     if smoke.get("opendota"):
@@ -1348,8 +1440,8 @@ def acquire_all(args: argparse.Namespace, smoke: dict[str, bool]) -> dict[str, A
     if smoke.get("ifsc"):
         jobs["ifsc"] = acquire_ifsc_discovery
 
-    for name in SMOKE_FUNCS:
-        if not smoke.get(name):
+    for name in smoke:
+        if not smoke[name]:
             record(name, "acquire", "SKIP", "not started because smoke test failed")
 
     outputs: dict[str, Any] = {}
@@ -1371,6 +1463,8 @@ def acquire_all(args: argparse.Namespace, smoke: dict[str, bool]) -> dict[str, A
 def parse_args(argv=None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Resumable, diagnostic sports-data acquisition runner")
     mode = p.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--list-sources", action="store_true")
+    mode.add_argument("--status", action="store_true", help="Read saved diagnostics and selected checkpoint status")
     mode.add_argument("--audit-local", action="store_true", help="Read existing files only; JSON on stdout")
     mode.add_argument("--preflight", action="store_true")
     mode.add_argument("--smoke", action="store_true")
@@ -1380,53 +1474,107 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--min-free-gb", type=float, default=DEFAULT_MIN_FREE_GB)
     p.add_argument("--source-workers", type=int, default=5)
     p.add_argument("--opendota-pages", type=int, default=2800)
+    p.add_argument("--openf1-session", type=int, help="One OpenF1 session with drivers, laps, pit and results")
     p.add_argument("--include-heavy-openf1", action="store_true", help="also download OpenF1 car_data and location")
     p.add_argument("--allow-existing-job", action="store_true")
-    p.add_argument("--data-root", type=Path, help="Alternate archive root for --audit-local")
+    p.add_argument("--data-root", type=Path, help="Existing dataset root")
+    p.add_argument("--source", choices=sorted(SMOKE_FUNCS), action="append",
+                   help="Limit adapters, network checks and local format checks; repeat to select more")
     args = p.parse_args(argv)
-    if args.data_root is not None and not args.audit_local:
-        p.error("--data-root is only supported by --audit-local")
+    if args.openf1_session is not None and (
+            args.openf1_session < 1 or not args.run or set(args.source or []) != {"openf1"}
+            or args.include_heavy_openf1):
+        p.error("--openf1-session requires --run --source openf1 without heavy endpoints")
+    if args.source_workers < 1 or args.opendota_pages < 1 or args.min_free_gb < 0:
+        p.error("worker/page counts must be positive and the disk floor nonnegative")
     return args
+
+
+def local_status(root: Path, sources=None) -> dict[str, Any]:
+    diag = root / "acquisition_diagnostics"
+    paths = list((diag / "runs").glob("*/summary.json"))
+    if (diag / "summary.json").is_file():
+        paths.append(diag / "summary.json")
+    latest = {}
+    for path in sorted(paths, key=lambda p: (p.stat().st_mtime_ns, p.as_posix())):
+        summary = json.loads(path.read_text())
+        for row in summary["results"]:
+            name = row["source"]
+            if name in SMOKE_FUNCS and (sources is None or name in sources):
+                latest.setdefault(name, {})[row["stage"]] = {
+                    "status": row["status"], "finished_at": row["finished_at"]
+                }
+    result = {"latest_by_source_and_stage": latest}
+    if sources is None or "opendota" in sources:
+        result["opendota_archive"] = opendota_status(root)
+    return result
+
+
+def configure_output(root: Path) -> None:
+    global DATASETS, LOG_DIR, STATE_DIR, DIAG_DIR, EVENT_LOG, SUMMARY_JSON, SUMMARY_CSV, SUMMARY_MD
+    DATASETS = root
+    LOG_DIR = root / "download_logs"
+    STATE_DIR = root / "acquisition_state"
+    DIAG_DIR = root / "acquisition_diagnostics/runs" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
+    DIAG_DIR.mkdir(parents=True, exist_ok=False)
+    EVENT_LOG = DIAG_DIR / "events.jsonl"
+    SUMMARY_JSON = DIAG_DIR / "summary.json"
+    SUMMARY_CSV = DIAG_DIR / "summary.csv"
+    SUMMARY_MD = DIAG_DIR / "summary.md"
+    RESULTS.clear()
 
 
 def main(argv=None) -> int:
     args = parse_args(argv)
-    if args.audit_local:
-        try:
-            report = audit_local(args.data_root or DATASETS)
-        except (OSError, ValueError, TypeError) as exc:
-            print(f"Local audit error: {exc}", file=sys.stderr)
-            return 2
-        print(json.dumps(report, indent=2))
-        return 1 if audit_failed(report) else 0
-
-    if not args.verify and SESSION is None:
-        print("Install requests before using the network-enabled modes.", file=sys.stderr)
+    sources = set(args.source) if args.source else None
+    root = args.data_root or MANIFEST.parent
+    try:
+        if args.list_sources:
+            registry = json.loads(REGISTRY.read_text())["sports"]
+            print(json.dumps({"acquisition_adapters": sorted(SMOKE_FUNCS), "registry": registry}, indent=2))
+            return 0
+        root = root.resolve(strict=True)
+        if not root.is_dir():
+            raise ValueError("Dataset root must be a directory")
+        if args.status:
+            print(json.dumps(local_status(root, sources), indent=2))
+            return 0
+        if args.audit_local:
+            report = audit_local(root, sources)
+            print(json.dumps(report, indent=2))
+            return 1 if audit_failed(report) else 0
+        if not args.verify and SESSION is None:
+            raise ValueError("Install requests before using the network-enabled modes")
+        configure_output(root)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        print(f"Acquisition setup error: {exc}", file=sys.stderr)
         return 2
-    for directory in (LOG_DIR, STATE_DIR, DIAG_DIR):
-        directory.mkdir(parents=True, exist_ok=True)
-    EVENT_LOG.unlink(missing_ok=True)
     say(f"START repo={ROOT}")
     say(f"free disk={free_gb():.1f} GB; safety floor={args.min_free_gb:.1f} GB")
 
     manifest_classification_report()
 
     if args.preflight or args.all or args.run:
-        if not preflight(args.min_free_gb, args.allow_existing_job):
+        if not preflight(args.min_free_gb, args.allow_existing_job, sources):
             record("runner", "preflight", "BLOCKED", "critical preflight check failed; acquisition not started")
             write_summary()
             return 2
 
     if args.verify:
-        verify_existing_downloads()
-        good = verify_new_acquisitions()
+        if sources is None:
+            verify_existing_downloads()
+        good = verify_new_acquisitions(sources)
         write_summary()
         return 0 if good else 1
 
     smoke: dict[str, bool] = {}
     if args.smoke or args.all or args.run:
-        verify_existing_downloads()
-        smoke = run_smoke_tests()
+        if sources is None:
+            verify_existing_downloads()
+        skip = {"opendota"} if args.all or args.run else set()
+        if args.openf1_session is not None:
+            skip.add("openf1")
+        smoke = run_smoke_tests(sources, skip=skip)
         passed = sum(1 for x in smoke.values() if x)
         failed = len(smoke) - passed
         record("runner", "smoke_summary", "PASS" if failed == 0 else "WARN", f"source smoke tests: {passed} passed, {failed} failed", {"smoke": smoke})
@@ -1443,10 +1591,10 @@ def main(argv=None) -> int:
         record("wec", "acquire", "DEFERRED", "official structured results available, but no stable bulk/API adapter verified")
         record("modern_pentathlon", "acquire", "DEFERRED", "UIPM event pages expose XML/Excel, but event-link discovery adapter is not yet verified")
         outputs = acquire_all(args, smoke)
-        good = verify_new_acquisitions()
+        good = verify_new_acquisitions(sources) and all(smoke.values()) and not any("error" in x or x.get("disk_guard") for x in outputs.values())
 
     write_summary({"outputs": outputs, "smoke": smoke})
-    say(f"FINISHED. Summary: {SUMMARY_MD.relative_to(ROOT)}")
+    say(f"FINISHED. Summary: {SUMMARY_MD.relative_to(DATASETS)}")
     return 0 if good else 1
 
 
