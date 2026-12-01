@@ -13,7 +13,7 @@ def report(summary, out, figures=True):
     rows.extend((axis, name, row) for axis, groups in summary["groups"].items()
                 for name, row in groups.items())
     with (out / "metrics.csv").open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=[
+        writer = csv.DictWriter(handle, lineterminator="\n", fieldnames=[
             "axis", "group", "scoreable", "correct", "attempted", "valid", "missing", "invalid",
             "excluded", "accuracy", "missing_rate", "invalid_rate", "latency_n", "latency_p50_ms",
             "latency_p95_ms", "input_tokens_n", "input_tokens_sum", "output_tokens_n",

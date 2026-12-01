@@ -47,3 +47,7 @@ Git tracks the statistics toolkit, historical Cases 01–05, SPORTREASON, SPORTU
 The two saved acquisition PIDs returned “no such process” on a read-only
 existence check. The November 17 log ends with its completion summary.
 Whole-system process enumeration remained unavailable.
+
+The historical `oles-sports-benchmarks` branch is already an ancestor of
+the original local `main`, as verified by `git branch --contains`. The release
+uses the newer GitHub base with that history included.

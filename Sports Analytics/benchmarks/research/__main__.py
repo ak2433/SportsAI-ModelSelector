@@ -26,7 +26,7 @@ def save_evaluation(out, summary, detail):
     write_json(out / "evaluation.json", summary)
     write_json(out / "per_question.json", detail)
     with (out / "per_question.csv").open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(detail[0]))
+        writer = csv.DictWriter(handle, fieldnames=list(detail[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(detail)
 
