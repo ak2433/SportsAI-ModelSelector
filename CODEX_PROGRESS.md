@@ -1,5 +1,17 @@
 # SportsAI research release checkpoint
 
+## Integration checkpoint
+
+- Isolated branch `oles-integration-review-2026` starts at fetched main
+  `22c124b` and contains both prepared feature heads. Main and Tony's
+  files are preserved. The original conflicts were restricted to shared
+  ignore rules, README and progress notes.
+- The exact historical acquisition script is preserved as inert text in
+  `docs/research/archive/`. Source-specific checkpoint history is in
+  `docs/research/ACQUISITION_PROGRESS.md`.
+- Next: clean installation, both test suites, frozen benchmark and result
+  replay, archive integrity, routing bridge and publication hygiene.
+
 ## Phase 4 checkpoint
 
 - Started from clean Phase 3 head `acd6c54` and open draft PR #1. The
