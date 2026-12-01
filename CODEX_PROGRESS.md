@@ -1,5 +1,28 @@
 # SportsAI research release checkpoint
 
+## Desktop cleanup and release handoff
+
+- On December 1, 2026, verified all 14 Desktop originals against their
+  prior SHA-256 digests and a new byte-identical backup outside the
+  checkout. The local manifest records every path, size, digest and
+  disposition. The backup and raw data stay local.
+- Archived both superseded root-level source copies, two derived summary
+  views, and two stale PID markers. The historical source matches the
+  tracked snapshot exactly. The expanded runner remains maintained on
+  the acquisition branch. The JSON summary and all 81 event records agree.
+- Left eight operational and historical records in place using exact
+  repository-local exclusions. The Desktop working tree is clean and
+  fast-forward-only synchronization confirmed main at
+  `22c124b85e31f53c526ebf99a0fc2be1e2484fba`.
+- [Acquisition PR #2](https://github.com/ak2433/SportsAI-ModelSelector/pull/2)
+  at `1817170` and [evaluation PR #1](https://github.com/ak2433/SportsAI-ModelSelector/pull/1)
+  at `c480fd3` are open, mergeable and awaiting team approval and
+  explicit merge authorization. The recommended order is acquisition
+  then evaluation. No merge was performed during this handoff.
+- The [prior reconciliation evidence](docs/research/RECONCILIATION_REPORT.md)
+  remains applicable to the unchanged main and feature tips. No
+  acquisition or model inference ran during the handoff.
+
 ## Integration checkpoint
 
 - Isolated branch `oles-integration-review-2026` starts at fetched main
