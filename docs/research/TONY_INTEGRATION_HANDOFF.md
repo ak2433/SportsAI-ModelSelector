@@ -91,3 +91,5 @@ Phase 3 uses the actual prototype CLI and leaves the two model-identity
 namespaces distinct. See the [team audit and executor receipt contract](TEAM_INTEGRATION_AND_CODE_AUDIT.md)
 for how to carry a selection into the deterministic scorer and what remains
 necessary for live execution.
+
+Phase 4 adds [an executable and resumable receipt path](PHASE_4_EXECUTION.md) with exact model identity and an explicit no-cost OpenRouter gate. The existing candidate IDs are priced, so hosted accuracy was not measured.

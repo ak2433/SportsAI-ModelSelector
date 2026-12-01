@@ -1,0 +1,1062 @@
+{
+  "version": "sportsai-routed-execution-v1",
+  "metadata": {
+    "backend": "ollama-control",
+    "timeout_seconds": 90,
+    "prompt_version": "sportsai-evidence-prompt-v1",
+    "model": "qwen2.5:3b",
+    "endpoint": "http://127.0.0.1:11434",
+    "settings": {
+      "temperature": 0,
+      "seed": 4900,
+      "num_predict": 32,
+      "num_ctx": 2048
+    },
+    "keep_alive": "2m",
+    "provider": "Ollama",
+    "runtime_version": "0.40.16",
+    "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "benchmark_sha256": "9940a0a85ba03ba86441f46595b91a5dd2f9f79bfefa34ac3776a359a6daab81",
+    "selection_sha256": "f1a88aae4c9f966e560170fa14d208698b057e09f01fa53f9341564693f21176",
+    "run_kind": "ollama-control"
+  },
+  "questions": 16,
+  "state_counts": {
+    "completed": 16
+  },
+  "block_reasons": {},
+  "execution_attempts_with_known_outcome": 16,
+  "real_inference_attempts_with_known_outcome": 16,
+  "selection_median_ms": 47.62302048038691,
+  "measured_selected_pipeline_median_ms": null,
+  "strict": {
+    "version": "sportsai-scoring-v1",
+    "benchmark_version": "sportsai-structured-v1.0-router-subset",
+    "benchmark_sha256": "1df48504daeadb4d0e4100872f7af140eee22540a3acb03cfda4ab4983a9be51",
+    "benchmark_kind": "router_subset",
+    "model": "qwen2.5:3b",
+    "metadata": {
+      "backend": "ollama-control",
+      "timeout_seconds": 90,
+      "prompt_version": "sportsai-evidence-prompt-v1",
+      "model": "qwen2.5:3b",
+      "endpoint": "http://127.0.0.1:11434",
+      "settings": {
+        "temperature": 0,
+        "seed": 4900,
+        "num_predict": 32,
+        "num_ctx": 2048
+      },
+      "keep_alive": "2m",
+      "provider": "Ollama",
+      "runtime_version": "0.40.16",
+      "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "benchmark_sha256": "9940a0a85ba03ba86441f46595b91a5dd2f9f79bfefa34ac3776a359a6daab81",
+      "selection_sha256": "f1a88aae4c9f966e560170fa14d208698b057e09f01fa53f9341564693f21176",
+      "run_kind": "ollama-control"
+    },
+    "overall": {
+      "questions": 16,
+      "scoreable": 16,
+      "excluded": 0,
+      "attempted": 16,
+      "valid": 15,
+      "correct": 10,
+      "missing": 0,
+      "invalid": 1,
+      "accuracy": 0.625,
+      "missing_rate": 0.0,
+      "invalid_rate": 0.0625,
+      "latency_ms": {
+        "n": 16,
+        "mean": 319.1805207534344,
+        "sum": 5106.88833205495,
+        "p50": 193.4792089741677,
+        "p95": 2277.568874997087
+      },
+      "input_tokens": {
+        "n": 16,
+        "mean": 137.25,
+        "sum": 2196
+      },
+      "output_tokens": {
+        "n": 16,
+        "mean": 2.75,
+        "sum": 44
+      },
+      "tool_calls": {
+        "n": 16,
+        "mean": 0,
+        "sum": 0
+      },
+      "cost_usd": {
+        "n": 0,
+        "mean": null,
+        "sum": null
+      }
+    },
+    "groups": {
+      "sport": {
+        "american_football": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 4,
+          "valid": 4,
+          "correct": 2,
+          "missing": 0,
+          "invalid": 0,
+          "accuracy": 0.5,
+          "missing_rate": 0.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 4,
+            "mean": 180.20138499559835,
+            "sum": 720.8055399823934,
+            "p50": 180.79083296470344,
+            "p95": 194.60945797618479
+          },
+          "input_tokens": {
+            "n": 4,
+            "mean": 137.75,
+            "sum": 551
+          },
+          "output_tokens": {
+            "n": 4,
+            "mean": 2.75,
+            "sum": 11
+          },
+          "tool_calls": {
+            "n": 4,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "baseball": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 4,
+          "valid": 4,
+          "correct": 3,
+          "missing": 0,
+          "invalid": 0,
+          "accuracy": 0.75,
+          "missing_rate": 0.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 4,
+            "mean": 708.1374582485296,
+            "sum": 2832.5498329941183,
+            "p50": 186.60929193720222,
+            "p95": 2277.568874997087
+          },
+          "input_tokens": {
+            "n": 4,
+            "mean": 127.75,
+            "sum": 511
+          },
+          "output_tokens": {
+            "n": 4,
+            "mean": 2.25,
+            "sum": 9
+          },
+          "tool_calls": {
+            "n": 4,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "cricket": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 4,
+          "valid": 4,
+          "correct": 3,
+          "missing": 0,
+          "invalid": 0,
+          "accuracy": 0.75,
+          "missing_rate": 0.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 4,
+            "mean": 192.7258855139371,
+            "sum": 770.9035420557484,
+            "p50": 193.4792089741677,
+            "p95": 209.7343330970034
+          },
+          "input_tokens": {
+            "n": 4,
+            "mean": 141.5,
+            "sum": 566
+          },
+          "output_tokens": {
+            "n": 4,
+            "mean": 3.25,
+            "sum": 13
+          },
+          "tool_calls": {
+            "n": 4,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "soccer": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 4,
+          "valid": 3,
+          "correct": 2,
+          "missing": 0,
+          "invalid": 1,
+          "accuracy": 0.5,
+          "missing_rate": 0.0,
+          "invalid_rate": 0.25,
+          "latency_ms": {
+            "n": 4,
+            "mean": 195.65735425567254,
+            "sum": 782.6294170226902,
+            "p50": 190.45254099182785,
+            "p95": 207.57087494712323
+          },
+          "input_tokens": {
+            "n": 4,
+            "mean": 142,
+            "sum": 568
+          },
+          "output_tokens": {
+            "n": 4,
+            "mean": 2.75,
+            "sum": 11
+          },
+          "tool_calls": {
+            "n": 4,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        }
+      },
+      "category": {
+        "calculation": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 4,
+          "valid": 4,
+          "correct": 3,
+          "missing": 0,
+          "invalid": 0,
+          "accuracy": 0.75,
+          "missing_rate": 0.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 4,
+            "mean": 201.18138528778218,
+            "sum": 804.7255411511287,
+            "p50": 197.42633309215307,
+            "p95": 209.7343330970034
+          },
+          "input_tokens": {
+            "n": 4,
+            "mean": 128.75,
+            "sum": 515
+          },
+          "output_tokens": {
+            "n": 4,
+            "mean": 3.25,
+            "sum": 13
+          },
+          "tool_calls": {
+            "n": 4,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "filtering": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 4,
+          "valid": 3,
+          "correct": 3,
+          "missing": 0,
+          "invalid": 1,
+          "accuracy": 0.75,
+          "missing_rate": 0.0,
+          "invalid_rate": 0.25,
+          "latency_ms": {
+            "n": 4,
+            "mean": 181.53379147406667,
+            "sum": 726.1351658962667,
+            "p50": 180.79083296470344,
+            "p95": 190.45254099182785
+          },
+          "input_tokens": {
+            "n": 4,
+            "mean": 145,
+            "sum": 580
+          },
+          "output_tokens": {
+            "n": 4,
+            "mean": 2.25,
+            "sum": 9
+          },
+          "tool_calls": {
+            "n": 4,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "multi_step": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 4,
+          "valid": 4,
+          "correct": 0,
+          "missing": 0,
+          "invalid": 0,
+          "accuracy": 0.0,
+          "missing_rate": 0.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 4,
+            "mean": 185.10167725617066,
+            "sum": 740.4067090246826,
+            "p50": 181.37270910665393,
+            "p95": 194.60945797618479
+          },
+          "input_tokens": {
+            "n": 4,
+            "mean": 143.25,
+            "sum": 573
+          },
+          "output_tokens": {
+            "n": 4,
+            "mean": 2.75,
+            "sum": 11
+          },
+          "tool_calls": {
+            "n": 4,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "retrieval": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 4,
+          "valid": 4,
+          "correct": 4,
+          "missing": 0,
+          "invalid": 0,
+          "accuracy": 1.0,
+          "missing_rate": 0.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 4,
+            "mean": 708.9052289957181,
+            "sum": 2835.6209159828722,
+            "p50": 199.4074999820441,
+            "p95": 2277.568874997087
+          },
+          "input_tokens": {
+            "n": 4,
+            "mean": 132,
+            "sum": 528
+          },
+          "output_tokens": {
+            "n": 4,
+            "mean": 2.75,
+            "sum": 11
+          },
+          "tool_calls": {
+            "n": 4,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        }
+      },
+      "difficulty": {
+        "easy": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 4,
+          "valid": 4,
+          "correct": 4,
+          "missing": 0,
+          "invalid": 0,
+          "accuracy": 1.0,
+          "missing_rate": 0.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 4,
+            "mean": 708.9052289957181,
+            "sum": 2835.6209159828722,
+            "p50": 199.4074999820441,
+            "p95": 2277.568874997087
+          },
+          "input_tokens": {
+            "n": 4,
+            "mean": 132,
+            "sum": 528
+          },
+          "output_tokens": {
+            "n": 4,
+            "mean": 2.75,
+            "sum": 11
+          },
+          "tool_calls": {
+            "n": 4,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "hard": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 4,
+          "valid": 4,
+          "correct": 0,
+          "missing": 0,
+          "invalid": 0,
+          "accuracy": 0.0,
+          "missing_rate": 0.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 4,
+            "mean": 185.10167725617066,
+            "sum": 740.4067090246826,
+            "p50": 181.37270910665393,
+            "p95": 194.60945797618479
+          },
+          "input_tokens": {
+            "n": 4,
+            "mean": 143.25,
+            "sum": 573
+          },
+          "output_tokens": {
+            "n": 4,
+            "mean": 2.75,
+            "sum": 11
+          },
+          "tool_calls": {
+            "n": 4,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "medium": {
+          "questions": 8,
+          "scoreable": 8,
+          "excluded": 0,
+          "attempted": 8,
+          "valid": 7,
+          "correct": 6,
+          "missing": 0,
+          "invalid": 1,
+          "accuracy": 0.75,
+          "missing_rate": 0.0,
+          "invalid_rate": 0.125,
+          "latency_ms": {
+            "n": 8,
+            "mean": 191.35758838092443,
+            "sum": 1530.8607070473954,
+            "p50": 190.45254099182785,
+            "p95": 209.7343330970034
+          },
+          "input_tokens": {
+            "n": 8,
+            "mean": 136.875,
+            "sum": 1095
+          },
+          "output_tokens": {
+            "n": 8,
+            "mean": 2.75,
+            "sum": 22
+          },
+          "tool_calls": {
+            "n": 8,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        }
+      }
+    }
+  },
+  "normalized": {
+    "version": "sportsai-scoring-v1.1-normalized",
+    "benchmark_version": "sportsai-structured-v1.0-router-subset",
+    "benchmark_sha256": "1df48504daeadb4d0e4100872f7af140eee22540a3acb03cfda4ab4983a9be51",
+    "benchmark_kind": "router_subset",
+    "model": "qwen2.5:3b",
+    "metadata": {
+      "backend": "ollama-control",
+      "timeout_seconds": 90,
+      "prompt_version": "sportsai-evidence-prompt-v1",
+      "model": "qwen2.5:3b",
+      "endpoint": "http://127.0.0.1:11434",
+      "settings": {
+        "temperature": 0,
+        "seed": 4900,
+        "num_predict": 32,
+        "num_ctx": 2048
+      },
+      "keep_alive": "2m",
+      "provider": "Ollama",
+      "runtime_version": "0.40.16",
+      "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "benchmark_sha256": "9940a0a85ba03ba86441f46595b91a5dd2f9f79bfefa34ac3776a359a6daab81",
+      "selection_sha256": "f1a88aae4c9f966e560170fa14d208698b057e09f01fa53f9341564693f21176",
+      "run_kind": "ollama-control"
+    },
+    "overall": {
+      "questions": 16,
+      "scoreable": 16,
+      "excluded": 0,
+      "attempted": 16,
+      "valid": 16,
+      "correct": 11,
+      "missing": 0,
+      "invalid": 0,
+      "accuracy": 0.6875,
+      "missing_rate": 0.0,
+      "invalid_rate": 0.0,
+      "latency_ms": {
+        "n": 16,
+        "mean": 319.1805207534344,
+        "sum": 5106.88833205495,
+        "p50": 193.4792089741677,
+        "p95": 2277.568874997087
+      },
+      "input_tokens": {
+        "n": 16,
+        "mean": 137.25,
+        "sum": 2196
+      },
+      "output_tokens": {
+        "n": 16,
+        "mean": 2.75,
+        "sum": 44
+      },
+      "tool_calls": {
+        "n": 16,
+        "mean": 0,
+        "sum": 0
+      },
+      "cost_usd": {
+        "n": 0,
+        "mean": null,
+        "sum": null
+      }
+    },
+    "groups": {
+      "sport": {
+        "american_football": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 4,
+          "valid": 4,
+          "correct": 2,
+          "missing": 0,
+          "invalid": 0,
+          "accuracy": 0.5,
+          "missing_rate": 0.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 4,
+            "mean": 180.20138499559835,
+            "sum": 720.8055399823934,
+            "p50": 180.79083296470344,
+            "p95": 194.60945797618479
+          },
+          "input_tokens": {
+            "n": 4,
+            "mean": 137.75,
+            "sum": 551
+          },
+          "output_tokens": {
+            "n": 4,
+            "mean": 2.75,
+            "sum": 11
+          },
+          "tool_calls": {
+            "n": 4,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "baseball": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 4,
+          "valid": 4,
+          "correct": 3,
+          "missing": 0,
+          "invalid": 0,
+          "accuracy": 0.75,
+          "missing_rate": 0.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 4,
+            "mean": 708.1374582485296,
+            "sum": 2832.5498329941183,
+            "p50": 186.60929193720222,
+            "p95": 2277.568874997087
+          },
+          "input_tokens": {
+            "n": 4,
+            "mean": 127.75,
+            "sum": 511
+          },
+          "output_tokens": {
+            "n": 4,
+            "mean": 2.25,
+            "sum": 9
+          },
+          "tool_calls": {
+            "n": 4,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "cricket": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 4,
+          "valid": 4,
+          "correct": 3,
+          "missing": 0,
+          "invalid": 0,
+          "accuracy": 0.75,
+          "missing_rate": 0.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 4,
+            "mean": 192.7258855139371,
+            "sum": 770.9035420557484,
+            "p50": 193.4792089741677,
+            "p95": 209.7343330970034
+          },
+          "input_tokens": {
+            "n": 4,
+            "mean": 141.5,
+            "sum": 566
+          },
+          "output_tokens": {
+            "n": 4,
+            "mean": 3.25,
+            "sum": 13
+          },
+          "tool_calls": {
+            "n": 4,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "soccer": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 4,
+          "valid": 4,
+          "correct": 3,
+          "missing": 0,
+          "invalid": 0,
+          "accuracy": 0.75,
+          "missing_rate": 0.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 4,
+            "mean": 195.65735425567254,
+            "sum": 782.6294170226902,
+            "p50": 190.45254099182785,
+            "p95": 207.57087494712323
+          },
+          "input_tokens": {
+            "n": 4,
+            "mean": 142,
+            "sum": 568
+          },
+          "output_tokens": {
+            "n": 4,
+            "mean": 2.75,
+            "sum": 11
+          },
+          "tool_calls": {
+            "n": 4,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        }
+      },
+      "category": {
+        "calculation": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 4,
+          "valid": 4,
+          "correct": 3,
+          "missing": 0,
+          "invalid": 0,
+          "accuracy": 0.75,
+          "missing_rate": 0.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 4,
+            "mean": 201.18138528778218,
+            "sum": 804.7255411511287,
+            "p50": 197.42633309215307,
+            "p95": 209.7343330970034
+          },
+          "input_tokens": {
+            "n": 4,
+            "mean": 128.75,
+            "sum": 515
+          },
+          "output_tokens": {
+            "n": 4,
+            "mean": 3.25,
+            "sum": 13
+          },
+          "tool_calls": {
+            "n": 4,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "filtering": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 4,
+          "valid": 4,
+          "correct": 4,
+          "missing": 0,
+          "invalid": 0,
+          "accuracy": 1.0,
+          "missing_rate": 0.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 4,
+            "mean": 181.53379147406667,
+            "sum": 726.1351658962667,
+            "p50": 180.79083296470344,
+            "p95": 190.45254099182785
+          },
+          "input_tokens": {
+            "n": 4,
+            "mean": 145,
+            "sum": 580
+          },
+          "output_tokens": {
+            "n": 4,
+            "mean": 2.25,
+            "sum": 9
+          },
+          "tool_calls": {
+            "n": 4,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "multi_step": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 4,
+          "valid": 4,
+          "correct": 0,
+          "missing": 0,
+          "invalid": 0,
+          "accuracy": 0.0,
+          "missing_rate": 0.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 4,
+            "mean": 185.10167725617066,
+            "sum": 740.4067090246826,
+            "p50": 181.37270910665393,
+            "p95": 194.60945797618479
+          },
+          "input_tokens": {
+            "n": 4,
+            "mean": 143.25,
+            "sum": 573
+          },
+          "output_tokens": {
+            "n": 4,
+            "mean": 2.75,
+            "sum": 11
+          },
+          "tool_calls": {
+            "n": 4,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "retrieval": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 4,
+          "valid": 4,
+          "correct": 4,
+          "missing": 0,
+          "invalid": 0,
+          "accuracy": 1.0,
+          "missing_rate": 0.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 4,
+            "mean": 708.9052289957181,
+            "sum": 2835.6209159828722,
+            "p50": 199.4074999820441,
+            "p95": 2277.568874997087
+          },
+          "input_tokens": {
+            "n": 4,
+            "mean": 132,
+            "sum": 528
+          },
+          "output_tokens": {
+            "n": 4,
+            "mean": 2.75,
+            "sum": 11
+          },
+          "tool_calls": {
+            "n": 4,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        }
+      },
+      "difficulty": {
+        "easy": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 4,
+          "valid": 4,
+          "correct": 4,
+          "missing": 0,
+          "invalid": 0,
+          "accuracy": 1.0,
+          "missing_rate": 0.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 4,
+            "mean": 708.9052289957181,
+            "sum": 2835.6209159828722,
+            "p50": 199.4074999820441,
+            "p95": 2277.568874997087
+          },
+          "input_tokens": {
+            "n": 4,
+            "mean": 132,
+            "sum": 528
+          },
+          "output_tokens": {
+            "n": 4,
+            "mean": 2.75,
+            "sum": 11
+          },
+          "tool_calls": {
+            "n": 4,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "hard": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 4,
+          "valid": 4,
+          "correct": 0,
+          "missing": 0,
+          "invalid": 0,
+          "accuracy": 0.0,
+          "missing_rate": 0.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 4,
+            "mean": 185.10167725617066,
+            "sum": 740.4067090246826,
+            "p50": 181.37270910665393,
+            "p95": 194.60945797618479
+          },
+          "input_tokens": {
+            "n": 4,
+            "mean": 143.25,
+            "sum": 573
+          },
+          "output_tokens": {
+            "n": 4,
+            "mean": 2.75,
+            "sum": 11
+          },
+          "tool_calls": {
+            "n": 4,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "medium": {
+          "questions": 8,
+          "scoreable": 8,
+          "excluded": 0,
+          "attempted": 8,
+          "valid": 8,
+          "correct": 7,
+          "missing": 0,
+          "invalid": 0,
+          "accuracy": 0.875,
+          "missing_rate": 0.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 8,
+            "mean": 191.35758838092443,
+            "sum": 1530.8607070473954,
+            "p50": 190.45254099182785,
+            "p95": 209.7343330970034
+          },
+          "input_tokens": {
+            "n": 8,
+            "mean": 136.875,
+            "sum": 1095
+          },
+          "output_tokens": {
+            "n": 8,
+            "mean": 2.75,
+            "sum": 22
+          },
+          "tool_calls": {
+            "n": 8,
+            "mean": 0,
+            "sum": 0
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        }
+      }
+    }
+  }
+}

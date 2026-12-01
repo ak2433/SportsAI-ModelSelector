@@ -129,3 +129,7 @@ Matplotlib. The model runner uses a POSIX file lock and defaults to
 loopback Ollama. The recorded runtime validation used macOS. Windows and
 Linux runtime behavior were outside this test. Personal paths are confined
 to local provenance and can be supplied through CLI flags when needed.
+
+## Phase 4 follow-up
+
+The [execution adapter and verification report](PHASE_4_EXECUTION.md) extends this audit with durable execution, an actual fixture replay, a 16-question local Qwen control and recorded no-cost hosted blocks.

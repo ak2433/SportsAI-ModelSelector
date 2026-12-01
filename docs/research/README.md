@@ -184,3 +184,7 @@ The [December 8 meeting packet](DECEMBER_8_RESEARCH_MEETING.md) has the
 full no-inference demo. The verified bridge calls the real selector with
 explicit labels and captures decisions. The [integration audit](TEAM_INTEGRATION_AND_CODE_AUDIT.md)
 gives the exact response-receipt interface, limitations and test commands.
+
+## Phase 4 execution
+
+See the [execution guide](PHASE_4_EXECUTION.md) for selection replay, the synthetic fixture, the no-cost hosted gate, checkpoint resume and saved-response scoring. The [meeting packet](DECEMBER_8_RESEARCH_MEETING.md) runs without a fresh model request.

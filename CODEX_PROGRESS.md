@@ -16,7 +16,15 @@
   existing Phase 2 subset. Unchanged native benchmark files are preserved.
 - Thirty-two benchmark tests passed, including six new adapter tests for
   provider/identity errors, unknown metadata and interrupted requests.
-  Next: validate replay and publish the final report and demo updates.
+  Eight statistics tests, compilation and all seven legacy case checks
+  passed. Both saved reports and per-question files replayed byte for byte.
+  The data-free fixture and the updated meeting commands passed.
+- Final release notes and hosted handoff are in
+  `docs/research/PHASE_4_EXECUTION.md`. Share the updated
+  `docs/research/DECEMBER_8_RESEARCH_MEETING.md` runbook.
+  Live hosted results remain blocked by the exact selected model pricing
+  and unavailable authorization. Use an approved zero-price candidate and
+  a new checkpoint when the selector configuration changes.
 - Local checkpoints and saved scores are under
   `Sports Analytics/benchmarks/results/research-v1.3/`. Use
   `python -m benchmarks.research.routed_execution --help` from

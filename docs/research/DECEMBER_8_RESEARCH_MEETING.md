@@ -34,10 +34,13 @@ limit inference about general sports expertise.
 
 **Integration.** The benchmark drove the actual selector for 16 inputs.
 It chose GLM-5.3 for 12 simple prompts and Claude Fable for four multi-step
-prompts with explicit labels. A tested adapter binds structured responses to
-those selections and scores them. Live routed sports inference, automatic
-classification and a sports-metric feed back into the ranking policy remain
-open. Qwen and Phi are separate Ollama baselines.
+prompts with explicit labels. The execution adapter records dispatch,
+model IDs, telemetry and scores. All 16 hosted selections were blocked
+before generation because neither selected ID had a verified free variant.
+The separately labeled local Qwen control answered all 16 and scored 10/16
+strict and 11/16 normalized. The hosted transport path was tested with
+fixtures. Live routed sports inference, automatic labeling and a sports
+metrics feed into the ranking policy remain open.
 
 **Discussion.** Prioritize a stronger held-out arithmetic benchmark and a
 small routing trial with a deterministic calculator. Decide whether a
@@ -49,6 +52,7 @@ Defer additional sports until a task requires them.
 - [Source audit and acquisition inventory](DATA_ACQUISITION_AND_SELECTION.md) explain what was downloaded, normalized and validated.
 - [Methodology](METHODOLOGY.md) covers acquisition, generation, independent source verification, execution and scoring. [Results](RESULTS_V1_1.md) give subgroup counts, intervals and the separate arithmetic probe.
 - [Hardware audit](EXPERIMENT_HARDWARE_AUDIT.md) traces the saved runs to local Ollama and Apple M5 Metal. Qwen's two timing distributions are separate runs.
+- [Phase 4 execution and scoring](PHASE_4_EXECUTION.md) records the hosted blocks, local control, fixture scope and exact resume commands.
 - [Team integration and ownership audit](TEAM_INTEGRATION_AND_CODE_AUDIT.md) documents the CLI-to-scorer boundary, unavailable classifier artifacts and fixture scope.
 - [Reproducibility guide](README.md) covers setup, portable JSONL scoring and the benchmark lock.
 
@@ -101,12 +105,19 @@ python -m benchmarks.research.router_bridge select \
   --questions "$BASE/benchmark/questions.json" --out "$DEMO/router"
 python -c 'import json,sys; x=json.load(open(sys.argv[1])); print(x["kind"], x["counts"]); print(x["decisions"][0])' \
   "$DEMO/router/selection.json"
-python -m unittest discover -s benchmarks/tests -p 'test_router_bridge.py' -q
+python -m benchmarks.research.routed_execution fixture-demo --out "$DEMO/execution-fixture"
+PHASE=benchmarks/results/research-v1.3
+python -m benchmarks.research.routed_execution summarize \
+  --benchmark "$BASE/benchmark" \
+  --selection benchmarks/results/research-v1.2/router/selection.json \
+  --execution "$PHASE/local-qwen.json" --out "$DEMO/local-control"
 ```
 
-The live selector prints 12 GLM decisions and four Claude decisions. Show the
-saved model ID, prompt hash and selection timing, then describe the executor
-receipt needed for live scoring. The tests use response fixtures.
+The live offline selector prints 12 GLM and four Claude decisions. The
+fixture checks that execution records reach the scorer. The saved local
+control demonstrates real execution and scoring under Qwen's identity.
+Explain that the selected hosted models could not be run under the
+no-spend constraint. The demo uses no new model inference.
 
 **Fallback.** If the release clone lacks local benchmark or prediction
 files, use the [published task figure](results/v1.1/model_accuracy_by_category.png)
@@ -116,9 +127,7 @@ dependencies only. The following separate selector also works offline
 from that directory:
 
 ```bash
-python -m benchmarks.research demo --out benchmarks/results/dec8-fixture
-python ../Router-Tool/router/route.py --text "Count the hits in the supplied rows" \
-  --category "Data manipulation" --type Simple
+python -m benchmarks.research.routed_execution fixture-demo --out benchmarks/results/dec8-fixture
 ```
 
 ## Next-semester priorities
