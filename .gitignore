@@ -181,5 +181,3 @@ datasets/wrestling/processed/
 /Sports Analytics/benchmarks/runtime_data/
 /Sports Analytics/benchmarks/evaluator_private/
 /Sports Analytics/benchmarks/data/*.db*
-/Sports Analytics/datasets/*/raw/
-/Sports Analytics/datasets/*/processed/
