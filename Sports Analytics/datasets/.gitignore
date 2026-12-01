@@ -1,0 +1,9 @@
+# Local data and acquisition runtime state.
+/*/raw/
+/*/processed/
+/acquisition_state/
+/acquisition_diagnostics/
+/download_logs/
+/esports_dota2/metadata/opendota_cursor.json
+/esports_dota2/metadata/opendota_resume_v2.json
+/esports_dota2/metadata/opendota_resume_v2.lock

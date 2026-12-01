@@ -1,0 +1,80 @@
+{
+  "sources": {
+    "openf1": {
+      "files": 6934,
+      "bytes": 44158130,
+      "json_gzip_checked": 6934,
+      "invalid_json_gzip": 0,
+      "invalid_path_sample": []
+    },
+    "squiggle": {
+      "files": 132,
+      "bytes": 716322,
+      "json_gzip_checked": 132,
+      "invalid_json_gzip": 1,
+      "invalid_path_sample": [
+        "australian_rules/raw/squiggle/games/1909.json.gz"
+      ]
+    },
+    "opendota": {
+      "files": 167,
+      "bytes": 1741700,
+      "json_gzip_checked": 167,
+      "invalid_json_gzip": 0,
+      "invalid_path_sample": []
+    },
+    "thesportsdb": {
+      "files": 81,
+      "bytes": 85606,
+      "json_gzip_checked": 81,
+      "invalid_json_gzip": 0,
+      "invalid_path_sample": []
+    },
+    "motogp": {
+      "files": 16223,
+      "bytes": 47953544,
+      "json_gzip_checked": 16223,
+      "invalid_json_gzip": 0,
+      "invalid_path_sample": []
+    },
+    "world_archery": {
+      "files": 754,
+      "bytes": 880403,
+      "json_gzip_checked": 754,
+      "invalid_json_gzip": 0,
+      "invalid_path_sample": []
+    },
+    "nascar": {
+      "files": 0,
+      "bytes": 0,
+      "json_gzip_checked": 0,
+      "invalid_json_gzip": 0,
+      "invalid_path_sample": []
+    },
+    "ijf": {
+      "files": 501,
+      "bytes": 144476,
+      "json_gzip_checked": 501,
+      "invalid_json_gzip": 0,
+      "invalid_path_sample": []
+    },
+    "ifsc": {
+      "files": 2,
+      "bytes": 543,
+      "json_gzip_checked": 0,
+      "invalid_json_gzip": 0,
+      "invalid_path_sample": []
+    }
+  },
+  "sportsdataverse_selected": {
+    "manifest_present": true,
+    "selected": 9768,
+    "present": 9768,
+    "size_matches": 9768,
+    "size_mismatches": 0,
+    "size_unknown": 0,
+    "missing": 0,
+    "invalid_or_duplicate_paths": 0,
+    "bytes": 15397658708
+  }
+}

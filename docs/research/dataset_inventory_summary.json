@@ -1,0 +1,1181 @@
+{
+  "version": "sportsai-archive-inventory-v1",
+  "manifest_sha256": "963a51bfcf1a054ada09bbcce6fdb469ca268742f8286aceb7340f7fc3d9325b",
+  "selected_assets": 9768,
+  "release_tags": 290,
+  "verification": {
+    "size_match": 9768,
+    "logical_bytes": 15397658708
+  },
+  "by_sport": {
+    "american_football": 2065,
+    "baseball": 599,
+    "basketball": 6379,
+    "ice_hockey": 673,
+    "softball": 52
+  },
+  "by_format": {
+    "csv": 80,
+    "parquet": 9111,
+    "json": 577
+  },
+  "by_type": {
+    "identity": 357,
+    "other": 2044,
+    "summary_statistics": 4766,
+    "metadata": 1025,
+    "models": 206,
+    "schedules": 381,
+    "play_by_play": 448,
+    "box_scores": 541
+  },
+  "sample_method": "first path per sport, release tag and format, plus explicitly selected NBA tables",
+  "samples": {
+    "schema_sampled": 621
+  },
+  "sampled_hash_reads": 591,
+  "sampled_duplicate_hash_groups": 5,
+  "sampled_duplicate_hash_assets": 13,
+  "name_and_size_candidates": 536,
+  "priority_assets": {
+    "basketball/raw/sportsdataverse/espn_nba_pbp/play_by_play_2024.parquet": {
+      "sport": "basketball",
+      "source": "https://github.com/sportsdataverse/sportsdataverse-data",
+      "tag": "espn_nba_pbp",
+      "path": "basketball/raw/sportsdataverse/espn_nba_pbp/play_by_play_2024.parquet",
+      "dataset_type": "play_by_play",
+      "format": "parquet",
+      "size_bytes": 20598361,
+      "expected_bytes": 20598361,
+      "verification": "size_match",
+      "filename_year_hints": [
+        "2024"
+      ],
+      "same_sport_stem_and_size_peers": 1,
+      "sample_metadata": {
+        "rows_reported": 614447,
+        "columns": [
+          [
+            "game_play_number",
+            "int32"
+          ],
+          [
+            "id",
+            "int64"
+          ],
+          [
+            "sequence_number",
+            "int32"
+          ],
+          [
+            "type_id",
+            "int32"
+          ],
+          [
+            "type_text",
+            "large_string"
+          ],
+          [
+            "text",
+            "large_string"
+          ],
+          [
+            "away_score",
+            "int32"
+          ],
+          [
+            "home_score",
+            "int32"
+          ],
+          [
+            "period_number",
+            "int32"
+          ],
+          [
+            "period_display_value",
+            "large_string"
+          ],
+          [
+            "clock_display_value",
+            "large_string"
+          ],
+          [
+            "scoring_play",
+            "bool"
+          ],
+          [
+            "score_value",
+            "int32"
+          ],
+          [
+            "team_id",
+            "int32"
+          ],
+          [
+            "athlete_id_1",
+            "int32"
+          ],
+          [
+            "athlete_id_2",
+            "int32"
+          ],
+          [
+            "athlete_id_3",
+            "int32"
+          ],
+          [
+            "wallclock",
+            "large_string"
+          ],
+          [
+            "shooting_play",
+            "bool"
+          ],
+          [
+            "coordinate_x_raw",
+            "double"
+          ],
+          [
+            "coordinate_y_raw",
+            "double"
+          ],
+          [
+            "game_id",
+            "int32"
+          ],
+          [
+            "season",
+            "int32"
+          ],
+          [
+            "season_type",
+            "int32"
+          ],
+          [
+            "home_team_id",
+            "int32"
+          ],
+          [
+            "home_team_name",
+            "large_string"
+          ],
+          [
+            "home_team_mascot",
+            "large_string"
+          ],
+          [
+            "home_team_abbrev",
+            "large_string"
+          ],
+          [
+            "home_team_name_alt",
+            "large_string"
+          ],
+          [
+            "away_team_id",
+            "int32"
+          ],
+          [
+            "away_team_name",
+            "large_string"
+          ],
+          [
+            "away_team_mascot",
+            "large_string"
+          ],
+          [
+            "away_team_abbrev",
+            "large_string"
+          ],
+          [
+            "away_team_name_alt",
+            "large_string"
+          ],
+          [
+            "game_spread",
+            "double"
+          ],
+          [
+            "home_favorite",
+            "bool"
+          ],
+          [
+            "game_spread_available",
+            "bool"
+          ],
+          [
+            "home_team_spread",
+            "double"
+          ],
+          [
+            "qtr",
+            "int32"
+          ],
+          [
+            "time",
+            "large_string"
+          ],
+          [
+            "clock_minutes",
+            "int32"
+          ],
+          [
+            "clock_seconds",
+            "double"
+          ],
+          [
+            "home_timeout_called",
+            "bool"
+          ],
+          [
+            "away_timeout_called",
+            "bool"
+          ],
+          [
+            "half",
+            "int32"
+          ],
+          [
+            "game_half",
+            "int32"
+          ],
+          [
+            "lag_qtr",
+            "int32"
+          ],
+          [
+            "lead_qtr",
+            "int32"
+          ],
+          [
+            "lag_half",
+            "int32"
+          ],
+          [
+            "lead_half",
+            "int32"
+          ],
+          [
+            "start_quarter_seconds_remaining",
+            "double"
+          ],
+          [
+            "start_half_seconds_remaining",
+            "double"
+          ],
+          [
+            "start_game_seconds_remaining",
+            "double"
+          ],
+          [
+            "end_quarter_seconds_remaining",
+            "double"
+          ],
+          [
+            "end_half_seconds_remaining",
+            "double"
+          ],
+          [
+            "end_game_seconds_remaining",
+            "double"
+          ],
+          [
+            "period",
+            "int32"
+          ],
+          [
+            "coordinate_x",
+            "double"
+          ],
+          [
+            "coordinate_y",
+            "double"
+          ],
+          [
+            "game_date",
+            "date32[day]"
+          ],
+          [
+            "game_date_time",
+            "timestamp[us, tz=America/New_York]"
+          ],
+          [
+            "score_source",
+            "large_string"
+          ],
+          [
+            "athlete_name_1",
+            "large_string"
+          ],
+          [
+            "athlete_name_2",
+            "large_string"
+          ],
+          [
+            "athlete_name_3",
+            "large_string"
+          ],
+          [
+            "points_attempted",
+            "int32"
+          ],
+          [
+            "short_description",
+            "large_string"
+          ],
+          [
+            "type_abbreviation",
+            "large_string"
+          ]
+        ],
+        "footer_min_max": {
+          "season": [
+            "2024",
+            "2024"
+          ],
+          "game_date": [
+            "2023-10-24",
+            "2024-06-17"
+          ],
+          "game_date_time": [
+            "2023-10-24 23:30:00+00:00",
+            "2024-06-18 00:30:00+00:00"
+          ]
+        },
+        "status": "schema_sampled"
+      },
+      "license": "Repo declares CC BY 4.0; confirm asset and upstream provider reuse terms before redistribution.",
+      "potential_use": "within-game counts and sequential events",
+      "benchmark_suitability": "candidate"
+    },
+    "basketball/raw/sportsdataverse/espn_nba_schedules/nba_schedule_2024.parquet": {
+      "sport": "basketball",
+      "source": "https://github.com/sportsdataverse/sportsdataverse-data",
+      "tag": "espn_nba_schedules",
+      "path": "basketball/raw/sportsdataverse/espn_nba_schedules/nba_schedule_2024.parquet",
+      "dataset_type": "schedules",
+      "format": "parquet",
+      "size_bytes": 143706,
+      "expected_bytes": 143706,
+      "verification": "size_match",
+      "filename_year_hints": [
+        "2024"
+      ],
+      "same_sport_stem_and_size_peers": 1,
+      "sample_metadata": {
+        "rows_reported": 1322,
+        "columns": [
+          [
+            "id",
+            "int32"
+          ],
+          [
+            "uid",
+            "large_string"
+          ],
+          [
+            "date",
+            "large_string"
+          ],
+          [
+            "attendance",
+            "double"
+          ],
+          [
+            "time_valid",
+            "bool"
+          ],
+          [
+            "neutral_site",
+            "bool"
+          ],
+          [
+            "conference_competition",
+            "bool"
+          ],
+          [
+            "play_by_play_available",
+            "bool"
+          ],
+          [
+            "recent",
+            "bool"
+          ],
+          [
+            "start_date",
+            "large_string"
+          ],
+          [
+            "broadcast",
+            "large_string"
+          ],
+          [
+            "highlights",
+            "large_string"
+          ],
+          [
+            "notes_type",
+            "large_string"
+          ],
+          [
+            "notes_headline",
+            "large_string"
+          ],
+          [
+            "broadcast_market",
+            "large_string"
+          ],
+          [
+            "broadcast_name",
+            "large_string"
+          ],
+          [
+            "type_id",
+            "int32"
+          ],
+          [
+            "type_abbreviation",
+            "large_string"
+          ],
+          [
+            "venue_id",
+            "int32"
+          ],
+          [
+            "venue_full_name",
+            "large_string"
+          ],
+          [
+            "venue_address_city",
+            "large_string"
+          ],
+          [
+            "venue_indoor",
+            "bool"
+          ],
+          [
+            "status_clock",
+            "double"
+          ],
+          [
+            "status_display_clock",
+            "large_string"
+          ],
+          [
+            "status_period",
+            "double"
+          ],
+          [
+            "status_type_id",
+            "int32"
+          ],
+          [
+            "status_type_name",
+            "large_string"
+          ],
+          [
+            "status_type_state",
+            "large_string"
+          ],
+          [
+            "status_type_completed",
+            "bool"
+          ],
+          [
+            "status_type_description",
+            "large_string"
+          ],
+          [
+            "status_type_detail",
+            "large_string"
+          ],
+          [
+            "status_type_short_detail",
+            "large_string"
+          ],
+          [
+            "format_regulation_periods",
+            "double"
+          ],
+          [
+            "home_id",
+            "int32"
+          ],
+          [
+            "home_uid",
+            "large_string"
+          ],
+          [
+            "home_location",
+            "large_string"
+          ],
+          [
+            "home_name",
+            "large_string"
+          ],
+          [
+            "home_abbreviation",
+            "large_string"
+          ],
+          [
+            "home_display_name",
+            "large_string"
+          ],
+          [
+            "home_short_display_name",
+            "large_string"
+          ],
+          [
+            "home_color",
+            "large_string"
+          ],
+          [
+            "home_alternate_color",
+            "large_string"
+          ],
+          [
+            "home_is_active",
+            "bool"
+          ],
+          [
+            "home_venue_id",
+            "int32"
+          ],
+          [
+            "home_logo",
+            "large_string"
+          ],
+          [
+            "home_score",
+            "int32"
+          ],
+          [
+            "home_winner",
+            "bool"
+          ],
+          [
+            "home_linescores",
+            "large_string"
+          ],
+          [
+            "home_records",
+            "large_string"
+          ],
+          [
+            "away_id",
+            "int32"
+          ],
+          [
+            "away_uid",
+            "large_string"
+          ],
+          [
+            "away_location",
+            "large_string"
+          ],
+          [
+            "away_name",
+            "large_string"
+          ],
+          [
+            "away_abbreviation",
+            "large_string"
+          ],
+          [
+            "away_display_name",
+            "large_string"
+          ],
+          [
+            "away_short_display_name",
+            "large_string"
+          ],
+          [
+            "away_color",
+            "large_string"
+          ],
+          [
+            "away_alternate_color",
+            "large_string"
+          ],
+          [
+            "away_is_active",
+            "bool"
+          ],
+          [
+            "away_venue_id",
+            "int32"
+          ],
+          [
+            "away_logo",
+            "large_string"
+          ],
+          [
+            "away_score",
+            "int32"
+          ],
+          [
+            "away_winner",
+            "bool"
+          ],
+          [
+            "away_linescores",
+            "large_string"
+          ],
+          [
+            "away_records",
+            "large_string"
+          ],
+          [
+            "game_id",
+            "int32"
+          ],
+          [
+            "season",
+            "int32"
+          ],
+          [
+            "season_type",
+            "int32"
+          ],
+          [
+            "venue_address_state",
+            "large_string"
+          ],
+          [
+            "status_type_alt_detail",
+            "large_string"
+          ],
+          [
+            "game_json",
+            "bool"
+          ],
+          [
+            "game_json_url",
+            "large_string"
+          ],
+          [
+            "game_date_time",
+            "timestamp[us, tz=America/New_York]"
+          ],
+          [
+            "game_date",
+            "date32[day]"
+          ],
+          [
+            "PBP",
+            "bool"
+          ],
+          [
+            "team_box",
+            "bool"
+          ],
+          [
+            "player_box",
+            "bool"
+          ]
+        ],
+        "footer_min_max": {
+          "date": [
+            "2023-10-24T23:30Z",
+            "2024-06-18T00:30Z"
+          ],
+          "start_date": [
+            "2023-10-24T23:30Z",
+            "2024-06-18T00:30Z"
+          ],
+          "season": [
+            "2024",
+            "2024"
+          ],
+          "game_date_time": [
+            "2023-10-24 23:30:00+00:00",
+            "2024-06-18 00:30:00+00:00"
+          ],
+          "game_date": [
+            "2023-10-24",
+            "2024-06-17"
+          ]
+        },
+        "status": "schema_sampled",
+        "sha256": "2069783562b531b91ee9ad6a85358761ad6a611ce3291a60ed124bb978969b63"
+      },
+      "license": "Repo declares CC BY 4.0; confirm asset and upstream provider reuse terms before redistribution.",
+      "potential_use": "event identity, dates and team joins",
+      "benchmark_suitability": "candidate"
+    },
+    "basketball/raw/sportsdataverse/espn_nba_team_boxscores/team_box_2024.parquet": {
+      "sport": "basketball",
+      "source": "https://github.com/sportsdataverse/sportsdataverse-data",
+      "tag": "espn_nba_team_boxscores",
+      "path": "basketball/raw/sportsdataverse/espn_nba_team_boxscores/team_box_2024.parquet",
+      "dataset_type": "box_scores",
+      "format": "parquet",
+      "size_bytes": 135889,
+      "expected_bytes": 135889,
+      "verification": "size_match",
+      "filename_year_hints": [
+        "2024"
+      ],
+      "same_sport_stem_and_size_peers": 1,
+      "sample_metadata": {
+        "rows_reported": 2640,
+        "columns": [
+          [
+            "game_id",
+            "int32"
+          ],
+          [
+            "season",
+            "int32"
+          ],
+          [
+            "season_type",
+            "int32"
+          ],
+          [
+            "game_date",
+            "date32[day]"
+          ],
+          [
+            "game_date_time",
+            "timestamp[us, tz=America/New_York]"
+          ],
+          [
+            "team_id",
+            "int32"
+          ],
+          [
+            "team_uid",
+            "large_string"
+          ],
+          [
+            "team_slug",
+            "large_string"
+          ],
+          [
+            "team_location",
+            "large_string"
+          ],
+          [
+            "team_name",
+            "large_string"
+          ],
+          [
+            "team_abbreviation",
+            "large_string"
+          ],
+          [
+            "team_display_name",
+            "large_string"
+          ],
+          [
+            "team_short_display_name",
+            "large_string"
+          ],
+          [
+            "team_color",
+            "large_string"
+          ],
+          [
+            "team_alternate_color",
+            "large_string"
+          ],
+          [
+            "team_logo",
+            "large_string"
+          ],
+          [
+            "team_home_away",
+            "large_string"
+          ],
+          [
+            "team_score",
+            "int32"
+          ],
+          [
+            "team_winner",
+            "bool"
+          ],
+          [
+            "assists",
+            "int32"
+          ],
+          [
+            "blocks",
+            "int32"
+          ],
+          [
+            "defensive_rebounds",
+            "int32"
+          ],
+          [
+            "fast_break_points",
+            "large_string"
+          ],
+          [
+            "field_goal_pct",
+            "double"
+          ],
+          [
+            "field_goals_made",
+            "int32"
+          ],
+          [
+            "field_goals_attempted",
+            "int32"
+          ],
+          [
+            "flagrant_fouls",
+            "int32"
+          ],
+          [
+            "fouls",
+            "int32"
+          ],
+          [
+            "free_throw_pct",
+            "double"
+          ],
+          [
+            "free_throws_made",
+            "int32"
+          ],
+          [
+            "free_throws_attempted",
+            "int32"
+          ],
+          [
+            "largest_lead",
+            "large_string"
+          ],
+          [
+            "offensive_rebounds",
+            "int32"
+          ],
+          [
+            "points_in_paint",
+            "large_string"
+          ],
+          [
+            "steals",
+            "int32"
+          ],
+          [
+            "team_turnovers",
+            "int32"
+          ],
+          [
+            "technical_fouls",
+            "int32"
+          ],
+          [
+            "three_point_field_goal_pct",
+            "double"
+          ],
+          [
+            "three_point_field_goals_made",
+            "int32"
+          ],
+          [
+            "three_point_field_goals_attempted",
+            "int32"
+          ],
+          [
+            "total_rebounds",
+            "int32"
+          ],
+          [
+            "total_technical_fouls",
+            "int32"
+          ],
+          [
+            "total_turnovers",
+            "int32"
+          ],
+          [
+            "turnover_points",
+            "large_string"
+          ],
+          [
+            "turnovers",
+            "int32"
+          ],
+          [
+            "opponent_team_id",
+            "int32"
+          ],
+          [
+            "opponent_team_uid",
+            "large_string"
+          ],
+          [
+            "opponent_team_slug",
+            "large_string"
+          ],
+          [
+            "opponent_team_location",
+            "large_string"
+          ],
+          [
+            "opponent_team_name",
+            "large_string"
+          ],
+          [
+            "opponent_team_abbreviation",
+            "large_string"
+          ],
+          [
+            "opponent_team_display_name",
+            "large_string"
+          ],
+          [
+            "opponent_team_short_display_name",
+            "large_string"
+          ],
+          [
+            "opponent_team_color",
+            "large_string"
+          ],
+          [
+            "opponent_team_alternate_color",
+            "large_string"
+          ],
+          [
+            "opponent_team_logo",
+            "large_string"
+          ],
+          [
+            "opponent_team_score",
+            "int32"
+          ]
+        ],
+        "footer_min_max": {
+          "season": [
+            "2024",
+            "2024"
+          ],
+          "game_date": [
+            "2023-10-24",
+            "2024-06-17"
+          ],
+          "game_date_time": [
+            "2023-10-24 23:30:00+00:00",
+            "2024-06-18 00:30:00+00:00"
+          ]
+        },
+        "status": "schema_sampled",
+        "sha256": "5e4d1b7a2ccc287f212f65888dcd674e370adec8a0e32d7ae0825eecacaaa8a9"
+      },
+      "license": "Repo declares CC BY 4.0; confirm asset and upstream provider reuse terms before redistribution.",
+      "potential_use": "player/team aggregates and game totals",
+      "benchmark_suitability": "candidate"
+    }
+  },
+  "local_archive": {
+    "scope": "logical file sizes under each immediate raw or processed directory",
+    "catalog": {
+      "american_football": {
+        "raw_files": 2079,
+        "raw_bytes": 3914345431,
+        "raw_provider_directories": {
+          "sportsdataverse": 2079
+        }
+      },
+      "archery": {
+        "raw_files": 754,
+        "raw_bytes": 880403,
+        "raw_provider_directories": {
+          "world_archery": 754
+        }
+      },
+      "australian_rules": {
+        "raw_files": 132,
+        "raw_bytes": 716127,
+        "raw_provider_directories": {
+          "squiggle": 132
+        }
+      },
+      "badminton": {
+        "raw_files": 34,
+        "raw_bytes": 42739473,
+        "raw_provider_directories": {
+          "bwf-match-data": 34
+        }
+      },
+      "baseball": {
+        "raw_files": 599,
+        "raw_bytes": 2071302516,
+        "raw_provider_directories": {
+          "sportsdataverse": 599
+        }
+      },
+      "basketball": {
+        "raw_files": 6521,
+        "raw_bytes": 8053074762,
+        "raw_provider_directories": {
+          "sportsdataverse": 6521
+        }
+      },
+      "boxing": {
+        "raw_files": 1,
+        "raw_bytes": 65,
+        "raw_provider_directories": {
+          "thesportsdb": 1
+        }
+      },
+      "cricsheet": {
+        "raw_files": 23196,
+        "raw_bytes": 4173277929,
+        "processed_files": 2,
+        "processed_bytes": 37896498,
+        "raw_provider_directories": {
+          "(root files)": 1,
+          "json": 23195
+        }
+      },
+      "esports_dota2": {
+        "raw_files": 167,
+        "raw_bytes": 1741700,
+        "raw_provider_directories": {
+          "opendota": 167
+        }
+      },
+      "fencing": {
+        "raw_files": 78,
+        "raw_bytes": 15309811,
+        "raw_provider_directories": {
+          "fie-fencing-dataset": 78
+        }
+      },
+      "formula_1": {
+        "raw_files": 6953,
+        "raw_bytes": 104068599,
+        "raw_provider_directories": {
+          "jolpica": 19,
+          "openf1": 6934
+        }
+      },
+      "golf": {
+        "raw_files": 12,
+        "raw_bytes": 13380,
+        "raw_provider_directories": {
+          "thesportsdb": 12
+        }
+      },
+      "ice_hockey": {
+        "raw_files": 676,
+        "raw_bytes": 1513628805,
+        "raw_provider_directories": {
+          "sportsdataverse": 676
+        }
+      },
+      "judo": {
+        "raw_files": 501,
+        "raw_bytes": 144476,
+        "raw_provider_directories": {
+          "ijf": 501
+        }
+      },
+      "lacrosse": {
+        "raw_files": 15,
+        "raw_bytes": 15644,
+        "raw_provider_directories": {
+          "thesportsdb": 15
+        }
+      },
+      "mma": {
+        "raw_files": 42,
+        "raw_bytes": 22214625,
+        "raw_provider_directories": {
+          "scrape_ufc_stats": 42
+        }
+      },
+      "motogp": {
+        "raw_files": 16223,
+        "raw_bytes": 47953544,
+        "raw_provider_directories": {
+          "pulselive": 16223
+        }
+      },
+      "nflverse": {
+        "raw_files": 28,
+        "raw_bytes": 495985937,
+        "processed_files": 1,
+        "processed_bytes": 313662027,
+        "raw_provider_directories": {
+          "(root files)": 28
+        }
+      },
+      "powerlifting": {
+        "raw_files": 4,
+        "raw_bytes": 1001920363,
+        "raw_provider_directories": {
+          "(root files)": 1,
+          "openpowerlifting": 3
+        }
+      },
+      "retrosheet": {
+        "raw_files": 10,
+        "raw_bytes": 11680206067,
+        "processed_files": 9,
+        "processed_bytes": 542730647,
+        "raw_provider_directories": {
+          "(root files)": 1,
+          "csv": 9
+        }
+      },
+      "rugby_league": {
+        "raw_files": 1,
+        "raw_bytes": 65,
+        "raw_provider_directories": {
+          "thesportsdb": 1
+        }
+      },
+      "rugby_union": {
+        "raw_files": 31,
+        "raw_bytes": 34855,
+        "raw_provider_directories": {
+          "thesportsdb": 31
+        }
+      },
+      "softball": {
+        "raw_files": 52,
+        "raw_bytes": 884542,
+        "raw_provider_directories": {
+          "sportsdataverse": 52
+        }
+      },
+      "sport_climbing": {
+        "raw_files": 2,
+        "raw_bytes": 543,
+        "raw_provider_directories": {
+          "ifsc": 2
+        }
+      },
+      "statsbomb": {
+        "raw_files": 8988,
+        "raw_bytes": 17806573829,
+        "processed_files": 4,
+        "processed_bytes": 719000279,
+        "raw_provider_directories": {
+          "(root files)": 1,
+          "repo": 8987
+        }
+      },
+      "table_tennis": {
+        "raw_files": 4,
+        "raw_bytes": 2289,
+        "raw_provider_directories": {
+          "thesportsdb": 4
+        }
+      },
+      "volleyball": {
+        "raw_files": 17,
+        "raw_bytes": 19308,
+        "raw_provider_directories": {
+          "thesportsdb": 17
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1280 @@
+#!/usr/bin/env python3
+
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import requests
+import json
+import gzip
+import time
+import os
+import re
+import shutil
+import datetime as dt
+import threading
+
+ROOT = Path(__file__).resolve().parents[1]
+D = ROOT / "datasets"
+LOG = D / "download_logs"
+STATE = D / "acquisition_state"
+
+LOG.mkdir(parents=True, exist_ok=True)
+STATE.mkdir(parents=True, exist_ok=True)
+
+UA = (
+    "SportsAI-ModelSelector/1.0 academic-research "
+    "https://github.com/ak2433/SportsAI-ModelSelector"
+)
+
+MIN_FREE_GB = 45
+
+lock = threading.Lock()
+
+
+def say(s):
+    with lock:
+        print(
+            f"[{dt.datetime.now():%H:%M:%S}] {s}",
+            flush=True,
+        )
+
+
+def free_gb():
+    return shutil.disk_usage(ROOT).free / 1024**3
+
+
+def safe():
+    return free_gb() > MIN_FREE_GB
+
+
+def get_json(
+    url,
+    delay=0,
+    retries=5,
+    headers=None,
+):
+    h = {
+        "User-Agent": UA,
+        "Accept": "application/json",
+    }
+
+    if headers:
+        h.update(headers)
+
+    for n in range(retries):
+
+        if delay:
+            time.sleep(delay)
+
+        try:
+            r = requests.get(
+                url,
+                headers=h,
+                timeout=120,
+            )
+
+            if r.status_code == 429:
+                wait = int(
+                    r.headers.get(
+                        "Retry-After",
+                        "60",
+                    )
+                )
+
+                say(
+                    f"429 rate limit; "
+                    f"sleeping {wait}s"
+                )
+
+                time.sleep(wait)
+                continue
+
+            if r.status_code in (404, 422):
+                return None
+
+            r.raise_for_status()
+
+            return r.json()
+
+        except Exception:
+
+            if n == retries - 1:
+                raise
+
+            time.sleep(
+                min(
+                    30,
+                    2 ** (n + 1),
+                )
+            )
+
+
+def save_gz(path, obj):
+
+    path.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    tmp = Path(
+        str(path) + ".part"
+    )
+
+    with gzip.open(
+        tmp,
+        "wt",
+        encoding="utf-8",
+    ) as f:
+
+        json.dump(
+            obj,
+            f,
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+
+    os.replace(
+        tmp,
+        path,
+    )
+
+
+def download(
+    url,
+    dest,
+    size=0,
+):
+
+    if dest.exists():
+
+        if (
+            not size
+            or dest.stat().st_size == size
+        ):
+            return "exists"
+
+    if not safe():
+        return "disk_guard"
+
+    dest.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    tmp = Path(
+        str(dest) + ".part"
+    )
+
+    for n in range(5):
+
+        try:
+
+            with requests.get(
+                url,
+                headers={
+                    "User-Agent": UA
+                },
+                stream=True,
+                timeout=180,
+            ) as r:
+
+                r.raise_for_status()
+
+                with open(
+                    tmp,
+                    "wb",
+                ) as f:
+
+                    for chunk in r.iter_content(
+                        4 * 1024 * 1024
+                    ):
+
+                        if chunk:
+                            f.write(chunk)
+
+                        if not safe():
+
+                            raise RuntimeError(
+                                "disk_guard"
+                            )
+
+            if (
+                size
+                and tmp.stat().st_size
+                != size
+            ):
+
+                raise RuntimeError(
+                    "size mismatch "
+                    f"{tmp.stat().st_size}"
+                    f"/{size}"
+                )
+
+            os.replace(
+                tmp,
+                dest,
+            )
+
+            return "downloaded"
+
+        except RuntimeError as e:
+
+            if str(e) == "disk_guard":
+
+                tmp.unlink(
+                    missing_ok=True
+                )
+
+                return "disk_guard"
+
+            if n == 4:
+                return f"error:{e}"
+
+            time.sleep(
+                2 ** (n + 1)
+            )
+
+        except Exception as e:
+
+            if n == 4:
+
+                tmp.unlink(
+                    missing_ok=True
+                )
+
+                return (
+                    "error:"
+                    f"{type(e).__name__}"
+                )
+
+            time.sleep(
+                2 ** (n + 1)
+            )
+
+    return "failed"
+
+
+PATTERNS = [
+
+    (
+        "basketball",
+        r"(^|[_-])"
+        r"(nba|wnba|mbb|wbb|"
+        r"fiba|nbl|euroleague|basketball)"
+        r"([_-]|$)",
+    ),
+
+    (
+        "american_football",
+        r"(^|[_-])"
+        r"(cfb|cfl|ufl|xfl)"
+        r"([_-]|$)",
+    ),
+
+    (
+        "ice_hockey",
+        r"(^|[_-])"
+        r"(nhl|pwhl|ahl|echl|ohl|whl|"
+        r"qmjhl|ushl|bchl|hockey|"
+        r"mhockey|whockey)"
+        r"([_-]|$)",
+    ),
+
+    (
+        "baseball",
+        r"(^|[_-])"
+        r"(baseball|ncaa_baseball)"
+        r"([_-]|$)",
+    ),
+
+    (
+        "softball",
+        r"(^|[_-])"
+        r"softball"
+        r"([_-]|$)",
+    ),
+
+    (
+        "soccer",
+        r"(^|[_-])"
+        r"(soccer|epl|laliga|bundesliga|"
+        r"seriea|serie_a|ligue1|ligue_1|"
+        r"mls|ligamx|liga_mx|ucl|uel|"
+        r"nwsl|wwc)"
+        r"([_-]|$)",
+    ),
+]
+
+
+PATTERNS = [
+    (
+        sport,
+        re.compile(
+            pattern,
+            re.I,
+        ),
+    )
+    for sport, pattern
+    in PATTERNS
+]
+
+
+def sport_for(tag):
+
+    for sport, rx in PATTERNS:
+
+        if rx.search(tag):
+            return sport
+
+    return None
+
+
+def ext_rank(name):
+
+    x = name.lower()
+
+    order = [
+        ".parquet",
+        ".csv.gz",
+        ".csv",
+        ".json.gz",
+        ".json",
+        ".feather",
+        ".xlsx",
+        ".xls",
+        ".zip",
+    ]
+
+    for i, ext in enumerate(order):
+
+        if x.endswith(ext):
+            return i
+
+    return 999
+
+
+def logical_stem(name):
+
+    x = name.lower()
+
+    for ext in [
+        ".parquet",
+        ".csv.gz",
+        ".json.gz",
+        ".csv",
+        ".json",
+        ".feather",
+        ".xlsx",
+        ".xls",
+        ".zip",
+    ]:
+
+        if x.endswith(ext):
+            return name[:-len(ext)]
+
+    return name
+
+
+def sdv():
+
+    say(
+        "SportsDataverse: "
+        "discovering releases"
+    )
+
+    releases = []
+
+    for page in range(
+        1,
+        30,
+    ):
+
+        url = (
+            "https://api.github.com/repos/"
+            "sportsdataverse/"
+            "sportsdataverse-data/"
+            "releases"
+            f"?per_page=100&page={page}"
+        )
+
+        batch = get_json(url)
+
+        if not batch:
+            break
+
+        releases += batch
+
+        say(
+            "SportsDataverse discovery: "
+            f"{len(releases)} releases"
+        )
+
+        if len(batch) < 100:
+            break
+
+    assets = []
+
+    for rel in releases:
+
+        tag = rel.get(
+            "tag_name",
+            "",
+        )
+
+        sport = sport_for(tag)
+
+        if not sport:
+            continue
+
+        groups = {}
+
+        for a in rel.get(
+            "assets",
+            [],
+        ):
+
+            if ext_rank(
+                a["name"]
+            ) < 999:
+
+                groups.setdefault(
+                    logical_stem(
+                        a["name"]
+                    ),
+                    [],
+                ).append(a)
+
+        for arr in groups.values():
+
+            a = min(
+                arr,
+                key=lambda x:
+                    ext_rank(
+                        x["name"]
+                    ),
+            )
+
+            assets.append(
+                (
+                    sport,
+                    tag,
+                    a["name"],
+                    a[
+                        "browser_download_url"
+                    ],
+                    int(
+                        a.get(
+                            "size",
+                            0,
+                        )
+                    ),
+                )
+            )
+
+    manifest = [
+
+        {
+            "sport": s,
+            "tag": t,
+            "name": n,
+            "url": u,
+            "size": z,
+        }
+
+        for s, t, n, u, z
+        in assets
+    ]
+
+    (
+        STATE
+        / "sportsdataverse_manifest.json"
+    ).write_text(
+        json.dumps(
+            manifest,
+            indent=2,
+        )
+    )
+
+    say(
+        "SportsDataverse: "
+        f"{len(assets)} preferred "
+        "assets selected"
+    )
+
+    counts = {
+        "downloaded": 0,
+        "exists": 0,
+        "disk_guard": 0,
+        "failed": 0,
+    }
+
+    def one(x):
+
+        s, t, n, u, z = x
+
+        dest = (
+            D
+            / s
+            / "raw"
+            / "sportsdataverse"
+            / t
+            / n
+        )
+
+        return (
+            x,
+            download(
+                u,
+                dest,
+                z,
+            ),
+        )
+
+    with ThreadPoolExecutor(
+        max_workers=6
+    ) as ex:
+
+        fs = [
+            ex.submit(
+                one,
+                x,
+            )
+            for x in assets
+        ]
+
+        for i, f in enumerate(
+            as_completed(fs),
+            1,
+        ):
+
+            x, result = f.result()
+
+            if result in counts:
+                counts[result] += 1
+            else:
+                counts["failed"] += 1
+
+            if (
+                i % 25 == 0
+                or result
+                not in (
+                    "downloaded",
+                    "exists",
+                )
+            ):
+
+                say(
+                    "SportsDataverse "
+                    f"{i}/{len(assets)} "
+                    f"{result}; "
+                    f"free {free_gb():.1f} GB"
+                )
+
+    say(
+        "SportsDataverse finished: "
+        f"{counts}"
+    )
+
+    return counts
+
+
+def openf1():
+
+    say(
+        "OpenF1: starting "
+        "2023-2026 history"
+    )
+
+    base = (
+        "https://api.openf1.org/v1"
+    )
+
+    out = (
+        D
+        / "formula_1"
+        / "raw"
+        / "openf1"
+    )
+
+    endpoints = [
+
+        "drivers",
+        "laps",
+        "intervals",
+        "pit",
+        "position",
+        "race_control",
+        "session_result",
+        "starting_grid",
+        "stints",
+        "weather",
+        "overtakes",
+        "championship_drivers",
+        "championship_teams",
+        "team_radio",
+    ]
+
+    sessions = []
+
+    for year in range(
+        2023,
+        2027,
+    ):
+
+        path = (
+            out
+            / "sessions"
+            / f"{year}.json.gz"
+        )
+
+        if path.exists():
+
+            with gzip.open(
+                path,
+                "rt",
+                encoding="utf-8",
+            ) as f:
+
+                rows = json.load(f)
+
+        else:
+
+            rows = get_json(
+                f"{base}/sessions"
+                f"?year={year}",
+                delay=2.1,
+            ) or []
+
+            save_gz(
+                path,
+                rows,
+            )
+
+        sessions += rows
+
+        say(
+            f"OpenF1 {year}: "
+            f"{len(rows)} sessions"
+        )
+
+    total = (
+        len(sessions)
+        * len(endpoints)
+    )
+
+    checked = 0
+    new = 0
+
+    last = (
+        time.monotonic()
+        - 3
+    )
+
+    for session in sessions:
+
+        key = session.get(
+            "session_key"
+        )
+
+        year = session.get(
+            "year",
+            "unknown",
+        )
+
+        if key is None:
+            continue
+
+        for endpoint in endpoints:
+
+            if not safe():
+
+                say(
+                    "OpenF1 stopped "
+                    "by disk guard"
+                )
+
+                return {
+                    "checked": checked,
+                    "new": new,
+                }
+
+            path = (
+                out
+                / str(year)
+                / str(key)
+                / f"{endpoint}.json.gz"
+            )
+
+            if path.exists():
+
+                checked += 1
+                continue
+
+            wait = max(
+                0,
+                2.1
+                - (
+                    time.monotonic()
+                    - last
+                ),
+            )
+
+            if wait:
+                time.sleep(wait)
+
+            last = time.monotonic()
+
+            try:
+
+                obj = get_json(
+                    f"{base}/{endpoint}"
+                    f"?session_key={key}"
+                )
+
+                if obj is not None:
+
+                    save_gz(
+                        path,
+                        obj,
+                    )
+
+                    new += 1
+
+            except Exception as e:
+
+                say(
+                    "OpenF1 "
+                    f"{endpoint} "
+                    f"session {key}: "
+                    f"{type(e).__name__}"
+                )
+
+            checked += 1
+
+            if checked % 50 == 0:
+
+                say(
+                    "OpenF1 "
+                    f"{checked}/{total}; "
+                    f"new {new}; "
+                    f"free {free_gb():.1f} GB"
+                )
+
+    say(
+        "OpenF1 finished: "
+        f"{checked} checked, "
+        f"{new} new"
+    )
+
+    return {
+        "checked": checked,
+        "new": new,
+    }
+
+
+def squiggle():
+
+    say(
+        "Squiggle AFL: "
+        "starting 1897-2026"
+    )
+
+    out = (
+        D
+        / "australian_rules"
+        / "raw"
+        / "squiggle"
+    )
+
+    for query in [
+        "teams",
+        "sources",
+    ]:
+
+        path = (
+            out
+            / f"{query}.json.gz"
+        )
+
+        if not path.exists():
+
+            obj = get_json(
+                "https://api.squiggle.com.au/"
+                f"?q={query}",
+                delay=0.5,
+            )
+
+            save_gz(
+                path,
+                obj,
+            )
+
+    new = 0
+
+    for year in range(
+        1897,
+        2027,
+    ):
+
+        path = (
+            out
+            / "games"
+            / f"{year}.json.gz"
+        )
+
+        if path.exists():
+            continue
+
+        try:
+
+            obj = get_json(
+                "https://api.squiggle.com.au/"
+                f"?q=games;year={year}",
+                delay=0.5,
+            )
+
+            if obj is not None:
+
+                save_gz(
+                    path,
+                    obj,
+                )
+
+                new += 1
+
+        except Exception as e:
+
+            say(
+                f"Squiggle {year}: "
+                f"{type(e).__name__}"
+            )
+
+        if year % 10 == 0:
+
+            say(
+                "Squiggle through "
+                f"{year}"
+            )
+
+    say(
+        "Squiggle finished: "
+        f"{new} new year files"
+    )
+
+    return {
+        "new_year_files": new
+    }
+
+
+def opendota():
+
+    say(
+        "OpenDota: starting "
+        "resumable pro-match crawl"
+    )
+
+    base = (
+        "https://api.opendota.com/api"
+    )
+
+    out = (
+        D
+        / "esports_dota2"
+        / "raw"
+        / "opendota"
+    )
+
+    meta = (
+        D
+        / "esports_dota2"
+        / "metadata"
+    )
+
+    meta.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    static = {
+
+        "heroes":
+            "/heroes",
+
+        "teams":
+            "/teams",
+
+        "leagues":
+            "/leagues",
+
+        "proPlayers":
+            "/proPlayers",
+
+        "constants_heroes":
+            "/constants/heroes",
+
+        "constants_game_mode":
+            "/constants/game_mode",
+    }
+
+    last = (
+        time.monotonic()
+        - 2
+    )
+
+    def od(url):
+
+        nonlocal last
+
+        wait = max(
+            0,
+            1.1
+            - (
+                time.monotonic()
+                - last
+            ),
+        )
+
+        if wait:
+            time.sleep(wait)
+
+        last = time.monotonic()
+
+        r = requests.get(
+            url,
+            headers={
+                "User-Agent": UA
+            },
+            timeout=120,
+        )
+
+        if r.status_code == 429:
+
+            raise RuntimeError(
+                "rate_limit"
+            )
+
+        r.raise_for_status()
+
+        return r.json()
+
+    for name, endpoint in static.items():
+
+        path = (
+            out
+            / "static"
+            / f"{name}.json.gz"
+        )
+
+        if path.exists():
+            continue
+
+        try:
+
+            save_gz(
+                path,
+                od(
+                    base
+                    + endpoint
+                ),
+            )
+
+        except Exception as e:
+
+            say(
+                "OpenDota static "
+                f"{name}: {e}"
+            )
+
+    state_path = (
+        meta
+        / "opendota_cursor.json"
+    )
+
+    if state_path.exists():
+
+        state = json.loads(
+            state_path.read_text()
+        )
+
+    else:
+
+        state = {}
+
+    cursor = state.get(
+        "less_than_match_id"
+    )
+
+    page = (
+        len(
+            list(
+                (
+                    out
+                    / "pro_matches"
+                ).glob(
+                    "page_*.json.gz"
+                )
+            )
+        )
+        + 1
+    )
+
+    done = 0
+
+    while (
+        done < 2800
+        and safe()
+    ):
+
+        url = (
+            f"{base}/proMatches"
+        )
+
+        if cursor:
+
+            url += (
+                "?less_than_match_id="
+                f"{cursor}"
+            )
+
+        try:
+
+            rows = od(url)
+
+        except RuntimeError as e:
+
+            if str(e) == "rate_limit":
+
+                say(
+                    "OpenDota API limit reached; "
+                    "cursor saved for next run"
+                )
+
+                break
+
+            raise
+
+        except Exception as e:
+
+            say(
+                "OpenDota stopped: "
+                f"{type(e).__name__}: "
+                f"{e}"
+            )
+
+            break
+
+        if not rows:
+
+            say(
+                "OpenDota returned "
+                "no more matches"
+            )
+
+            break
+
+        ids = [
+
+            int(x["match_id"])
+
+            for x in rows
+
+            if x.get(
+                "match_id"
+            ) is not None
+        ]
+
+        if not ids:
+            break
+
+        next_cursor = min(ids)
+
+        if (
+            cursor
+            and next_cursor
+            >= int(cursor)
+        ):
+
+            say(
+                "OpenDota cursor "
+                "stopped moving"
+            )
+
+            break
+
+        path = (
+            out
+            / "pro_matches"
+            / (
+                f"page_{page:06d}_"
+                f"{next_cursor}.json.gz"
+            )
+        )
+
+        save_gz(
+            path,
+            rows,
+        )
+
+        cursor = next_cursor
+        done += 1
+        page += 1
+
+        state_path.write_text(
+
+            json.dumps(
+                {
+                    "less_than_match_id":
+                        cursor,
+
+                    "pages_total":
+                        page - 1,
+
+                    "updated_at":
+                        dt.datetime.now(
+                            dt.timezone.utc
+                        ).isoformat(),
+                },
+                indent=2,
+            )
+        )
+
+        if done % 100 == 0:
+
+            say(
+                "OpenDota "
+                f"{done} pages "
+                "this run; "
+                f"cursor {cursor}; "
+                f"free {free_gb():.1f} GB"
+            )
+
+    say(
+        "OpenDota finished/paused: "
+        f"{done} pages, "
+        f"cursor {cursor}"
+    )
+
+    return {
+        "pages": done,
+        "cursor": cursor,
+    }
+
+
+def main():
+
+    say(
+        "LONG RUN START | "
+        f"free {free_gb():.1f} GB | "
+        f"safety floor {MIN_FREE_GB} GB"
+    )
+
+    say(
+        "Parallel jobs: "
+        "SportsDataverse, "
+        "OpenF1, "
+        "Squiggle AFL, "
+        "OpenDota"
+    )
+
+    say(
+        "Skipping CS2 ~113 GB "
+        "and OpenF1 car_data/location "
+        "for now."
+    )
+
+    jobs = {
+
+        "sportsdataverse":
+            sdv,
+
+        "openf1":
+            openf1,
+
+        "squiggle":
+            squiggle,
+
+        "opendota":
+            opendota,
+    }
+
+    results = {}
+
+    with ThreadPoolExecutor(
+        max_workers=4
+    ) as ex:
+
+        futures = {
+
+            ex.submit(fn):
+                name
+
+            for name, fn
+            in jobs.items()
+        }
+
+        for future in as_completed(
+            futures
+        ):
+
+            name = futures[future]
+
+            try:
+
+                results[name] = (
+                    future.result()
+                )
+
+            except Exception as e:
+
+                results[name] = {
+                    "error":
+                        f"{type(e).__name__}: "
+                        f"{e}"
+                }
+
+                say(
+                    f"{name} FAILED: "
+                    f"{results[name]['error']}"
+                )
+
+    summary = {
+
+        "finished_at":
+            dt.datetime.now(
+                dt.timezone.utc
+            ).isoformat(),
+
+        "free_gb":
+            round(
+                free_gb(),
+                2,
+            ),
+
+        "results":
+            results,
+    }
+
+    (
+        STATE
+        / "long_run_summary.json"
+    ).write_text(
+        json.dumps(
+            summary,
+            indent=2,
+        )
+    )
+
+    say(
+        "LONG RUN FINISHED | "
+        f"free {free_gb():.1f} GB"
+    )
+
+    say(
+        json.dumps(
+            results,
+            indent=2,
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()
