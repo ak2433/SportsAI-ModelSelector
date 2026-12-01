@@ -1,0 +1,33 @@
+{
+  "benchmark_sha256": "9940a0a85ba03ba86441f46595b91a5dd2f9f79bfefa34ac3776a359a6daab81",
+  "checked": 120,
+  "by_sport": {
+    "baseball": {
+      "retrieval": 8,
+      "calculation": 8,
+      "filtering": 7,
+      "multi_step": 7
+    },
+    "american_football": {
+      "retrieval": 8,
+      "calculation": 8,
+      "filtering": 7,
+      "multi_step": 7
+    },
+    "cricket": {
+      "retrieval": 8,
+      "calculation": 8,
+      "filtering": 7,
+      "multi_step": 7
+    },
+    "soccer": {
+      "retrieval": 8,
+      "calculation": 8,
+      "filtering": 7,
+      "multi_step": 7
+    }
+  },
+  "source_snapshots_verified": 7,
+  "objective_errors": 0,
+  "prompt_reference_fields": 0
+}

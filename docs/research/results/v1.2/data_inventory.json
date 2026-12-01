@@ -1,0 +1,88 @@
+{
+  "audited_on": "2026-12-01",
+  "registered_sources": 84,
+  "sport_families": 65,
+  "scope": "core source directories and selected supplemental acquisitions",
+  "core": {
+    "retrosheet": {
+      "parquet_files": 9,
+      "parquet_logical_bytes": 542730647,
+      "source_allocated_kib": 11936512,
+      "used_in_benchmark": true
+    },
+    "nflverse": {
+      "parquet_files": 1,
+      "parquet_logical_bytes": 313662027,
+      "source_allocated_kib": 790736,
+      "used_in_benchmark": true
+    },
+    "cricsheet": {
+      "parquet_files": 2,
+      "parquet_logical_bytes": 37896498,
+      "source_allocated_kib": 4158888,
+      "used_in_benchmark": true
+    },
+    "statsbomb": {
+      "parquet_files": 4,
+      "parquet_logical_bytes": 719000279,
+      "source_allocated_kib": 18109412,
+      "used_in_benchmark": true
+    }
+  },
+  "supplemental": {
+    "sportsdataverse": {
+      "present_files": 9768,
+      "present_logical_bytes": 15397658708,
+      "verified_scope": "all selected destinations match published asset size",
+      "used_in_benchmark": false,
+      "selected": 9768,
+      "downloaded_in_last_recorded_sweep": 1972,
+      "previously_present_in_sweep": 7796,
+      "asset_sizes_missing": 0,
+      "asset_size_mismatches": 0,
+      "by_sport": {
+        "basketball": 6379,
+        "american_football": 2065,
+        "ice_hockey": 673,
+        "baseball": 599,
+        "softball": 52
+      }
+    },
+    "openf1": {
+      "present_files": 6934,
+      "present_logical_bytes": 44158130,
+      "verified_scope": "archived JSON format check",
+      "used_in_benchmark": false
+    },
+    "motogp": {
+      "present_files": 16223,
+      "present_logical_bytes": 47953544,
+      "verified_scope": "archived JSON format check; partial acquisition",
+      "used_in_benchmark": false
+    },
+    "world_archery": {
+      "present_files": 754,
+      "present_logical_bytes": 880403,
+      "verified_scope": "archived JSON format check",
+      "used_in_benchmark": false
+    },
+    "ijf": {
+      "present_files": 501,
+      "present_logical_bytes": 144476,
+      "verified_scope": "archived JSON format check; partial acquisition",
+      "used_in_benchmark": false
+    },
+    "thesportsdb": {
+      "present_files": 81,
+      "present_logical_bytes": 85606,
+      "verified_scope": "31 prior format checks; presence verified across seven sport folders",
+      "used_in_benchmark": false
+    },
+    "nascar_selected_feed": {
+      "present_files": 0,
+      "present_logical_bytes": 0,
+      "verified_scope": "HTTP 401 and download skipped in archival records",
+      "used_in_benchmark": false
+    }
+  }
+}

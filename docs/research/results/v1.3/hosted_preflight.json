@@ -1,0 +1,1052 @@
+{
+  "version": "sportsai-routed-execution-v1",
+  "metadata": {
+    "backend": "openrouter-free",
+    "timeout_seconds": 90,
+    "prompt_version": "sportsai-evidence-prompt-v1",
+    "endpoint": "https://openrouter.ai/api/v1",
+    "settings": {
+      "temperature": 0,
+      "seed": 4900,
+      "max_tokens": 32
+    },
+    "provider": "OpenRouter",
+    "runtime_version": "chat/completions v1",
+    "benchmark_sha256": "9940a0a85ba03ba86441f46595b91a5dd2f9f79bfefa34ac3776a359a6daab81",
+    "selection_sha256": "f1a88aae4c9f966e560170fa14d208698b057e09f01fa53f9341564693f21176",
+    "run_kind": "openrouter-free"
+  },
+  "questions": 16,
+  "state_counts": {
+    "blocked": 16
+  },
+  "block_reasons": {
+    "Selected model has no verified exact :free ID": 16
+  },
+  "execution_attempts_with_known_outcome": 0,
+  "real_inference_attempts_with_known_outcome": 0,
+  "selection_median_ms": 47.62302048038691,
+  "measured_selected_pipeline_median_ms": null,
+  "strict": {
+    "version": "sportsai-scoring-v1",
+    "benchmark_version": "sportsai-structured-v1.0-router-subset",
+    "benchmark_sha256": "1df48504daeadb4d0e4100872f7af140eee22540a3acb03cfda4ab4983a9be51",
+    "benchmark_kind": "router_subset",
+    "model": "prototype-route-policy",
+    "metadata": {
+      "backend": "openrouter-free",
+      "timeout_seconds": 90,
+      "prompt_version": "sportsai-evidence-prompt-v1",
+      "endpoint": "https://openrouter.ai/api/v1",
+      "settings": {
+        "temperature": 0,
+        "seed": 4900,
+        "max_tokens": 32
+      },
+      "provider": "OpenRouter",
+      "runtime_version": "chat/completions v1",
+      "benchmark_sha256": "9940a0a85ba03ba86441f46595b91a5dd2f9f79bfefa34ac3776a359a6daab81",
+      "selection_sha256": "f1a88aae4c9f966e560170fa14d208698b057e09f01fa53f9341564693f21176",
+      "run_kind": "openrouter-free"
+    },
+    "overall": {
+      "questions": 16,
+      "scoreable": 16,
+      "excluded": 0,
+      "attempted": 0,
+      "valid": 0,
+      "correct": 0,
+      "missing": 16,
+      "invalid": 0,
+      "accuracy": null,
+      "missing_rate": 1.0,
+      "invalid_rate": 0.0,
+      "latency_ms": {
+        "n": 0,
+        "mean": null,
+        "sum": null,
+        "p50": null,
+        "p95": null
+      },
+      "input_tokens": {
+        "n": 0,
+        "mean": null,
+        "sum": null
+      },
+      "output_tokens": {
+        "n": 0,
+        "mean": null,
+        "sum": null
+      },
+      "tool_calls": {
+        "n": 0,
+        "mean": null,
+        "sum": null
+      },
+      "cost_usd": {
+        "n": 0,
+        "mean": null,
+        "sum": null
+      }
+    },
+    "groups": {
+      "sport": {
+        "american_football": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 0,
+          "valid": 0,
+          "correct": 0,
+          "missing": 4,
+          "invalid": 0,
+          "accuracy": null,
+          "missing_rate": 1.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 0,
+            "mean": null,
+            "sum": null,
+            "p50": null,
+            "p95": null
+          },
+          "input_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "output_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "tool_calls": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "baseball": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 0,
+          "valid": 0,
+          "correct": 0,
+          "missing": 4,
+          "invalid": 0,
+          "accuracy": null,
+          "missing_rate": 1.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 0,
+            "mean": null,
+            "sum": null,
+            "p50": null,
+            "p95": null
+          },
+          "input_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "output_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "tool_calls": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "cricket": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 0,
+          "valid": 0,
+          "correct": 0,
+          "missing": 4,
+          "invalid": 0,
+          "accuracy": null,
+          "missing_rate": 1.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 0,
+            "mean": null,
+            "sum": null,
+            "p50": null,
+            "p95": null
+          },
+          "input_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "output_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "tool_calls": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "soccer": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 0,
+          "valid": 0,
+          "correct": 0,
+          "missing": 4,
+          "invalid": 0,
+          "accuracy": null,
+          "missing_rate": 1.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 0,
+            "mean": null,
+            "sum": null,
+            "p50": null,
+            "p95": null
+          },
+          "input_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "output_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "tool_calls": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        }
+      },
+      "category": {
+        "calculation": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 0,
+          "valid": 0,
+          "correct": 0,
+          "missing": 4,
+          "invalid": 0,
+          "accuracy": null,
+          "missing_rate": 1.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 0,
+            "mean": null,
+            "sum": null,
+            "p50": null,
+            "p95": null
+          },
+          "input_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "output_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "tool_calls": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "filtering": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 0,
+          "valid": 0,
+          "correct": 0,
+          "missing": 4,
+          "invalid": 0,
+          "accuracy": null,
+          "missing_rate": 1.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 0,
+            "mean": null,
+            "sum": null,
+            "p50": null,
+            "p95": null
+          },
+          "input_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "output_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "tool_calls": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "multi_step": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 0,
+          "valid": 0,
+          "correct": 0,
+          "missing": 4,
+          "invalid": 0,
+          "accuracy": null,
+          "missing_rate": 1.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 0,
+            "mean": null,
+            "sum": null,
+            "p50": null,
+            "p95": null
+          },
+          "input_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "output_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "tool_calls": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "retrieval": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 0,
+          "valid": 0,
+          "correct": 0,
+          "missing": 4,
+          "invalid": 0,
+          "accuracy": null,
+          "missing_rate": 1.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 0,
+            "mean": null,
+            "sum": null,
+            "p50": null,
+            "p95": null
+          },
+          "input_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "output_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "tool_calls": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        }
+      },
+      "difficulty": {
+        "easy": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 0,
+          "valid": 0,
+          "correct": 0,
+          "missing": 4,
+          "invalid": 0,
+          "accuracy": null,
+          "missing_rate": 1.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 0,
+            "mean": null,
+            "sum": null,
+            "p50": null,
+            "p95": null
+          },
+          "input_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "output_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "tool_calls": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "hard": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 0,
+          "valid": 0,
+          "correct": 0,
+          "missing": 4,
+          "invalid": 0,
+          "accuracy": null,
+          "missing_rate": 1.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 0,
+            "mean": null,
+            "sum": null,
+            "p50": null,
+            "p95": null
+          },
+          "input_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "output_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "tool_calls": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "medium": {
+          "questions": 8,
+          "scoreable": 8,
+          "excluded": 0,
+          "attempted": 0,
+          "valid": 0,
+          "correct": 0,
+          "missing": 8,
+          "invalid": 0,
+          "accuracy": null,
+          "missing_rate": 1.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 0,
+            "mean": null,
+            "sum": null,
+            "p50": null,
+            "p95": null
+          },
+          "input_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "output_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "tool_calls": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        }
+      }
+    }
+  },
+  "normalized": {
+    "version": "sportsai-scoring-v1.1-normalized",
+    "benchmark_version": "sportsai-structured-v1.0-router-subset",
+    "benchmark_sha256": "1df48504daeadb4d0e4100872f7af140eee22540a3acb03cfda4ab4983a9be51",
+    "benchmark_kind": "router_subset",
+    "model": "prototype-route-policy",
+    "metadata": {
+      "backend": "openrouter-free",
+      "timeout_seconds": 90,
+      "prompt_version": "sportsai-evidence-prompt-v1",
+      "endpoint": "https://openrouter.ai/api/v1",
+      "settings": {
+        "temperature": 0,
+        "seed": 4900,
+        "max_tokens": 32
+      },
+      "provider": "OpenRouter",
+      "runtime_version": "chat/completions v1",
+      "benchmark_sha256": "9940a0a85ba03ba86441f46595b91a5dd2f9f79bfefa34ac3776a359a6daab81",
+      "selection_sha256": "f1a88aae4c9f966e560170fa14d208698b057e09f01fa53f9341564693f21176",
+      "run_kind": "openrouter-free"
+    },
+    "overall": {
+      "questions": 16,
+      "scoreable": 16,
+      "excluded": 0,
+      "attempted": 0,
+      "valid": 0,
+      "correct": 0,
+      "missing": 16,
+      "invalid": 0,
+      "accuracy": null,
+      "missing_rate": 1.0,
+      "invalid_rate": 0.0,
+      "latency_ms": {
+        "n": 0,
+        "mean": null,
+        "sum": null,
+        "p50": null,
+        "p95": null
+      },
+      "input_tokens": {
+        "n": 0,
+        "mean": null,
+        "sum": null
+      },
+      "output_tokens": {
+        "n": 0,
+        "mean": null,
+        "sum": null
+      },
+      "tool_calls": {
+        "n": 0,
+        "mean": null,
+        "sum": null
+      },
+      "cost_usd": {
+        "n": 0,
+        "mean": null,
+        "sum": null
+      }
+    },
+    "groups": {
+      "sport": {
+        "american_football": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 0,
+          "valid": 0,
+          "correct": 0,
+          "missing": 4,
+          "invalid": 0,
+          "accuracy": null,
+          "missing_rate": 1.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 0,
+            "mean": null,
+            "sum": null,
+            "p50": null,
+            "p95": null
+          },
+          "input_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "output_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "tool_calls": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "baseball": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 0,
+          "valid": 0,
+          "correct": 0,
+          "missing": 4,
+          "invalid": 0,
+          "accuracy": null,
+          "missing_rate": 1.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 0,
+            "mean": null,
+            "sum": null,
+            "p50": null,
+            "p95": null
+          },
+          "input_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "output_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "tool_calls": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "cricket": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 0,
+          "valid": 0,
+          "correct": 0,
+          "missing": 4,
+          "invalid": 0,
+          "accuracy": null,
+          "missing_rate": 1.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 0,
+            "mean": null,
+            "sum": null,
+            "p50": null,
+            "p95": null
+          },
+          "input_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "output_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "tool_calls": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "soccer": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 0,
+          "valid": 0,
+          "correct": 0,
+          "missing": 4,
+          "invalid": 0,
+          "accuracy": null,
+          "missing_rate": 1.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 0,
+            "mean": null,
+            "sum": null,
+            "p50": null,
+            "p95": null
+          },
+          "input_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "output_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "tool_calls": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        }
+      },
+      "category": {
+        "calculation": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 0,
+          "valid": 0,
+          "correct": 0,
+          "missing": 4,
+          "invalid": 0,
+          "accuracy": null,
+          "missing_rate": 1.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 0,
+            "mean": null,
+            "sum": null,
+            "p50": null,
+            "p95": null
+          },
+          "input_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "output_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "tool_calls": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "filtering": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 0,
+          "valid": 0,
+          "correct": 0,
+          "missing": 4,
+          "invalid": 0,
+          "accuracy": null,
+          "missing_rate": 1.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 0,
+            "mean": null,
+            "sum": null,
+            "p50": null,
+            "p95": null
+          },
+          "input_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "output_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "tool_calls": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "multi_step": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 0,
+          "valid": 0,
+          "correct": 0,
+          "missing": 4,
+          "invalid": 0,
+          "accuracy": null,
+          "missing_rate": 1.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 0,
+            "mean": null,
+            "sum": null,
+            "p50": null,
+            "p95": null
+          },
+          "input_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "output_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "tool_calls": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "retrieval": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 0,
+          "valid": 0,
+          "correct": 0,
+          "missing": 4,
+          "invalid": 0,
+          "accuracy": null,
+          "missing_rate": 1.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 0,
+            "mean": null,
+            "sum": null,
+            "p50": null,
+            "p95": null
+          },
+          "input_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "output_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "tool_calls": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        }
+      },
+      "difficulty": {
+        "easy": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 0,
+          "valid": 0,
+          "correct": 0,
+          "missing": 4,
+          "invalid": 0,
+          "accuracy": null,
+          "missing_rate": 1.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 0,
+            "mean": null,
+            "sum": null,
+            "p50": null,
+            "p95": null
+          },
+          "input_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "output_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "tool_calls": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "hard": {
+          "questions": 4,
+          "scoreable": 4,
+          "excluded": 0,
+          "attempted": 0,
+          "valid": 0,
+          "correct": 0,
+          "missing": 4,
+          "invalid": 0,
+          "accuracy": null,
+          "missing_rate": 1.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 0,
+            "mean": null,
+            "sum": null,
+            "p50": null,
+            "p95": null
+          },
+          "input_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "output_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "tool_calls": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        },
+        "medium": {
+          "questions": 8,
+          "scoreable": 8,
+          "excluded": 0,
+          "attempted": 0,
+          "valid": 0,
+          "correct": 0,
+          "missing": 8,
+          "invalid": 0,
+          "accuracy": null,
+          "missing_rate": 1.0,
+          "invalid_rate": 0.0,
+          "latency_ms": {
+            "n": 0,
+            "mean": null,
+            "sum": null,
+            "p50": null,
+            "p95": null
+          },
+          "input_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "output_tokens": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "tool_calls": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          },
+          "cost_usd": {
+            "n": 0,
+            "mean": null,
+            "sum": null
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "version": "sportsai-router-bridge-v1",
+  "kind": "selection_only",
+  "benchmark_version": "sportsai-structured-v1.0",
+  "benchmark_sha256": "9940a0a85ba03ba86441f46595b91a5dd2f9f79bfefa34ac3776a359a6daab81",
+  "router_file_sha256": {
+    "route.py": "ae3b37e87395a88e2458463d64e3a5b05ca38061d2e9593cf7a8184bf266ed68",
+    "routing_config.py": "41aeb0434230ab339ecdd3b03c0bdca3ee45a2437cf6a0ca63dde646d3e5df87",
+    "models.json": "0f10cc7678778bc725e2e76b884934716410adbf6536cb67d4fe23e9d40fd5f5",
+    "openrouter-evals.json": null
+  },
+  "scope": "first question per sport and task, in benchmark order",
+  "label_source": "explicit benchmark-to-router labels",
+  "counts": {
+    "z-ai/glm-5.3": 12,
+    "anthropic/claude-fable-5.2": 4
+  },
+  "scope_results": {
+    "requests": 16,
+    "errors": 0,
+    "replay_decisions_identical": 16,
+    "median_selection_latency_ms": 47.62302048038691
+  },
+  "gate": {
+    "hosted_requests": 0,
+    "classifier_mode": "explicit labels",
+    "latency_scope": "classification bypass and rank subprocess"
+  }
+}
