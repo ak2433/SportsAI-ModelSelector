@@ -9,8 +9,10 @@ from statistics import mean
 from benchmarks.common import normalize_text
 
 from .benchmark import PUBLIC_FIELDS, digest
+from .normalization import normalized_answer
 
 SCORING_VERSION = "sportsai-scoring-v1"
+NORMALIZED_VERSION = "sportsai-scoring-v1.1-normalized"
 NUMBER = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?", re.ASCII)
 METRICS = ("latency_ms", "input_tokens", "output_tokens", "tool_calls", "cost_usd")
 
@@ -111,7 +113,11 @@ def validate_references(public, private):
         kind = rule.get("type")
         if kind == "numeric":
             tolerance = number(rule.get("absolute_tolerance", 0))
-            valid = number(target) is not None and tolerance is not None and tolerance >= 0
+            units = rule.get("units", [])
+            valid = (number(target) is not None and tolerance is not None and tolerance >= 0
+                     and isinstance(units, list)
+                     and all(isinstance(unit, str) and unit.strip() and "\n" not in unit
+                             and "\r" not in unit for unit in units))
         elif kind == "choice":
             valid = isinstance(target, str) and target in questions[key].get("options", {})
         else:
@@ -166,7 +172,7 @@ def summarize(rows):
     return result
 
 
-def evaluate(public, private, rows, model, metadata=None):
+def evaluate(public, private, rows, model, metadata=None, *, normalized=False):
     questions, references = validate_references(public, private)
     predictions = validate_predictions(rows, questions)
     detail = []
@@ -174,6 +180,7 @@ def evaluate(public, private, rows, model, metadata=None):
         reference = references[key]
         predicted = predictions.get(key, {})
         answer = predicted.get("answer")
+        parsed = None
         if not reference["scoreable"]:
             status = "excluded"
         elif answer is None and not predicted.get("error"):
@@ -182,11 +189,17 @@ def evaluate(public, private, rows, model, metadata=None):
             status = "invalid"
         else:
             status = score_answer(answer, question, reference)
+            if normalized:
+                parsed = normalized_answer(answer, question, reference["rule"], number, NUMBER.pattern)
+                if status == "correct" and reference["rule"]["type"] in {"exact", "categorical"}:
+                    parsed = answer
+                status = score_answer(parsed, question, reference)
         detail.append({
             "id": key, **{field: question[field] for field in ("sport", "category", "difficulty")},
             "status": status, "attempted": key in predictions, "answer": answer,
             "expected": reference.get("answer"), "error": predicted.get("error"),
             "exclusion_reason": reference.get("reason"),
+            **({"parsed_answer": parsed} if normalized else {}),
             **{field: predicted.get(field) for field in METRICS},
         })
     groups = {}
@@ -195,7 +208,7 @@ def evaluate(public, private, rows, model, metadata=None):
             value: summarize([row for row in detail if row[field] == value])
             for value in sorted({row[field] for row in detail})
         }
-    summary = {"version": SCORING_VERSION, "benchmark_version": public["version"],
+    summary = {"version": NORMALIZED_VERSION if normalized else SCORING_VERSION, "benchmark_version": public["version"],
                "benchmark_sha256": digest(public), "benchmark_kind": public["kind"],
                "model": model, "metadata": metadata or {},
                "overall": summarize(detail), "groups": groups}

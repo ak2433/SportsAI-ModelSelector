@@ -8,11 +8,13 @@ from urllib.error import URLError
 from benchmarks.common import iter_jsonl, read_json, write_json
 
 from .benchmark import SEED, build, write_benchmark
+from .comparison import compare_files
 from .datasets import SOURCES
 from .report import report
 from .runner import run
 from .scoring import evaluate, validate_references
 from .validation import audit
+from .verification import verify
 
 
 def positive(value):
@@ -60,6 +62,12 @@ def main(argv=None):
     validate_cmd.add_argument("--data-root", type=Path, default=Path("datasets"))
     validate_cmd.add_argument("--out", type=Path, required=True)
     validate_cmd.add_argument("--sport", choices=SOURCES, action="append")
+    verify_cmd = sub.add_parser("verify", help="Independently verify the locked v1.0 benchmark")
+    verify_cmd.add_argument("--benchmark", type=Path, required=True)
+    verify_cmd.add_argument("--lock", type=Path, required=True)
+    verify_cmd.add_argument("--data-root", type=Path, required=True)
+    verify_cmd.add_argument("--out", type=Path, required=True)
+
     build_cmd = sub.add_parser("build", help="Generate deterministic public questions and references")
     build_cmd.add_argument("--data-root", type=Path, default=Path("datasets"))
     build_cmd.add_argument("--out", type=Path, required=True)
@@ -78,7 +86,13 @@ def main(argv=None):
     evaluate_cmd.add_argument("--benchmark", type=Path, required=True)
     evaluate_cmd.add_argument("--predictions", type=Path, required=True)
     evaluate_cmd.add_argument("--model")
+    evaluate_cmd.add_argument("--scoring", choices=("strict", "normalized"), default="strict")
     evaluate_cmd.add_argument("--out", type=Path, required=True)
+
+    compare_cmd = sub.add_parser("compare", help="Compare two matched full-model runs")
+    compare_cmd.add_argument("--benchmark", type=Path, required=True)
+    compare_cmd.add_argument("--predictions", type=Path, nargs=2, required=True, metavar=("LEFT", "RIGHT"))
+    compare_cmd.add_argument("--out", type=Path, required=True)
 
     report_cmd = sub.add_parser("report", help="Generate a table and figures from evaluation JSON")
     report_cmd.add_argument("--evaluation", type=Path, required=True)
@@ -97,6 +111,9 @@ def main(argv=None):
             print(f"Audited {len(statuses)} table locations. See {args.out / 'DATA_VALIDATION.md'}.")
             if set(statuses) - {"audited", "audited_with_flags"}:
                 return 1
+        elif args.command == "verify":
+            result = verify(args.benchmark, args.lock, args.data_root, args.out)
+            print(f"Independently verified {result['checked']} questions.")
         elif args.command == "build":
             public, private = build(args.data_root, args.out, dict.fromkeys(args.sport or SOURCES),
                                     args.per_sport, args.seed)
@@ -120,9 +137,15 @@ def main(argv=None):
             model = args.model or metadata.get("model")
             if not isinstance(model, str) or not model.strip():
                 raise ValueError("Provide a model identifier in metadata or with --model")
-            summary, detail = evaluate(public, private, rows, model, metadata)
+            summary, detail = evaluate(public, private, rows, model, metadata,
+                                       normalized=args.scoring == "normalized")
             save_evaluation(args.out, summary, detail)
             print(f"{summary['overall']['correct']}/{summary['overall']['scoreable']} correct")
+        elif args.command == "compare":
+            summary = compare_files(args.benchmark, args.predictions, args.out)
+            for name, scores in summary["groups"][0]["models"].items():
+                print(f"{name}: " + ", ".join(
+                    f"{mode} {row['correct']}/{row['n']}" for mode, row in scores.items()))
         elif args.command == "report":
             report(read_json(args.evaluation), args.out, figures=not args.no_figures)
         else:

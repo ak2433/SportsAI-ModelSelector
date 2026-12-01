@@ -9,9 +9,19 @@
   listed only `qwen2.5:3b`, no active model, and 51 GiB of disk was free.
   Host memory reported by `memory_pressure -Q` was 16 GiB. Use one model
   at a time, 2,048 context, and the locked v1.0 prompt and settings.
-- Next: independently reconcile all question evidence to Parquet, reproduce
-  strict and normalized baseline results, then run both checkpoints on the
-  unchanged benchmark into `Sports Analytics/benchmarks/results/research-v1.1/`.
+- Independent reconstruction verified all 120 question/reference pairs and
+  seven source snapshots used by the benchmark. No objective item errors were
+  detected. The benchmark stays at the locked v1.0 fingerprint.
+- Original Qwen replay reproduced 71/120 strict, byte-identical to the
+  published evaluation, and 81/120 normalized. Twenty benchmark tests passed
+  after adding normalization, verification, and paired comparison checks.
+- Phi-3.5 completed all 120 requests. The batch waits for native Ollama
+  expiry before starting the matched Qwen rerun. Local runs, including the
+  original replay, are under `Sports Analytics/benchmarks/results/research-v1.1/`.
+- Resume from `Sports Analytics/` with
+  `python -m benchmarks.research compare --help` after both prediction
+  bundles are complete. Use the existing runner output path to resume
+  interrupted predictions. Next, analyze and document the comparison.
 - Source references: [Phi model card](https://huggingface.co/microsoft/Phi-3.5-mini-instruct)
   and [Ollama package](https://ollama.com/library/phi3.5:3.8b).
 
