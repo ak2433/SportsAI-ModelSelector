@@ -4,9 +4,10 @@
 
 - Branch: `oles-data-evaluation-final-2026`, based on upstream
   `main` at `22c124b85e31f53c526ebf99a0fc2be1e2484fba`.
-- Last verified implementation checkpoint: `2271330`. For the latest
+- Last verified implementation and results commit: `087a581`. For the latest
   committed release and remote tracking state, run `git log -1 --oneline`
   and `git status --short --branch`.
+- Review: the feature branch was pushed and [draft PR #1](https://github.com/ak2433/SportsAI-ModelSelector/pull/1) was verified open.
 - Status: eight source tables audited, 120 questions built, and the fixed
   experiment completed (71/120 correct). All raw predictions and
   per-question outputs are under `Sports Analytics/benchmarks/results/research-v1/`
