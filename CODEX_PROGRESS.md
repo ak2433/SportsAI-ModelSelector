@@ -9,8 +9,11 @@
 - The exact historical acquisition script is preserved as inert text in
   `docs/research/archive/`. Source-specific checkpoint history is in
   `docs/research/ACQUISITION_PROGRESS.md`.
-- Next: clean installation, both test suites, frozen benchmark and result
-  replay, archive integrity, routing bridge and publication hygiene.
+- Clean checkout passed 57 automated tests and seven strict legacy cases.
+  The frozen 120-question benchmark, saved model scores, 16 selector
+  decisions, acquisition inventory and archive integrity were reproduced.
+- Both prepared feature tips were pushed. See the [reconciliation report](docs/research/RECONCILIATION_REPORT.md)
+  for the test commands, Desktop audit and recommended merge order.
 
 ## Phase 4 checkpoint
 
