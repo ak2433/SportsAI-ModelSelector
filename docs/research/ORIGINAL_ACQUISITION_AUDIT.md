@@ -120,3 +120,22 @@ The dedicated acquisition branch is based on upstream main and contains
 no evaluation or router modifications. Any future integration can reuse
 the offline inventory and adopt supplemental sources with explicit
 coverage, schema and license checks.
+
+## Updated cleanup decision after the continuation
+
+The original Desktop checkout still contains the same fourteen files with
+identical byte digests. The dedicated branch now includes the repaired runner
+at `Sports Analytics/datasets/acquire_remaining_verified.py`, tests, the
+dataset inventory and selection, and an audit of the successful Squiggle
+recovery. The original six-digit PID marker files still describe past jobs.
+The raw Squiggle season is outside the fourteen-file group. Its corrupt
+bytes were separately retained and its replacement verified.
+
+| Decision | Exact originals to retain or eventually review |
+| --- | --- |
+| Committed replacement | `datasets/acquire_remaining_verified.py` is represented by the maintained branch copy. Keep the original during the handoff because the archived source is still useful for comparing prior execution. |
+| Preserve local recovery records | `datasets/acquisition_diagnostics/events.jsonl`, `datasets/acquisition_diagnostics/summary.json`, `datasets/acquisition_state/sportsdataverse_selected_assets.json`, `datasets/esports_dota2/metadata/opendota_cursor.json`. Preserve the cursor together with its raw pages. |
+| Preserve historical archive | `datasets/acquire_long_run.py`, `datasets/acquisition_diagnostics/manifest_adapter_coverage.json`, `datasets/acquisition_state/long_run_summary.json`, `datasets/acquisition_state/sportsdataverse_manifest.json`, `datasets/download_logs/long_run.out`. The manifest overlap and conflicting stdout totals retain research provenance. |
+| Four candidates for later removal | `datasets/acquisition_diagnostics/summary.csv` and `datasets/acquisition_diagnostics/summary.md` only after confirming the retained JSON and event log; `datasets/download_logs/acquire_remaining_verified.pid` and `datasets/download_logs/long_run.pid` only after checking that neither currently identifies an active job. The diagnostic views are reproducible, and stale PIDs are operational markers. No deletion is authorized or executed here. |
+
+[Current acquisition handoff and selection](ACQUISITION_AND_DATASET_HANDOFF.md).

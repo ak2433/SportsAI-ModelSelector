@@ -457,12 +457,21 @@ def smoke_squiggle() -> bool:
 
 
 def smoke_opendota() -> bool:
-    status = opendota_status(DATASETS)
-    due = status["retry_not_before"]
-    if due and datetime.now(timezone.utc) < datetime.fromisoformat(due):
-        record("opendota", "smoke", "BLOCKED", f"Retry-After active until {due}")
-        return False
-    obj = request_json("opendota", "https://api.opendota.com/api/heroes", retries=1)
+    _, _, state_path = opendota_paths(DATASETS)
+    with single_writer(state_path.with_suffix(".lock")):
+        status = opendota_status(DATASETS)
+        due = status["retry_not_before"]
+        if due and datetime.now(timezone.utc) < datetime.fromisoformat(due):
+            record("opendota", "smoke", "BLOCKED", f"Retry-After active until {due}")
+            return False
+        try:
+            obj = request_json("opendota", "https://api.opendota.com/api/heroes", retries=1)
+        except AcquisitionError as exc:
+            if exc.stage == "rate_limit":
+                due = datetime.now(timezone.utc) + timedelta(seconds=exc.retry_after if exc.retry_after is not None else 60)
+                atomic_json(state_path, {"less_than_match_id": status["cursor"], "pages_total": status["pages"],
+                                         "retry_not_before": due.isoformat(), "updated_at": now_iso()})
+            raise
     good = isinstance(obj, list) and len(obj) > 50 and "id" in obj[0]
     record("opendota", "smoke", "PASS" if good else "FAIL", f"heroes={len(obj) if isinstance(obj, list) else 0}")
     return good
@@ -543,6 +552,7 @@ def run_smoke_tests(sources=None, skip=()) -> dict[str, bool]:
             continue
         if name in skip:
             # These bounded adapters handle their own preflight before network use.
+            record(name, "smoke", "SKIP", "adapter performs its own bounded preflight")
             results[name] = True
             continue
         try:
@@ -623,7 +633,7 @@ def acquire_sportsdataverse(min_free_gb: float) -> dict[str, Any]:
             best = min(arr, key=lambda a: extension_rank(str(a.get("name", ""))))
             preferred.append((sport, tag, best))
 
-    atomic_json(STATE_DIR / "sportsdataverse_selected_assets.json", [
+    atomic_json(STATE_DIR / "sportsdataverse_selected_assets_v2.json", [
         {"sport": s, "tag": t, "name": a.get("name"), "url": a.get("browser_download_url"), "size": a.get("size")}
         for s, t, a in preferred
     ])
@@ -1273,9 +1283,15 @@ def manifest_classification_report() -> None:
     record("manifest", "adapter_coverage", status, f"classified {covered}/{len(rows)} manifest entries; unknown={len(unknown)}", {"unknown": unknown})
 
 
+def selected_sdv_manifest(root: Path) -> Path:
+    state = root / "acquisition_state"
+    current = state / "sportsdataverse_selected_assets_v2.json"
+    return current if current.is_file() else state / "sportsdataverse_selected_assets.json"
+
+
 def audit_sdv_assets(root: Path) -> dict[str, Any]:
     root = root.resolve()
-    manifest = root / "acquisition_state/sportsdataverse_selected_assets.json"
+    manifest = selected_sdv_manifest(root)
     if not manifest.is_file():
         return {"manifest_present": False}
     counts = {"selected": 0, "present": 0, "size_matches": 0, "size_mismatches": 0,
@@ -1575,9 +1591,11 @@ def main(argv=None) -> int:
         if args.openf1_session is not None:
             skip.add("openf1")
         smoke = run_smoke_tests(sources, skip=skip)
-        passed = sum(1 for x in smoke.values() if x)
-        failed = len(smoke) - passed
-        record("runner", "smoke_summary", "PASS" if failed == 0 else "WARN", f"source smoke tests: {passed} passed, {failed} failed", {"smoke": smoke})
+        passed = sum(1 for name, eligible in smoke.items() if name not in skip and eligible)
+        failed = sum(1 for eligible in smoke.values() if not eligible)
+        record("runner", "smoke_summary", "PASS" if failed == 0 else "WARN",
+               f"source smoke tests: {passed} passed, {failed} failed, {len(smoke.keys() & skip)} delegated",
+               {"smoke": smoke})
         if args.smoke and not (args.run or args.all):
             write_summary({"smoke": smoke})
             return 0 if passed else 3
@@ -1585,13 +1603,17 @@ def main(argv=None) -> int:
     outputs: dict[str, Any] = {}
     good = True
     if args.run or args.all:
-        record("cs2", "acquire", "DEFERRED", "~113 GB archive deliberately not downloaded; use separate storage/explicit workflow")
-        record("fis_xml", "classification", "WARN", "FIS XML documentation verifies an interchange/submission format, not a verified public bulk result-download feed; registry status should be reviewed")
-        record("taekwondo", "acquire", "DEFERRED", "official downloadable result books require event-page discovery; no verified bulk endpoint")
-        record("wec", "acquire", "DEFERRED", "official structured results available, but no stable bulk/API adapter verified")
-        record("modern_pentathlon", "acquire", "DEFERRED", "UIPM event pages expose XML/Excel, but event-link discovery adapter is not yet verified")
+        if sources is None:
+            record("cs2", "acquire", "DEFERRED", "~113 GB archive deliberately not downloaded; use separate storage/explicit workflow")
+            record("fis_xml", "classification", "WARN", "FIS XML documentation verifies an interchange/submission format, not a verified public bulk result-download feed; registry status should be reviewed")
+            record("taekwondo", "acquire", "DEFERRED", "official downloadable result books require event-page discovery; no verified bulk endpoint")
+            record("wec", "acquire", "DEFERRED", "official structured results available, but no stable bulk/API adapter verified")
+            record("modern_pentathlon", "acquire", "DEFERRED", "UIPM event pages expose XML/Excel, but event-link discovery adapter is not yet verified")
         outputs = acquire_all(args, smoke)
-        good = verify_new_acquisitions(sources) and all(smoke.values()) and not any("error" in x or x.get("disk_guard") for x in outputs.values())
+        good = verify_new_acquisitions(sources) and all(smoke.values()) and not any(
+            "error" in x or x.get("disk_guard") or x.get("stopped") in {"rate_limit", "retry_after", "disk_guard"}
+            for x in outputs.values()
+        )
 
     write_summary({"outputs": outputs, "smoke": smoke})
     say(f"FINISHED. Summary: {SUMMARY_MD.relative_to(DATASETS)}")

@@ -19,6 +19,16 @@ in the separate acquisition clone.
   scopes are Git-tracked. The NBA and OpenF1 pilots both use existing files.
 - The evaluation branch independently verified all 120 original questions
   with the original source fingerprints. No benchmark or model rerun was
-  needed. Next: finalize the licensing, cleanup and reproducibility notes.
+  needed.
+- Final verification passed 17 acquisition, seven benchmark and eight
+  statistics tests. The one-session OpenF1 command ran in an isolated
+  copy and its second invocation reused every existing file. The public
+  session metadata probe returned only session 9523.
+- The fourteen Desktop checksums are unchanged. All 24,792 scoped gzip
+  files now parse. No live OpenDota crawl was started.
+- Resume from [the acquisition handoff](docs/research/ACQUISITION_AND_DATASET_HANDOFF.md).
+  Use the documented read-only status and one-page command before any
+  authorized OpenDota resume. Keep the backup and original diagnostic
+  files until the explicit cleanup review.
 - Keep the original 14 files and all raw archives local. No large crawl,
   dataset move or evaluation change is in scope.

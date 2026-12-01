@@ -85,6 +85,15 @@ class OpenDotaTests(unittest.TestCase):
         self.assertEqual(retry_delay("0"), 0)
         self.assertEqual(retry_delay(None), 60)
 
+    def test_smoke_obeys_existing_cooldown_without_network(self):
+        due = datetime(2099, 1, 1, tzinfo=timezone.utc).isoformat()
+        runner.atomic_json(self.state, {"pages_total": 1, "less_than_match_id": 10,
+                                       "retry_not_before": due})
+        with patch.object(runner, "DATASETS", self.root), patch.object(runner, "record"), \
+                patch.object(runner, "request_json") as request:
+            self.assertFalse(runner.smoke_opendota())
+        request.assert_not_called()
+
     def test_writer_lock_excludes_second_writer(self):
         lock = self.state.with_suffix(".lock")
         with single_writer(lock), self.assertRaisesRegex(ValueError, "Another OpenDota"):
