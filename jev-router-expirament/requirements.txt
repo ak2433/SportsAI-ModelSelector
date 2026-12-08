@@ -1,6 +1,0 @@
-# Router / eval (host Python). Model inference runs in Docker.
-numpy>=1.26
-pandas>=2.0
-requests>=2.31
-datasets>=2.18
-sentence-transformers>=3.0

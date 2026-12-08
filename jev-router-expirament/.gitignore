@@ -1,7 +1,0 @@
-.env
-openjev_embeddings.npy
-jev_candidate_embeddings.npy
-runs/
-__pycache__/
-*.pyc
-.venv/
