@@ -1,4 +1,4 @@
-# DistilBERT prompt classifier (host Python).
+# Joint DistilBERT classifier, metadata refresh, and optional OpenRouter send.
 torch
 transformers
 datasets
@@ -7,3 +7,5 @@ accelerate
 pyarrow
 pandas
 numpy
+huggingface_hub
+requests

@@ -424,7 +424,8 @@ def _reasoning_keywords_found(
     found = []
 
     for keyword in reasoning_keywords:
-        if keyword.lower() in text:
+        # A substring match for "CoT" also matched unrelated words such as "scotland".
+        if re.search(rf"(?<![a-z0-9]){re.escape(keyword.lower())}(?![a-z0-9])", text):
             found.append(keyword)
 
     return found
@@ -703,6 +704,14 @@ def model_info_to_document(info: ModelInfo) -> dict:
             "tool_use": tools,
         },
     }
+
+
+def fetch_model_document(model_id: str) -> dict:
+    """Fetch metadata for a known Hub ID without downloading weights."""
+    info = HfApi().model_info(model_id, expand=_EXPAND, timeout=15)
+    if info.id.casefold() != model_id.casefold():
+        raise ValueError(f"{model_id} resolved to a different Hub repository: {info.id}")
+    return model_info_to_document(info)
 
 
 def list_catalog_documents(

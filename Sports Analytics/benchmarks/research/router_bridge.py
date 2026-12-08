@@ -68,7 +68,7 @@ def select(public, router, out):
     scores = router.parent.parent / "benchmark-fetcher"
     inputs = {
         "route.py": router, "routing_config.py": router.with_name("routing_config.py"),
-        "models.json": scores / "models.json", "openrouter-evals.json": scores / "openrouter-evals.json",
+        "models.json": scores / "models.json", "hugging-face.json": scores / "hugging-face.json",
     }
     hashes = {name: sha256_file(path) if path.is_file() else None for name, path in inputs.items()}
     rows = [select_question(router, question) for question in selection_subset(public)]

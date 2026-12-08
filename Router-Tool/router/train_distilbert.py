@@ -1,67 +1,63 @@
-"""Fine-tune DistilBERT on one column of the prompt table.
-
-Category (10 classes) is the default. Type (Simple / Complex) uses the same
-entry point: ``python train_distilbert.py --target Type``.
-"""
+"""Fine-tune one DistilBERT checkpoint on both labels for every prompt."""
 
 import argparse
 import inspect
+import json
 from pathlib import Path
 
 import numpy as np
 import torch
-import torch.nn as nn
 from datasets import Dataset
 from sklearn.metrics import accuracy_score, classification_report, f1_score
 from sklearn.utils.class_weight import compute_class_weight
 from transformers import (
-    AutoModelForSequenceClassification,
     AutoTokenizer,
     DataCollatorWithPadding,
+    DistilBertConfig,
     Trainer,
     TrainingArguments,
+    set_seed,
 )
 
-from data import load_splits
+from data import LABEL_NAMES, load_splits
+from multitask_model import DistilBertForPromptRouting
+from routing_config import CATEGORIES, CHECKPOINT, COMPLEXITIES
 
 MODEL_NAME = "distilbert-base-uncased"
-MAX_LENGTH = 512
-OUTPUT_ROOT = Path(__file__).with_name("outputs")
+DEFAULT_MAX_LENGTH = 256
+TASKS = ("category", "complexity")
 
 
-def _tokenize(tokenizer):
+def tokenized_dataset(frame, tokenizer, max_length):
+    dataset = Dataset.from_pandas(frame[["Prompt", *LABEL_NAMES]], preserve_index=False)
+
     def tokenize(batch):
-        return tokenizer(batch["Prompt"], truncation=True, max_length=MAX_LENGTH)
+        return tokenizer(batch["Prompt"], truncation=True, max_length=max_length)
 
-    return tokenize
-
-
-def _metrics(eval_pred):
-    logits, y = eval_pred
-    pred = np.argmax(logits, axis=-1)
-    return {
-        "accuracy": accuracy_score(y, pred),
-        "f1_macro": f1_score(y, pred, average="macro"),
-    }
+    return dataset.map(tokenize, batched=True, remove_columns=["Prompt"])
 
 
-class WeightedTrainer(Trainer):
-    def __init__(self, *args, class_weights: torch.Tensor, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.class_weights = class_weights
-
-    def compute_loss(self, model, inputs, return_outputs=False, **kwargs):
-        labels = inputs.pop("labels")
-        outputs = model(**inputs)
-        loss_fn = nn.CrossEntropyLoss(weight=self.class_weights.to(outputs.logits.device))
-        loss = loss_fn(outputs.logits, labels)
-        return (loss, outputs) if return_outputs else loss
+def metrics(eval_pred):
+    logits, labels = eval_pred
+    result = {}
+    for task, task_logits, actual, names in zip(TASKS, logits, labels, LABEL_NAMES.values()):
+        predicted = task_logits.argmax(axis=-1)
+        result[f"{task}_accuracy"] = accuracy_score(actual, predicted)
+        result[f"{task}_f1_macro"] = f1_score(
+            actual, predicted, labels=range(len(names)), average="macro", zero_division=0
+        )
+    result["mean_f1_macro"] = sum(result[f"{task}_f1_macro"] for task in TASKS) / len(TASKS)
+    return result
 
 
 def _training_arguments(**kwargs):
     params = inspect.signature(TrainingArguments.__init__).parameters
     if "eval_strategy" not in params and "evaluation_strategy" in params:
         kwargs["evaluation_strategy"] = kwargs.pop("eval_strategy")
+    if "train_sampling_strategy" in params:
+        kwargs["train_sampling_strategy"] = "group_by_length"
+    elif "group_by_length" in params:
+        kwargs["group_by_length"] = True
     return TrainingArguments(**kwargs)
 
 
@@ -72,76 +68,81 @@ def _trainer_tokenizer_kw(tokenizer):
     return {"tokenizer": tokenizer}
 
 
-def train(target: str):
-    train_df, val_df, test_df, label2id, id2label = load_splits(target)
-    labels = [id2label[i] for i in range(len(id2label))]
-    print(f"target={target} classes={len(labels)} train={len(train_df)} val={len(val_df)} test={len(test_df)}")
-
-    weights = compute_class_weight(
-        "balanced",
-        classes=np.arange(len(labels)),
-        y=train_df["label"].to_numpy(),
-    )
-    class_weights = torch.tensor(weights, dtype=torch.float)
-
+def train(out: Path, epochs: int, max_length: int, batch_size: int):
+    set_seed(42)
+    train_df, val_df, test_df = load_splits()
+    print(f"train={len(train_df)} validation={len(val_df)} test={len(test_df)}")
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
-    tokenize = _tokenize(tokenizer)
-    columns = ["Prompt", "label"]
-    train_ds = Dataset.from_pandas(train_df[columns]).map(tokenize, batched=True)
-    val_ds = Dataset.from_pandas(val_df[columns]).map(tokenize, batched=True)
-    test_ds = Dataset.from_pandas(test_df[columns]).map(tokenize, batched=True)
-
-    model = AutoModelForSequenceClassification.from_pretrained(
-        MODEL_NAME,
-        num_labels=len(labels),
-        id2label=id2label,
-        label2id=label2id,
+    config = DistilBertConfig.from_pretrained(MODEL_NAME)
+    config.prompt_categories = list(CATEGORIES)
+    config.prompt_complexities = list(COMPLEXITIES)
+    config.prompt_max_length = max_length
+    if not 8 <= max_length <= config.max_position_embeddings:
+        raise ValueError(f"--max-length must be between 8 and {config.max_position_embeddings}")
+    train_ds, val_ds, test_ds = (
+        tokenized_dataset(frame, tokenizer, max_length) for frame in (train_df, val_df, test_df)
     )
+    model = DistilBertForPromptRouting.from_pretrained(MODEL_NAME, config=config)
+    for task, (column, labels) in zip(TASKS, LABEL_NAMES.items()):
+        weights = compute_class_weight("balanced", classes=np.arange(len(labels)), y=train_df[column].to_numpy())
+        setattr(model, f"{task}_weights", torch.tensor(weights, dtype=torch.float32))
 
-    out = OUTPUT_ROOT / f"distilbert-{target.lower()}"
     args = _training_arguments(
-        output_dir=str(out / "runs"),
+        output_dir=str(out.with_name(f"{out.name}-runs")),
         learning_rate=2e-5,
-        per_device_train_batch_size=16,
-        per_device_eval_batch_size=32,
-        num_train_epochs=4,
+        per_device_train_batch_size=batch_size,
+        per_device_eval_batch_size=batch_size,
+        num_train_epochs=epochs,
         weight_decay=0.01,
         eval_strategy="epoch",
         save_strategy="epoch",
         load_best_model_at_end=True,
-        metric_for_best_model="f1_macro",
-        save_total_limit=2,
+        metric_for_best_model="mean_f1_macro",
+        greater_is_better=True,
+        label_names=list(LABEL_NAMES),
+        save_total_limit=1,
+        save_only_model=True,
         seed=42,
         report_to="none",
+        logging_steps=10,
+        disable_tqdm=True,
         fp16=torch.cuda.is_available(),
     )
 
-    trainer = WeightedTrainer(
+    trainer = Trainer(
         model=model,
         args=args,
         train_dataset=train_ds,
         eval_dataset=val_ds,
         data_collator=DataCollatorWithPadding(tokenizer),
-        compute_metrics=_metrics,
-        class_weights=class_weights,
+        compute_metrics=metrics,
         **_trainer_tokenizer_kw(tokenizer),
     )
     trainer.train()
 
     prediction = trainer.predict(test_ds)
-    y_hat = prediction.predictions.argmax(axis=-1)
-    print(classification_report(prediction.label_ids, y_hat, target_names=labels, digits=3))
+    for task, logits, actual, names in zip(TASKS, prediction.predictions, prediction.label_ids, LABEL_NAMES.values()):
+        print(f"\n{task} test results")
+        print(classification_report(
+            actual, logits.argmax(axis=-1), labels=range(len(names)), target_names=names, digits=3, zero_division=0
+        ))
 
-    trainer.save_model(out)
-    tokenizer.save_pretrained(out)
+    trainer.save_model(str(out))
+    tokenizer.save_pretrained(str(out))
+    (out / "test_metrics.json").write_text(json.dumps(prediction.metrics, indent=2) + "\n", encoding="utf-8")
     print(f"saved {out}")
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Fine-tune DistilBERT on a prompt label.")
-    parser.add_argument("--target", default="Category", choices=["Category", "Type"])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=CHECKPOINT)
+    parser.add_argument("--epochs", type=int, default=4)
+    parser.add_argument("--max-length", type=int, default=DEFAULT_MAX_LENGTH)
+    parser.add_argument("--batch-size", type=int, default=16)
     args = parser.parse_args()
-    train(args.target)
+    if args.epochs < 1 or args.batch_size < 1 or not 8 <= args.max_length <= 512:
+        parser.error("--epochs and --batch-size must be positive; --max-length must be 8–512")
+    train(args.output, args.epochs, args.max_length, args.batch_size)
 
 
 if __name__ == "__main__":

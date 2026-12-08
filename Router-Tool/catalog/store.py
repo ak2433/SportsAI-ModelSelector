@@ -212,22 +212,25 @@ def init_db(path: str | Path = DEFAULT_DB_PATH) -> sqlite3.Connection:
     db_path = _resolve_path(path)
     db_path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(db_path)
-    # Rows act like dicts (row["model"]) instead of tuples (row[0]).
-    conn.row_factory = sqlite3.Row
-    # SQLite ignores foreign keys unless this pragma is on (kept for later tables).
-    conn.execute("PRAGMA foreign_keys = ON")
-    # PRAGMA table_info lists current columns. Rebuild when the catalog still
-    # has legacy score columns or an older primary-key layout.
-    existing = {row[1] for row in conn.execute("PRAGMA table_info(models)")}
-    needs_rebuild = existing and (
-        "model" not in existing
-        or existing & _LEGACY_SCORE_COLUMNS
-        or "reasoning_keywords" not in existing
-    )
-    if needs_rebuild:
-        conn.executescript("DROP TABLE IF EXISTS scores; DROP TABLE IF EXISTS models;")
-    conn.executescript(SCHEMA)
-    conn.commit()  # without commit, CREATE TABLE may not stick
+    try:
+        # Rows act like dicts (row["model"]) instead of tuples (row[0]).
+        conn.row_factory = sqlite3.Row
+        # SQLite ignores foreign keys unless this pragma is on (kept for later tables).
+        conn.execute("PRAGMA foreign_keys = ON")
+        # Rebuild if the catalog still has legacy columns or an older primary key.
+        existing = {row[1] for row in conn.execute("PRAGMA table_info(models)")}
+        needs_rebuild = existing and (
+            "model" not in existing
+            or existing & _LEGACY_SCORE_COLUMNS
+            or "reasoning_keywords" not in existing
+        )
+        if needs_rebuild:
+            conn.executescript("DROP TABLE IF EXISTS scores; DROP TABLE IF EXISTS models;")
+        conn.executescript(SCHEMA)
+        conn.commit()
+    except sqlite3.Error:
+        conn.close()
+        raise
     return conn
 
 

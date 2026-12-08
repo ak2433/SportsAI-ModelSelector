@@ -1,0 +1,307 @@
+{
+  "version": "32.8.1",
+  "pages": [
+    {
+      "id": "4loFo5GrCPAIkfEA7Fsp",
+      "name": "Page-1",
+      "cells": [
+        {
+          "id": "1",
+          "type": "layer"
+        },
+        {
+          "id": "rotZ6qvI31IOmVHwVKmQ-5",
+          "type": "edge",
+          "parent": "1",
+          "source": "rotZ6qvI31IOmVHwVKmQ-3",
+          "target": "rotZ6qvI31IOmVHwVKmQ-4"
+        },
+        {
+          "id": "rotZ6qvI31IOmVHwVKmQ-3",
+          "type": "node",
+          "parent": "1",
+          "label": "user LLM prompt"
+        },
+        {
+          "id": "rotZ6qvI31IOmVHwVKmQ-9",
+          "type": "edge",
+          "parent": "1",
+          "source": "rotZ6qvI31IOmVHwVKmQ-4",
+          "target": "rotZ6qvI31IOmVHwVKmQ-8"
+        },
+        {
+          "id": "rotZ6qvI31IOmVHwVKmQ-11",
+          "type": "edge",
+          "parent": "1",
+          "source": "rotZ6qvI31IOmVHwVKmQ-4",
+          "target": "rotZ6qvI31IOmVHwVKmQ-10"
+        },
+        {
+          "id": "rotZ6qvI31IOmVHwVKmQ-4",
+          "type": "node",
+          "parent": "1",
+          "label": "DistilBERT Text Classifier"
+        },
+        {
+          "id": "rotZ6qvI31IOmVHwVKmQ-8",
+          "type": "node",
+          "parent": "1",
+          "label": "Prompt Category"
+        },
+        {
+          "id": "rotZ6qvI31IOmVHwVKmQ-25",
+          "type": "edge",
+          "parent": "1",
+          "source": "rotZ6qvI31IOmVHwVKmQ-10",
+          "target": "rotZ6qvI31IOmVHwVKmQ-23"
+        },
+        {
+          "id": "rotZ6qvI31IOmVHwVKmQ-26",
+          "type": "edge",
+          "parent": "1",
+          "source": "rotZ6qvI31IOmVHwVKmQ-10",
+          "target": "rotZ6qvI31IOmVHwVKmQ-24"
+        },
+        {
+          "id": "rotZ6qvI31IOmVHwVKmQ-10",
+          "type": "node",
+          "parent": "1",
+          "label": "Simple or Complex?"
+        },
+        {
+          "id": "rotZ6qvI31IOmVHwVKmQ-12",
+          "type": "node",
+          "parent": "1",
+          "label": "Fetch OpenRouter Benchmarks"
+        },
+        {
+          "id": "rotZ6qvI31IOmVHwVKmQ-17",
+          "type": "node",
+          "parent": "1",
+          "label": "Blended Price = 0.75 * prompt_price + 0.25 * completion_price"
+        },
+        {
+          "id": "CYeluKd6w7-V7n_f68gd-28",
+          "type": "edge",
+          "parent": "1",
+          "source": "rotZ6qvI31IOmVHwVKmQ-23",
+          "target": "CYeluKd6w7-V7n_f68gd-10"
+        },
+        {
+          "id": "rotZ6qvI31IOmVHwVKmQ-23",
+          "type": "node",
+          "parent": "1",
+          "label": "highest score"
+        },
+        {
+          "id": "rotZ6qvI31IOmVHwVKmQ-24",
+          "type": "node",
+          "parent": "1",
+          "label": "cheapest candidate ≥ 80% of the highest score",
+          "html": "cheapest candidate&nbsp;<span class=\"font-semibold\">≥</span>&nbsp;80% of the highest score"
+        },
+        {
+          "id": "NFnz2oURPu8VQitUswiQ-2",
+          "type": "node",
+          "parent": "1",
+          "label": "benchmark results via Artificial Analysis"
+        },
+        {
+          "id": "NFnz2oURPu8VQitUswiQ-4",
+          "type": "edge",
+          "parent": "1",
+          "source": "rotZ6qvI31IOmVHwVKmQ-12",
+          "target": "NFnz2oURPu8VQitUswiQ-2"
+        },
+        {
+          "id": "NFnz2oURPu8VQitUswiQ-5",
+          "type": "edge",
+          "parent": "1",
+          "source": "NFnz2oURPu8VQitUswiQ-2"
+        },
+        {
+          "id": "NFnz2oURPu8VQitUswiQ-6",
+          "type": "node",
+          "parent": "1",
+          "label": "intelligence index | coding index | agentic index"
+        },
+        {
+          "id": "NFnz2oURPu8VQitUswiQ-9",
+          "type": "edge",
+          "parent": "1",
+          "source": "rotZ6qvI31IOmVHwVKmQ-12",
+          "target": "rotZ6qvI31IOmVHwVKmQ-17"
+        },
+        {
+          "id": "NFnz2oURPu8VQitUswiQ-12",
+          "type": "node",
+          "parent": "1",
+          "label": "HuggingFace Scraper"
+        },
+        {
+          "id": "NFnz2oURPu8VQitUswiQ-14",
+          "type": "node",
+          "parent": "1",
+          "label": "Architecture"
+        },
+        {
+          "id": "NFnz2oURPu8VQitUswiQ-15",
+          "type": "node",
+          "parent": "1",
+          "label": "Resoning"
+        },
+        {
+          "id": "NFnz2oURPu8VQitUswiQ-16",
+          "type": "node",
+          "parent": "1",
+          "label": "Modalities"
+        },
+        {
+          "id": "NFnz2oURPu8VQitUswiQ-17",
+          "type": "node",
+          "parent": "1",
+          "label": "Context"
+        },
+        {
+          "id": "NFnz2oURPu8VQitUswiQ-18",
+          "type": "node",
+          "parent": "1",
+          "label": "Agentic"
+        },
+        {
+          "id": "CYeluKd6w7-V7n_f68gd-1",
+          "type": "edge",
+          "parent": "1",
+          "source": "NFnz2oURPu8VQitUswiQ-12",
+          "target": "NFnz2oURPu8VQitUswiQ-14"
+        },
+        {
+          "id": "CYeluKd6w7-V7n_f68gd-2",
+          "type": "edge",
+          "parent": "1",
+          "source": "NFnz2oURPu8VQitUswiQ-12",
+          "target": "NFnz2oURPu8VQitUswiQ-15"
+        },
+        {
+          "id": "CYeluKd6w7-V7n_f68gd-3",
+          "type": "edge",
+          "parent": "1",
+          "source": "NFnz2oURPu8VQitUswiQ-12",
+          "target": "NFnz2oURPu8VQitUswiQ-16"
+        },
+        {
+          "id": "CYeluKd6w7-V7n_f68gd-4",
+          "type": "edge",
+          "parent": "1",
+          "source": "NFnz2oURPu8VQitUswiQ-12",
+          "target": "NFnz2oURPu8VQitUswiQ-17"
+        },
+        {
+          "id": "CYeluKd6w7-V7n_f68gd-5",
+          "type": "edge",
+          "parent": "1",
+          "source": "NFnz2oURPu8VQitUswiQ-12",
+          "target": "NFnz2oURPu8VQitUswiQ-18"
+        },
+        {
+          "id": "CYeluKd6w7-V7n_f68gd-8",
+          "type": "edge",
+          "parent": "1",
+          "source": "NFnz2oURPu8VQitUswiQ-6"
+        },
+        {
+          "id": "CYeluKd6w7-V7n_f68gd-10",
+          "type": "node",
+          "parent": "1",
+          "label": "Model Recommendation"
+        },
+        {
+          "id": "CYeluKd6w7-V7n_f68gd-16",
+          "type": "edge",
+          "parent": "1",
+          "source": "rotZ6qvI31IOmVHwVKmQ-8"
+        },
+        {
+          "id": "CYeluKd6w7-V7n_f68gd-17",
+          "type": "node",
+          "parent": "1",
+          "label": "Coding&nbsp;"
+        },
+        {
+          "id": "CYeluKd6w7-V7n_f68gd-18",
+          "type": "node",
+          "parent": "1",
+          "label": "Data Manipulation"
+        },
+        {
+          "id": "CYeluKd6w7-V7n_f68gd-19",
+          "type": "node",
+          "parent": "1",
+          "label": "Problem Solving"
+        },
+        {
+          "id": "CYeluKd6w7-V7n_f68gd-20",
+          "type": "node",
+          "parent": "1",
+          "label": "Logic"
+        },
+        {
+          "id": "CYeluKd6w7-V7n_f68gd-21",
+          "type": "node",
+          "parent": "1",
+          "label": "Rank Models"
+        },
+        {
+          "id": "CYeluKd6w7-V7n_f68gd-23",
+          "type": "edge",
+          "parent": "1"
+        },
+        {
+          "id": "CYeluKd6w7-V7n_f68gd-24",
+          "type": "edge",
+          "parent": "1",
+          "source": "CYeluKd6w7-V7n_f68gd-21",
+          "target": "rotZ6qvI31IOmVHwVKmQ-10"
+        },
+        {
+          "id": "CYeluKd6w7-V7n_f68gd-25",
+          "type": "edge",
+          "parent": "1",
+          "source": "rotZ6qvI31IOmVHwVKmQ-24",
+          "target": "CYeluKd6w7-V7n_f68gd-10"
+        },
+        {
+          "id": "CYeluKd6w7-V7n_f68gd-29",
+          "type": "edge",
+          "parent": "1",
+          "source": "rotZ6qvI31IOmVHwVKmQ-17",
+          "target": "CYeluKd6w7-V7n_f68gd-21"
+        },
+        {
+          "id": "CYeluKd6w7-V7n_f68gd-31",
+          "type": "node",
+          "parent": "1",
+          "label": "Other"
+        },
+        {
+          "id": "CYeluKd6w7-V7n_f68gd-32",
+          "type": "edge",
+          "parent": "1",
+          "target": "CYeluKd6w7-V7n_f68gd-19"
+        },
+        {
+          "id": "CYeluKd6w7-V7n_f68gd-33",
+          "type": "node",
+          "parent": "CYeluKd6w7-V7n_f68gd-32",
+          "label": "Bonus Points"
+        },
+        {
+          "id": "CYeluKd6w7-V7n_f68gd-34",
+          "type": "edge",
+          "parent": "1",
+          "source": "NFnz2oURPu8VQitUswiQ-15"
+        }
+      ]
+    }
+  ]
+}

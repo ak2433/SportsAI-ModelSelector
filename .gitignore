@@ -41,8 +41,10 @@ datasets/statsbomb/processed/
 # Generated experiment results
 experiments/generated_experiments.jsonl
 
-# Router fine-tune checkpoints and Trainer logs
+# Router fine-tune checkpoints, Trainer logs, and local metadata cache
 router/outputs/
+Router-Tool/router/outputs/
+Router-Tool/benchmark-fetcher/hugging-face.json
 
 # Master sports data lake
 datasets/alpine_skiing/raw/

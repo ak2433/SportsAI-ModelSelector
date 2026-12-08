@@ -1,15 +1,8 @@
-"""Which benchmark scores count for each prompt category, and which models to route between.
+"""Prompt labels, candidate models, and routing policy."""
 
-Signal names:
-    aa.<index>             Artificial Analysis: intelligence_index, coding_index, agentic_index
-    da.<arena>.<category>  Design Arena Elo, e.g. da.models.codecategories, da.agents.spreadsheet
-    or.<benchmark_type>    OpenRouter evals: gpqa_diamond, tau_bench_verified_airline, search_*
+from pathlib import Path
 
-Each signal is rescaled to 0-1 across every model that has it. Weights are
-relative; a model missing a signal is scored on the ones it has.
-"""
-
-# OpenRouter chat ids, from strongest and most expensive down to cheapest.
+# OpenRouter chat IDs. Order does not affect ranking.
 CANDIDATES = [
     "anthropic/claude-fable-5.2",
     "anthropic/claude-opus-5.5",
@@ -23,43 +16,44 @@ CANDIDATES = [
     "z-ai/glm-5.3-flash",
 ]
 
-GENERAL = {"aa.intelligence_index": 1.0}
-REASONING = {"aa.intelligence_index": 0.7, "or.gpqa_diamond": 0.3}
+AA_INDEXES = ("intelligence_index", "coding_index", "agentic_index")
+INTELLIGENCE, CODING, AGENTIC = (f"aa.{index}" for index in AA_INDEXES)
+FALLBACK_SIGNALS = {INTELLIGENCE: 1}
 
-# Writing, summarization, translation, and roleplay have no OpenRouter
-# benchmark, so they rank on general intelligence until there is a better score.
+# Relative weights, applied after scaling each index across the snapshot.
 CATEGORY_SIGNALS = {
-    "Coding": {
-        "aa.coding_index": 0.5,
-        "da.models.codecategories": 0.3,
-        "aa.intelligence_index": 0.2,
-    },
-    "Data manipulation": {
-        "aa.coding_index": 0.4,
-        "aa.agentic_index": 0.2,
-        "da.agents.spreadsheet": 0.2,
-        "aa.intelligence_index": 0.2,
-    },
-    "Problem solving": REASONING,
-    "Logical Reasoning": REASONING,
-    "Open ended QA": GENERAL,
-    "Classification": GENERAL,
-    "Writing": GENERAL,
-    "Text Summarization": GENERAL,
-    "Language Translation": GENERAL,
-    "Roleplaying": GENERAL,
+    "Coding": {CODING: 3, INTELLIGENCE: 1},
+    "Data manipulation": {CODING: 1, INTELLIGENCE: 1},
+    "Problem solving": {CODING: 1, INTELLIGENCE: 4},
+    "Logical Reasoning": {CODING: 1, INTELLIGENCE: 5},
+    "Other": FALLBACK_SIGNALS,
 }
+CATEGORIES = tuple(CATEGORY_SIGNALS)
+COMPLEXITIES = ("Simple", "Complex")
+LEGACY_CATEGORIES = (
+    "Open ended QA", "Classification", "Writing", "Text Summarization",
+    "Language Translation", "Roleplaying",
+)
+_CATEGORY_LABELS = {
+    **{name.casefold(): name for name in CATEGORIES},
+    **{name.casefold(): "Other" for name in LEGACY_CATEGORIES},
+    "logic": "Logical Reasoning",
+}
+CHECKPOINT = Path(__file__).with_name("outputs") / "distilbert-multitask"
 
-# Used when the classifier is unsure, the category is unknown, or a model has none of the category's signals.
-FALLBACK_SIGNALS = GENERAL
+# Low category confidence uses the same policy as Other.
 MIN_CONFIDENCE = 0.6
+REASONING_CATEGORIES = frozenset({"Problem solving", "Logical Reasoning"})
+REASONING_BONUS = 0.02
 
 # Simple prompts go to the cheapest model scoring at least this fraction of the best candidate.
 SIMPLE_MARGIN = 0.8
 
-# Used when no Type checkpoint is trained and --type is not given.
-DEFAULT_TYPE = "Complex"
-
 # Blended price weights per token, roughly a 3:1 input-to-output token mix.
 PROMPT_PRICE_WEIGHT = 0.75
 COMPLETION_PRICE_WEIGHT = 0.25
+
+
+def canonical_category(label: str) -> str:
+    label = label.strip()
+    return _CATEGORY_LABELS.get(label.casefold(), label)

@@ -1,4 +1,4 @@
-from contextlib import redirect_stdout
+from contextlib import closing, redirect_stdout
 import importlib.util
 import io
 import json
@@ -39,6 +39,7 @@ class RouterBridgeTests(unittest.TestCase):
         self.assertEqual(decision["prompt_sha256"], replay["decisions"][0]["prompt_sha256"])
         self.assertGreaterEqual(decision["selection_latency_ms"], 0)
         self.assertEqual(original["kind"], "selection_only")
+        self.assertIn("hugging-face.json", original["router_file_sha256"])
         self.assertNotIn("answer", decision)
         receipts = {"version": VERSION, "kind": "fixture", "selection_sha256": digest(original),
                     "predictions": [{"id": "a", "model": decision["selected_model"], "answer": "7"}]}
@@ -81,7 +82,7 @@ class RouterBridgeTests(unittest.TestCase):
                 return result.stderr
 
             self.assertIn("invalid choice", call(route + ["--category", "Sports"]))
-            self.assertIn("distilbert-category", call(route))
+            self.assertIn("distilbert-multitask", call(route))
             self.assertIn("models.json", call(known))
             (scores / "models.json").write_text(json.dumps({"data": []}))
             stderr = call(known)
@@ -92,14 +93,13 @@ class RouterBridgeTests(unittest.TestCase):
         store = load(ROOT / "Router-Tool/catalog/store.py")
         with TemporaryDirectory() as directory:
             db = Path(directory) / "catalog.db"
-            conn = store.init_db(db)
-            self.addCleanup(conn.close)
-            key = "fixture/model-a"
-            self.assertIsNone(store.get_model(conn, key))
-            store.upsert_model(conn, {"model": key, "context": {"max_tokens": 128}})
-            store.upsert_model(conn, {"model": key, "context": {"max_tokens": 256}})
-            self.assertEqual(store.get_model(conn, key)["context"]["max_tokens"], 256)
-            self.assertEqual([row["model"] for row in store.list_models(conn)], [key])
+            with closing(store.init_db(db)) as conn:
+                key = "fixture/model-a"
+                self.assertIsNone(store.get_model(conn, key))
+                store.upsert_model(conn, {"model": key, "context": {"max_tokens": 128}})
+                store.upsert_model(conn, {"model": key, "context": {"max_tokens": 256}})
+                self.assertEqual(store.get_model(conn, key)["context"]["max_tokens"], 256)
+                self.assertEqual([row["model"] for row in store.list_models(conn)], [key])
             bad = db.with_name("malformed.db")
             bad.write_text("This is not SQLite" * 20)
             with self.assertRaises(sqlite3.DatabaseError):
