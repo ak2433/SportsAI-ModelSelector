@@ -1,61 +1,65 @@
-## Research question
+# Prompt router
 
-Given a task, which open-weight model is optimal once quality and cost are both counted? Optimal means optimal under a budget (smallest model that still fits, and the quality–cost Pareto set), not the single largest checkpoint.
+One DistilBERT classifies each prompt by category and complexity in a single pass. The router then ranks configured OpenRouter candidates. A **Complex** prompt gets the highest-scoring model; a **Simple** prompt gets the cheapest model scoring at least 80% of the highest score.
 
-## Timeline 
+![Router architecture](assets/router-diagram.png)
 
-- Learn overview of different kinds of models and their capabilities
-    - Parameters and active parameters
-    - Context length
-    - Tool calling and modalities
-    - Model length vs width
-- Create a HuggingFace scraper for model information
-- Learn about routing between a strong and weak model
-- Research if ways exist to expand routing to more than two models
-- Leveraging model benchmarks?
+## Run it
 
+From `Router-Tool/`:
 
-## Papers
+```shell
+python -m pip install -r router/requirements.txt
+python benchmark-fetcher/fetch.py --metadata-only
+python router/train_distilbert.py
+python router/route.py --text "Write a SQL query for each team's home record."
+```
 
-Routing and cost:
+`--metadata-only` keeps the bundled OpenRouter snapshot and refreshes the Hugging Face model cards. Training creates `router/outputs/distilbert-multitask`; the base model is downloaded if it isn't already cached. To inspect both predictions without ranking, run `python router/predict.py --text "..."`.
 
-- Hu et al., [RouterBench](https://arxiv.org/abs/2403.12031)
-- Ong et al., [RouteLLM](https://arxiv.org/abs/2406.18665)
-- Chen, Zaharia, and Zou, [FrugalGPT](https://arxiv.org/abs/2305.05176)
-- Aggarwal et al., [AutoMix](https://arxiv.org/abs/2310.12963)
-- Ding et al., [Hybrid LLM](https://arxiv.org/abs/2404.14618)
-- Jiang et al., [LLM-Blender](https://arxiv.org/abs/2306.02561) (answer ranking after generation; skip while the tool is metadata-only)
-- [AdaptiveLLM](https://arxiv.org/abs/2506.10525) (chain-of-thought length as difficulty, then a cheap classifier)
-- [arXiv:2312.11511](https://arxiv.org/abs/2312.11511) (complexity class mapped onto model tiers; the authors say the mapping still needs work)
+Pass one label to override that head, or pass both to skip DistilBERT entirely:
 
-Model measurement:
+```shell
+python router/route.py --text "..." --category Coding --type Simple
+```
 
-- Liang et al., [HELM](https://arxiv.org/abs/2211.09110)
-- Ye et al., [FLASK](https://arxiv.org/abs/2307.10928)
-- Chiang et al., [Chatbot Arena](https://arxiv.org/abs/2403.04132)
-- Hoffmann et al., [Chinchilla](https://arxiv.org/abs/2203.15556)
-- Hsieh et al., [Distilling Step-by-Step](https://arxiv.org/abs/2305.02301)
-- [Open LLM Leaderboard](https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard) and [Artificial Analysis](https://artificialanalysis.ai/) for skill and speed numbers
+The CLI prints both labels and their confidence, the weights actually used, candidate scores and blended prices in USD per million tokens, and a final `route to <model>` line. Selection is local. Add `--send` to send the prompt to the selected model and print its response, elapsed time, and reported cost. Only `--send` needs `OPENROUTER_API_KEY` in the environment or `benchmark-fetcher/.env`.
 
-Task measurement:
+## Classifier
 
-- Wood, *Organizational Behavior and Human Decision Processes*, 1986, [doi:10.1016/0749-5978(86)90044-0](https://doi.org/10.1016/0749-5978(86)90044-0)
-- Campbell, *Academy of Management Review*, 1988, [doi:10.5465/amr.1988.4306985](https://doi.org/10.5465/amr.1988.4306985)
-- Yao et al., [Tree of Thoughts](https://arxiv.org/abs/2305.10601)
-- Tang et al., [arXiv:2510.04311](https://arxiv.org/abs/2510.04311)
-- Shojaee et al., [Illusion of Thinking](https://arxiv.org/abs/2506.06941)
-- [“Which LLM should I use?”](https://arxiv.org/abs/2402.01687) is a student user study. Use it later as a human-agreement evaluation, not as a scoring function.
+`distilbert-base-uncased` has one shared encoder and two prediction heads: one for `Coding`, `Data manipulation`, `Problem solving`, `Logical Reasoning`, or `Other`, and one for `Simple` or `Complex`. The six remaining dataset categories (including Writing and Open ended QA) map to `Other`; those legacy labels are still accepted as CLI overrides. `Logic` is an alias for `Logical Reasoning`.
 
+The training script makes one fixed, jointly stratified 80/10/10 split of the labeled Parquet, where every example has both labels. The encoder and both heads train together on the mean of two separately class-weighted cross-entropy losses. Defaults are four epochs and a 256-token limit (`--max-length` supports up to 512). The best checkpoint is selected by the average of both validation macro F1 scores. Per-head test reports print after training, and test metrics are saved as `test_metrics.json` alongside the checkpoint.
 
-## SportsAI data and evaluation release
+A category confidence below `0.6` uses the `Other` scoring policy. The complexity prediction still decides which selection rule applies. Older `distilbert-category` and `distilbert-type` checkpoints are not interchangeable with the joint model; retrain once, or supply both override flags.
 
-The [research release](docs/research/README.md) covers source validation,
-benchmark generation, local model inference, deterministic scoring and
-reproduction. The [results report](docs/research/RESULTS.md) summarizes the
-120-question Qwen2.5 3B run.
+## Ranking
 
-Phase 2 independently verifies the fixed benchmark and compares Qwen2.5 3B
-with Phi-3.5 Mini. [v1.1 comparison report](docs/research/RESULTS_V1_1.md).
+The only benchmark inputs are the Artificial Analysis intelligence, coding, and agentic fields embedded in OpenRouter's `/api/v1/models` snapshot. Agentic is read when present but has no weight for now. Design Arena, GPQA, and other OpenRouter evals are ignored.
 
-[December 8 meeting packet](docs/research/DECEMBER_8_RESEARCH_MEETING.md) ·
-[Verified prototype integration status](docs/research/TEAM_INTEGRATION_AND_CODE_AUDIT.md)
+The ratios below are **coding : intelligence**:
+
+- Coding: **3 : 1**
+- Data manipulation: **1 : 1**
+- Problem solving: **1 : 4**
+- Logical Reasoning: **1 : 5**
+- Other: **0 : 1**
+
+`Other` uses intelligence as its only quality score, with no Hugging Face bonus. Simple prompts still use price to choose among candidates that meet the 80% intelligence-score floor.
+
+Each index is min-max scaled across the full snapshot before applying those weights; a constant index scales to 1. For a category that needs both indexes, only priced candidates with both are ranked. If none have both, the entire pool falls back to intelligence, with a warning.
+
+For Problem solving and Logical Reasoning only, a matching cached Hugging Face card with a reasoning flag adds `0.02` to the normalized weighted score. That bonus also applies when those categories fall back to intelligence-only scoring. Models without a matching card get no bonus; the other scraped fields (architecture, modalities, context and tool support) are informational. Routing does not query Hugging Face or the SQLite catalog.
+
+Blended price per token is `0.75 × prompt_price + 0.25 × completion_price`. Candidates without a valid price are skipped. A Complex quality tie goes to the cheaper model; a Simple price tie goes to the higher-scoring model. The candidate list, weights, bonus and thresholds live in `router/routing_config.py`.
+
+## Live vs. bundled benchmarks
+
+[OpenRouter documents](https://openrouter.ai/docs/api/api-reference/benchmarks/list-benchmarks) that Artificial Analysis retired the coding and agentic indexes. The bundled snapshot still contains historical coding scores for two configured candidates. A live refresh can therefore change which models are eligible and trigger the intelligence-only fallback. To try the current feed without overwriting the bundled file:
+
+```shell
+python benchmark-fetcher/fetch.py --models benchmark-fetcher/models-live.json
+python router/route.py --models benchmark-fetcher/models-live.json --text "..." --category Coding --type Simple
+```
+
+Use `--skip-hugging-face` to refresh only OpenRouter data. The older `artificial-analysis.json` export and any `openrouter-evals.json` are not routing inputs. Benchmark source: Artificial Analysis via OpenRouter.
