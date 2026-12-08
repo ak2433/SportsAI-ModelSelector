@@ -2,7 +2,7 @@
 
 One DistilBERT classifies each prompt by category and complexity in a single pass. The router then ranks configured OpenRouter candidates. A **Complex** prompt gets the highest-scoring model; a **Simple** prompt gets the cheapest model scoring at least 80% of the highest score.
 
-![Router architecture](assets/router-diagram.png)
+![Router architecture](Router-Tool/assets/router-diagram.png)
 
 ## Run it
 
