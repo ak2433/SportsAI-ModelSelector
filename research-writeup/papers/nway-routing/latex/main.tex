@@ -1,0 +1,318 @@
+\documentclass[10pt]{article}
+
+% ---------------------------------------------------------------------------
+% NeurIPS-like single-column layout (self-contained; no official style file).
+% ---------------------------------------------------------------------------
+\usepackage[letterpaper,textwidth=5.5in,textheight=9in,top=1in,headsep=0.25in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[font=small,labelfont=bf]{caption}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=1.4em,topsep=2pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{8pt}{2pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\titlespacing*{\paragraph}{0pt}{3pt}{0.25em plus 0.125em minus 0.083em}
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{2pt}
+% One space after punctuation, the same width as the space between words.
+\frenchspacing
+
+\definecolor{boxblue}{HTML}{E8EEF7}
+\definecolor{edgeblue}{HTML}{3B5B8C}
+
+\newcommand{\Pool}{\mathcal{M}}
+\newcommand{\Simple}{\textsc{Simple}}
+\newcommand{\Complex}{\textsc{Complex}}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \vbox{%
+    \hsize\textwidth
+    \linewidth\hsize
+    \vskip 0.1in
+    \hrule height 4pt
+    \vskip 0.25in
+    \centering
+    {\LARGE\bfseries \@title\par}
+    \vskip 0.22in
+    \hrule height 1pt
+    \vskip 0.2in
+    \@author
+    \vskip 0.3in
+  }%
+}
+\makeatother
+
+\title{Beyond Strong-vs-Weak: A Design Note on\\Routing Across $N$ Language Models}
+
+\author{%
+  \begin{tabular}[t]{c}
+    \textbf{Antony Klar}\\
+    Cornell University\\
+    \texttt{ak2433@cornell.edu}
+  \end{tabular}
+  \hspace{2.5em}
+  \begin{tabular}[t]{c}
+    \textbf{Oles Spodin}\\
+    Cornell University\\
+    \texttt{os249@cornell.edu}
+  \end{tabular}
+}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\centerline{\large\bfseries Abstract}
+\vspace{3pt}
+\small
+Most learned LLM routers decide between two models: send a query to a strong,
+expensive model or to a weak, cheap one. Practical deployments, however, can
+choose among many models whose strengths differ by task. This note examines
+what changes when routing is generalized from two candidates to $N$. Drawing on
+recent routing work, we argue that the decision becomes a ranking rather than a
+threshold, that quality must be estimated per model rather than as a single win
+probability, and that pool composition and evaluation against an oracle matter
+as much as the router itself. We then describe a prototype that routes across
+ten hosted models by classifying each prompt's category and complexity with a
+DistilBERT encoder and ranking candidates by category-weighted public benchmark
+indexes and blended price. We report no empirical routing quality; instead we
+identify the design's failure modes, most notably that sparse benchmark coverage
+can silently shrink an $N$-model pool to two, and outline an evaluation protocol.
+The intended downstream application is sports analytics.
+\end{minipage}
+\end{center}
+
+\section{Introduction}
+
+Stronger language models cost more, and cheaper ones are less accurate.
+Routing predicts, per query, which model should answer. Two influential
+approaches frame this as a binary choice.
+RouteLLM~\citep{Ong2024RoutellmLearning} trains routers on preference data to
+choose between a stronger and a weaker LLM, reporting cost reductions of over
+$2\times$ in some settings without loss of quality.
+Hybrid LLM~\citep{Ding2024HybridLlm} routes between a small and a large model by
+predicted query difficulty, making up to 40\% fewer calls to the large model
+with no drop in quality.
+
+A binary formulation fits a world with one frontier model and one cheap
+alternative. It fits less well when a provider exposes dozens of models whose
+relative strengths depend on the task. A large unified evaluation confirms
+strong model complementarity, the central premise of routing, across 33
+models~\citep{Li2026LlmrouterbenchMassive}. This note asks what changes when a
+router chooses among $N$ models instead of two, and contributes:
+(i)~a short synthesis of how existing work extends, or fails to extend, beyond
+two models; (ii)~a description of a metadata-based $N$-way router; and
+(iii)~an analysis of its failure modes with a proposed evaluation protocol.
+
+Our motivating domain is sports analytics. A single analyst's questions range
+from direct statistic lookups to multi-step arithmetic, database queries, and
+open-ended reasoning, i.e.\ tasks that vary in both reasoning \emph{depth} and
+capability \emph{width}~\citep{Tang2025ImportanceTask}. Such a mix is unlikely to
+be served best by any single model, or by a choice between only two.
+
+\section{From Binary to $N$-Way Routing}
+
+\paragraph{Binary routers.}
+RouteLLM learns a win-prediction model $P(\text{strong wins}\mid q)$ and routes to
+the strong model when this probability exceeds a threshold
+$\alpha$~\citep{Ong2024RoutellmLearning}. Quality is summarized by the
+\emph{performance gap recovered},
+$\mathrm{PGR}=(r_{\text{router}}-r_{\text{weak}})/(r_{\text{strong}}-r_{\text{weak}})$,
+averaged over call budgets. Hybrid LLM trains a small BERT-style classifier on the
+quality gap between the two models' responses~\citep{Ding2024HybridLlm}. In
+both, the decision variable and the metric are defined relative to exactly one
+pair. Extending a pairwise win model to $N$ candidates would require either a
+comparison per pair of models or a reformulation of the target.
+
+\paragraph{Cascades over $N$ models.}
+AutoMix~\citep{Aggarwal2023AutomixAutomatically} routes queries to larger models
+based on few-shot self-verification of a smaller model's output, and uses a
+POMDP-based router to select an appropriately sized model; it reports cost
+reductions above 50\% at comparable performance across five models. Its
+objective trades performance $P$ against cost $C$ as $R=P-\lambda C$. The
+cascade orders models by size, which assumes capability grows with parameter
+count; compute-optimal scaling results~\citep{Hoffmann2022TrainingComputeoptimal}
+caution that size alone is an imperfect proxy for quality. Self-verification
+also adds a model call per escalation step.
+
+\paragraph{Per-model estimation.}
+ContextualRouter~\citep{VarangotReille2026FewShotRouter} predicts each model's
+performance on a new query from similar past queries and balances it against
+cost with a tunable penalty. Because estimates are per model, candidates can be
+added or removed without retraining, and a simple $k$-nearest-neighbour
+baseline performs comparably or better, generalizing with as little as 1\% of
+historical data.
+
+\paragraph{What the benchmarks say.}
+LLMRouterBench~\citep{Li2026LlmrouterbenchMassive} (400K+ instances, 21 datasets,
+33 models, 10 baselines) finds that many routing methods perform similarly under
+unified evaluation, that several recent and commercial routers fail to reliably
+beat a simple baseline, that a substantial gap to the Oracle remains, and that
+larger ensembles show diminishing returns compared with careful model curation.
+X-Router~\citep{Wang2026XRouter} widens the action space beyond models to
+pipelines (Direct, RAG, CoT, RAG+CoT), reducing token usage by up to 86\% and
+latency by up to 84\% across six QA benchmarks.
+
+\paragraph{Synthesis.}
+Taken together, moving from two to $N$ candidates changes the problem in four
+ways. \emph{(1)~Decision form:} a threshold on one probability becomes a ranking
+over a pool. \emph{(2)~Estimation target:} the router must estimate quality per
+model, which also makes adding new models cheap. \emph{(3)~Pool design:} which
+models are in the pool can matter more than how many. \emph{(4)~Evaluation:}
+PGR's two endpoints no longer exist, so routers should be compared with an
+Oracle and with simple baselines.
+
+\section{A Metadata-Based $N$-Way Router}
+
+Our prototype follows points (1) and (2) without per-query outcome labels
+(Figure~\ref{fig:pipeline}). Its pool $\Pool$ holds ten hosted models from five
+providers behind a common API.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,
+  box/.style={draw=edgeblue,fill=boxblue,rounded corners=2pt,align=center,
+              font=\scriptsize,minimum height=7mm,inner sep=2.5pt},
+  src/.style={box,fill=white},
+  arr/.style={-{Stealth[length=1.6mm]},edgeblue,thick},
+  lab/.style={font=\scriptsize,fill=white,inner sep=1pt}]
+  % Offline sources (left column) and derived signals (second column).
+  \node[src,text width=16mm] (or) at (9,6.5) {OpenRouter\\snapshot};
+  \node[box,text width=33mm] (aa) at (42,13) {Intelligence \& coding\\indexes (min--max scaled)};
+  \node[box,text width=33mm] (price) at (42,1.5) {Blended price\\$0.75\,p_{\text{in}}+0.25\,p_{\text{out}}$};
+  \node[src,text width=16mm] (hf) at (9,-10) {Hugging Face\\model cards};
+  \node[box,text width=33mm] (rsn) at (42,-10) {Reasoning flag $\Rightarrow{+}\beta$\\
+        {\color{gray}other card fields unused}};
+  \node[src,text width=16mm] (q) at (9,-25) {User\\prompt $x$};
+  \node[box,text width=33mm] (clf) at (42,-25) {DistilBERT encoder\\with two heads};
+  % Ranking, selection, output.
+  \node[box,text width=17mm,minimum height=30mm] (rank) at (76,1.5) {Rank pool $\Pool$\\by $S_c(m)$\\[3pt]
+        {\color{gray}skip unpriced\\or unscored}};
+  \node[box,text width=22mm] (cx) at (107,8) {\Complex:\\highest $S_c$};
+  \node[box,text width=22mm] (sp) at (107,-5) {\Simple: cheapest\\with $S_c\ge\tau\max S_c$};
+  \node[box,text width=9mm] (out) at (132,1.5) {Model\\$m^\star$};
+  \node[draw=edgeblue,fill=white,circle,inner sep=1.3pt] (sw) at (91,1.5) {};
+  % Edges.
+  \draw[arr] (or.east) -- (aa.west);
+  \draw[arr] (or.east) -- (price.west);
+  \draw[arr] (hf) -- (rsn);
+  \draw[arr] (q) -- (clf);
+  \draw[arr] (aa.east) -- (aa.east -| rank.west);
+  \draw[arr] (price.east) -- (price.east -| rank.west);
+  \draw[arr] (rsn.east) -- (rsn.east -| rank.west);
+  \draw[arr] ([yshift=2mm]clf.east) -| node[lab,above,pos=0.2,fill=none] {category $c(x)$} (rank.south);
+  \draw[arr] ([yshift=-2mm]clf.east) -| node[lab,below,pos=0.2,fill=none] {complexity $k(x)$} (sw.south);
+  \draw[thick,edgeblue] (rank.east) -- (sw.west);
+  \draw[arr] (sw) |- (cx.west);
+  \draw[arr] (sw) |- (sp.west);
+  \draw[arr] (cx.east) -- (out.west);
+  \draw[arr] (sp.east) -- (out.west);
+\end{tikzpicture}
+\caption{Router architecture. Benchmark indexes, prices, and reasoning flags are
+cached offline from two sources; at query time one DistilBERT pass supplies the
+category, which sets the score weights, and the complexity, which picks the
+selection rule. Selection itself runs locally.}
+\label{fig:pipeline}
+\end{figure}
+
+\paragraph{Prompt classification.}
+A DistilBERT encoder with two heads predicts a category $c(x)$ (Coding, Data
+manipulation, Problem solving, Logical reasoning, or Other) and a complexity
+$k(x)$, either \Simple{} or \Complex{}. Both heads train jointly on the mean of two
+class-weighted cross-entropy losses over a labeled prompt dataset with a
+jointly stratified 80/10/10 split, and the checkpoint is selected by mean
+validation macro-F1. Category confidence below 0.6 falls back to the Other
+policy.
+
+\paragraph{Scoring.}
+For each signal $j$ (intelligence or coding index), raw values are min--max
+scaled across the full catalog to $\tilde s_j(m)\in[0,1]$. A category assigns
+weights $w_{c,j}$ (coding: intelligence of 3:1 for Coding, 1:1 for Data
+manipulation, 1:4 for Problem solving, 1:5 for Logical reasoning, and
+intelligence only for Other):
+\begin{equation}
+  S_c(m)=\frac{\sum_j w_{c,j}\,\tilde s_j(m)}{\sum_j w_{c,j}}
+  +\beta\,\mathbf{1}[c\in\mathcal{R}\wedge m\text{ has a reasoning mode}],
+\end{equation}
+where $\mathcal{R}$ contains the two reasoning categories and $\beta=0.02$.
+Price per token is blended as
+$p(m)=0.75\,p_{\text{in}}(m)+0.25\,p_{\text{out}}(m)$.
+
+\paragraph{Selection.}
+Complexity selects the rule, which generalizes the binary
+cheap/expensive switch to a ranked pool:
+\begin{equation}
+  m^\star=
+  \begin{cases}
+    \arg\max_{m\in\Pool} S_c(m), & k(x)=\Complex,\\[2pt]
+    \arg\min_{m\in\Pool_\tau} p(m), & k(x)=\Simple,
+  \end{cases}
+\end{equation}
+where $\Pool_\tau=\{m\in\Pool : S_c(m)\ge\tau\max_{m'}S_c(m')\}$ and $\tau=0.8$. Ties are broken toward the cheaper model for \Complex{} prompts
+and toward the higher score for \Simple{} prompts. Adding a model only requires
+a catalog entry with a price and benchmark scores; no router retraining is
+needed.
+
+\section{Discussion and Limitations}
+
+\paragraph{Sparse signals shrink the pool.}
+Candidates lacking a signal that the category weights require are dropped. In
+the bundled snapshot, all ten candidates report an intelligence index, but only two
+retain a historical coding index, which the benchmark provider has since
+retired.
+Consequently, every category that weights coding ranks only two models, so the
+nominally $N$-way router silently becomes binary. Coverage of the quality
+signals, not the size of the candidate list, determines the effective $N$.
+
+\paragraph{Global scores are not per-query estimates.}
+Public indexes rank models on average, while routing pays off precisely where
+models differ question by question~\citep{Li2026LlmrouterbenchMassive}. The
+category weights, $\tau$, and $\beta$ are hand-set and unvalidated. No trained
+checkpoint metrics or routed outcomes are reported here, so we make no claim
+that the policy improves quality or cost.
+
+\paragraph{Proposed evaluation.}
+Following the synthesis, a routed evaluation should report each policy's
+accuracy and cost against (a)~an Oracle that picks the cheapest model answering
+correctly, (b)~always-cheapest and always-strongest, (c)~random routing at
+matched cost, and (d)~a $k$-nearest-neighbour past-performance
+router~\citep{VarangotReille2026FewShotRouter}. A natural $N$-model analogue of
+PGR uses the best single model and the cheapest model as endpoints. For sports
+analytics, many answers can be computed directly from structured data, enabling
+objective scoring with frozen, periodically extended test sets in the spirit of
+LiveBench~\citep{White2024LivebenchChallenging}. The action space could later
+include tools such as a database or statistics engine, as X-Router does for
+retrieval and reasoning~\citep{Wang2026XRouter}.
+
+\section{Conclusion}
+
+Generalizing routing from two models to $N$ turns a thresholded probability
+into a ranked, per-model estimate, and shifts attention to pool design and
+oracle-based evaluation. A metadata-based router realizes this structure cheaply
+and admits new models without retraining, but its effective pool is bounded by
+benchmark coverage. Measuring it against simple baselines on objectively scored
+sports questions is the next step.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

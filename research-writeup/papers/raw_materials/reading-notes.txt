@@ -1,0 +1,228 @@
+Questions
+    - What are the authors trying to find out?
+    - Evidence: What did they do, and what did they find?
+    - Limits: What can't their study establish?
+    - Connection: What does it agree or disagree with other papers?
+    - What are you curious about next?
+
+On the Importance of Task Complexity in Evaluating LLM-Based Multi-Agent Systems: https://arxiv.org/pdf/2510.04311
+
+    The depth of a task characterises the length of the reasoning chain an agent must traverse, that is, the
+    number of sequential inference or problem-solving steps required. In contrast, the width of a task
+    captures the breadth of knowledge, skills, or alternatives that must be considered at each step, i.e., the
+    range of capabilities an agent must draw upon. 
+
+    The LLM Behavior: The researchers proved that when a task's depth increases, single-agent models suffer 
+    from a dramatic collapse in logical consistency. However, splitting the task across specialized multi-agent 
+    systems effectively distributed the "width" load and scaled much better against deep tasks (Tang Et Al.).
+
+RouteLLM https://arxiv.org/pdf/2406.18665
+    
+    Smaller models are way cheaper than frontier models, but less accurate. Is there a way to train a router (a cheap small model) to decide wether
+    to send the task to the more expensive or cheaper model, and when sending it to the cheaper model, can it achieve 90-95% accuracy of the frontier model?
+    
+    A model was trained on prefrence data: query (q) and corresponding win, loss, or tie for each model. The model is a win prediction model that is
+    trained on the prefrence data and the model parameters are adjusted to maximize win rate P(Strong Wins | q). Their is a threshhold: if the strong-win
+    probability is below the threshold, use the weaker model. If not, use the stronger one.
+    
+    Performance Gap Recovered: (router quality − weak quality) / (strong quality − weak quality). It's 0 if the router performs like the weak model, 1 
+    if it matches the strong model, so it's a "how much of the gap did we close" score. Not enough alone, since "always use the strong model" gets PGR = 1.
+
+    APGR, average PGR (Eqs. 7-8): sweep α so that 10%, 20%, ..., 100% of calls go to the strong model, compute PGR at each point, and average. It’s the 
+    area under the cost-vs-quality curve. A random router gets 0.5, so anything above 0.5 beats random. 
+    CPT(x%), call-performance threshold: the minimum fraction of strong-model calls needed to reach PGR = x%. For example, CPT(50%) = 30% means you 
+    recover half the gap while using GPT-4 on only 30% of queries. Lower is better.
+
+    Four types of routers: 
+    - Use cosine similarity technique to find a query from training set that matches user's query
+    - Matrix factorization (like recommendation systems) using a text-embedding-model and combining query and model for a score (easiest to implement)
+    - Finetune a BERT model to predict win rate using text classification
+
+    Results: Matrix factorization method worked the best.
+    Limitations: Only two models, router performance varies alot across routers and benchmarks, cost calculation assumes short prompts (95-264 tokens)
+
+HybridLLM https://arxiv.org/abs/2404.14618
+
+    The authors are trying to figure out how to balance using smaller models as wells as larger ones to reduce cost.
+
+    They were able to train a BERT model (~300m param) as a router. The model is so small that the overhead is negligible. 
+    Quality is measured with BART score, and the “quality gap” is H(x) = q(small response) − q(large response).
+
+    They built three model versions: deterministic, probabilistic, and probabilistic + transformative.
+        Deterministic: small model outputs assigned 0 if same or better than larger one (then trained on binary cross entropy)
+        Probabilistic: LLM outputs are random and they sample out of 10 responses sample 10 responses per model and use the fraction of times small ≥ large as a soft label
+        Probabilistic + Transformative: When the small model is much weaker (e.g., FLAN-T5 800M vs. Llama-2 13B), about 90% of labels are 0, which gives almost no training 
+        signal. The fix is to relax the label to “small is within t of large” and pick t by grid search to make the labels as spread out as possible.
+
+AutoMix: https://arxiv.org/abs/2310.12963 
+
+    Solving the same problem stated in other routing papers. Key difference is that here, the researchers are extending to N distinct language models. One thing worth noting 
+    is that they route based on a ranking of models using number of parameters as a metric of how smart/accurate a model is. This might not be the best metric given the Chinchilla 
+    paper which states that more params does not always lead to more accuracy, but rather a more optimal ratio of tokens per parameter. 
+
+    The researchers approach is to always use a smaller model unless the output seems unreliable, then AutoMix routes query to a larger model. The smaller model uses self-verification 
+    to decide if its own output is reliable. AutoMix samples reliability score multiple times to come up with "confidence" percent. 
+    Multi-model example: Small answers → assess the evidence → decide whether medium is worth trying, whether to jump directly to large, or whether to stop.
+
+    Partial Observable Markov Decision Process → 
+    R=P−λC where: P is the system's answer performance. C is the total cost. λ controls how much the system prioritizes saving money over improving performance.
+    If λ is high, expensive model calls are discouraged more strongly. If λ is low, the system is more willing to spend for better answers.
+    
+    Worth the cost? (where m is mixing strategy): IBC(M)= (Cm - Csmall) / (Pm - Psmall)
+
+
+    Findings: 
+    - As little as 50 examples can be used to train AutoMix
+
+    Limitations:
+    - A model checking itself can still be wrong
+    - The self-verification method performs better when context is provided
+    - Calling the model a second time to access accuracy adds to expense (What if a Jev like model is used for this part?)
+
+
+
+    
+X-Router: Decoupling Knowledge and Reasoning for Cost-Effective LLM Inference
+https://aclanthology.org/2026.findings-acl.994/
+
+    The authors are trying to reduce unnecessary LLM cost by separating two questions:
+    1. Does this task need outside knowledge/retrieval?
+    2. Does this task need additional reasoning?
+
+    Instead of always using RAG or Chain-of-Thought, X-Router chooses between four options:
+    - Direct
+    - RAG
+    - CoT
+    - RAG + CoT
+
+    The router treats retrieval need and reasoning need as separate because a question can require one without requiring the other.
+
+    The system looks at lightweight signals from the question and estimates whether retrieval and/or extra reasoning are worth using. It also takes cost into account when making the decision.
+
+    Findings:
+    - Tested across six QA benchmarks.
+    - Reduced token usage by up to 86%.
+    - Reduced latency by up to 84%.
+    - Could still improve answer quality compared with several baselines.
+    - Shows that "always use all available tools" is inefficient.
+
+    Connection to our project:
+    This is important because our router probably should not only choose which LLM to use. It could choose the whole architecture:
+    cheap LLM, strong LLM, database, Python/statistics, RAG, deeper reasoning, or combinations of them.
+
+    Limitations:
+    Their main architecture choices are still limited to Direct, RAG, CoT, and RAG+CoT. Our project could test a wider range of tools and architectures, especially statistical tools, databases, multimodal models, and agents.
+
+
+LLMRouterBench: A Massive Benchmark and Unified Framework for LLM Routing
+https://aclanthology.org/2026.findings-acl.1881/
+
+    The authors are trying to evaluate LLM routers under one consistent benchmark instead of comparing routing papers that all use different datasets, models, and metrics.
+
+    Their benchmark contains:
+    - 400,000+ examples
+    - 21 datasets
+    - 33 LLMs
+    - 10 routing baselines
+
+    They evaluate both pure model performance and the tradeoff between performance and cost.
+
+    Findings:
+    - Different models really are better at different questions, so there is a real reason for routing.
+    - However, many complicated routers perform very similarly when evaluated fairly.
+    - Some newer and commercial routers do not reliably beat simple baselines.
+    - There is still a large gap between existing routers and an Oracle router that already knows which model is best for every question.
+    - Simply adding more models gives diminishing returns. Choosing a good set of complementary models can matter more.
+    - The particular embedding model used by the router had less impact than might be expected.
+
+    Connection to our project:
+    We should build an Oracle for our evaluation. For each question, we can find the cheapest model/architecture that answered correctly and compare our router against that ideal choice.
+
+    We also need strong simple baselines:
+    - always cheapest model
+    - always strongest model
+    - random routing
+    - simple rules
+    - similarity-based routing
+
+    If our more complicated ModelSelector cannot beat these consistently, then the additional complexity is not useful.
+
+    Limitations:
+    Their evaluation is still based on a fixed collection of models and datasets. Our project can additionally test generalization across different sports, statistical tasks, and newly added models.
+
+
+Generalising LLM Routing Using Past Performance Retrieval: A Few-Shot Router Is Sufficient
+https://aclanthology.org/2026.eacl-srw.22/
+
+    The authors question whether we actually need a complicated trained routing model.
+
+    Their idea is simple: when a new question arrives, find similar questions that were evaluated before and look at which models performed well on those questions.
+
+    Their ContextualRouter estimates each model's performance from these similar past questions and then balances predicted performance against model cost.
+
+    One major advantage is that a new model can be added without completely retraining the router. The model only needs some results on the historical question set.
+
+    Findings:
+    - Tested across five routing benchmarks.
+    - ContextualRouter was competitive with more complicated general-purpose routers.
+    - A simple k-nearest-neighbor approach often performed similarly or even better.
+    - The method continued working with very little historical data.
+    - They report useful generalization with as little as 1% of the historical data.
+    - It could generalize to both new questions and models.
+
+    Connection to our project:
+    This gives us a very useful baseline. We are already planning to save every benchmark question and every model's result.
+
+    For a new sports question, we could:
+    1. Find the most similar old sports questions.
+    2. See which models/architectures succeeded on them.
+    3. Estimate which option will work best on the new question.
+    4. Include cost in the final selection.
+
+    This may be much easier than training a complicated router, so our ModelSelector needs to outperform it to justify being more complex.
+
+    Limitations:
+    The system depends on having useful historical questions that are similar to the new query. It may have more difficulty when a completely new type of task appears with no similar examples.
+
+
+LiveBench: A Challenging, Contamination-Limited LLM Benchmark
+https://proceedings.iclr.cc/paper_files/paper/2025/hash/e4a46394ba5378b3f9a186a5b4c650d1-Abstract-Conference.html
+
+    The authors are trying to solve benchmark contamination. If the same benchmark questions stay online for years, newer LLMs may eventually have those questions or answers in their training data.
+
+    Their solution is to continually create new benchmark questions instead of relying on one permanent test.
+
+    Another important part is that they try to use questions with objective ground-truth answers rather than asking another LLM to judge whether an answer is good.
+
+    LiveBench includes tasks in areas such as:
+    - math
+    - coding
+    - reasoning
+    - language
+    - instruction following
+    - data analysis
+
+    Findings:
+    - Questions are regularly updated with newly released information and tasks.
+    - The benchmark uses verifiable ground truth for automatic scoring.
+    - At the time of the original paper, even the strongest models scored below 70%, showing that the benchmark was still difficult.
+    - New and harder questions can be introduced as models improve.
+
+    Connection to our project:
+    This supports the way we were planning to build our sports benchmark.
+
+    Instead of having one test that we keep changing, we can have:
+    Test 1
+    Test 2
+    Test 3
+    ...
+    Test 20
+
+    Once a test is created, it never changes. That lets us rerun Test 1 on a new model a year later and compare it fairly with old results.
+
+    At the same time, we can continually generate new tests from the sports datasets so that models are also evaluated on questions they have never seen before.
+
+    Because many of our answers are calculated directly from structured sports data, we can have objective ground truth instead of using another LLM as the judge.
+
+    Limitations:
+    Objective automatic scoring works best when there is a clearly verifiable answer. It is harder to apply to subjective or open-ended questions where multiple explanations could all be reasonable.
