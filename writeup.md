@@ -114,6 +114,6 @@ These ratios and thresholds are just placeholders for now. This is the area of f
 > - **Tuning the ratios:** following LLMRouterBench, build an Oracle (the cheapest model that answered each question correctly) and compare against simple baselines: always cheapest, always strongest, random, and simple rules.
 > - **Alternative router:** the few-shot/kNN router from *Generalising LLM Routing Using Past Performance Retrieval* is a strong baseline, and it can add new models without retraining, which matters as the OpenRouter snapshot changes.
 
-
+End objective is to apply this router to sports analytics applications.
 
 
