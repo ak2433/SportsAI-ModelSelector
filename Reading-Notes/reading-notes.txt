@@ -5,6 +5,13 @@ Questions
     - Connection: What does it agree or disagree with other papers?
     - What are you curious about next?
 
+Note on parameters: Parameters no longer directly correlate with better model inteligence/model output. The Chinchilla paper speaks to this by
+comparing LLM outputs from an LLM trained on a lot of parameters (several billion) vs much smaller models that were trained on more information
+(more tokens per parameter). Result was that the smaller model trained on more tokens per parameter rather just training a model with more
+parameters performs just as well in many cases, and sometimes even better. They found that the optimal ratio of tokens per parameter is 20:1.
+This is a helpful bit of information to keep in mind as we think of ways to leverage smaller, more cost effective models.
+
+
 On the Importance of Task Complexity in Evaluating LLM-Based Multi-Agent Systems: https://arxiv.org/pdf/2510.04311
 
     The depth of a task characterises the length of the reasoning chain an agent must traverse, that is, the
@@ -78,9 +85,6 @@ AutoMix: https://arxiv.org/abs/2310.12963
     - A model checking itself can still be wrong
     - The self-verification method performs better when context is provided
     - Calling the model a second time to access accuracy adds to expense (What if a Jev like model is used for this part?)
-
-
-
     
 X-Router: Decoupling Knowledge and Reasoning for Cost-Effective LLM Inference
 https://aclanthology.org/2026.findings-acl.994/
