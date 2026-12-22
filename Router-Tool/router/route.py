@@ -103,9 +103,14 @@ def rank(category: str, normalized: dict, prices: dict, reasoning_models=()) -> 
             eligible.append(model_id)
 
     weights = cfg.CATEGORY_SIGNALS.get(category, cfg.FALLBACK_SIGNALS)
-    if weights != cfg.FALLBACK_SIGNALS and not any(weights.keys() <= normalized[m].keys() for m in eligible):
-        print("warning: no priced candidate has both indexes; using intelligence only", file=sys.stderr)
-        weights = cfg.FALLBACK_SIGNALS
+    if weights != cfg.FALLBACK_SIGNALS:
+        # One set of weights for the whole pool: scores from different signals are not comparable.
+        complete = sum(weights.keys() <= normalized[m].keys() for m in eligible)
+        rankable = sum(cfg.FALLBACK_SIGNALS.keys() <= normalized[m].keys() for m in eligible)
+        if complete < cfg.MIN_SIGNAL_COVERAGE * rankable:
+            print(f"warning: only {complete} of {rankable} candidates with an intelligence score have every "
+                  f"{category} index; using intelligence only", file=sys.stderr)
+            weights = cfg.FALLBACK_SIGNALS
 
     ranked = []
     for model_id in eligible:

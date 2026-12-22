@@ -37,3 +37,7 @@ python router/route.py --models benchmark-fetcher/models-live.json --text "..."
 ```
 
 Use `--skip-hugging-face` to refresh only OpenRouter data.
+
+The bundled `models.json` was fetched on December 21, 2026. `models-2026-11-16.json` is the earlier snapshot, kept because the saved v1.2 sports router selection records its hash. It has no `coding_agent_index`, so the current router ranks it on intelligence only.
+
+If category weights would drop more than 20% of the candidates that have an intelligence score, the router prints a warning and ranks every candidate on intelligence only.

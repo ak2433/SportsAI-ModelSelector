@@ -110,7 +110,7 @@ def main() -> None:
         if not scored:
             sys.exit("OpenRouter returned no intelligence indexes; the existing snapshot was not changed.")
         write_json(args.models, models)
-        coding = sum(row.get("coding_index") is not None for row in index_rows)
+        coding = sum(row.get("coding_agent_index") is not None for row in index_rows)
         print(f"Wrote {len(rows)} models ({scored} with intelligence, {coding} with coding) to {args.models}")
 
     cards = {}

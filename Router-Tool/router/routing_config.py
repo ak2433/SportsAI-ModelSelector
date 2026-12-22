@@ -16,9 +16,15 @@ CANDIDATES = [
     "z-ai/glm-5.3-flash",
 ]
 
-AA_INDEXES = ("intelligence_index", "coding_index", "agentic_index")
+# coding_index is empty for every model as of December 2026, so coding uses coding_agent_index.
+AA_INDEXES = ("intelligence_index", "coding_agent_index", "agentic_index")
 INTELLIGENCE, CODING, AGENTIC = (f"aa.{index}" for index in AA_INDEXES)
 FALLBACK_SIGNALS = {INTELLIGENCE: 1}
+
+# Use category weights only if they can rank at least this fraction of the
+# candidates that intelligence alone could rank. Otherwise a few models with
+# complete scores would win just because the rest were dropped.
+MIN_SIGNAL_COVERAGE = 0.8
 
 # Relative weights, applied after scaling each index across the snapshot.
 CATEGORY_SIGNALS = {

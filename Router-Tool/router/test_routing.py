@@ -22,14 +22,14 @@ class RoutingTests(unittest.TestCase):
                 "pricing": {"prompt": "0.000002", "completion": "0.000006"},
                 "benchmarks": {
                     "artificial_analysis": {
-                        "intelligence_index": 40, "coding_index": 20, "agentic_index": 0,
-                        "cyber_index": 100,
+                        "intelligence_index": 40, "coding_agent_index": 20, "agentic_index": 0,
+                        "coding_index": 90, "cyber_index": 100,
                     },
                     "design_arena": [{"arena": "models", "category": "codecategories", "elo": 1000}],
                 },
             }, {
                 "id": "test/invalid", "pricing": {"prompt": "nan", "completion": "0"},
-                "benchmarks": {"artificial_analysis": {"intelligence_index": True, "coding_index": float("inf")}},
+                "benchmarks": {"artificial_analysis": {"intelligence_index": True, "coding_agent_index": float("inf")}},
             }]}), encoding="utf-8")
             scores, prices, ids = route.load_scores(path)
 
@@ -60,18 +60,32 @@ class RoutingTests(unittest.TestCase):
                     self.assertAlmostEqual(ranked[0]["score"], base + bonus)
                     self.assertEqual(ranked[0]["bonus"], bonus)
 
-    def test_prefer_complete_then_intelligence_for_entire_pool(self):
-        rows = {"partial": {cfg.INTELLIGENCE: 1},
-                "complete": {cfg.INTELLIGENCE: 0.4, cfg.CODING: 0.5},
-                "coding-only": {cfg.CODING: 1}}
+    def test_category_weights_need_enough_coverage_or_whole_pool_uses_intelligence(self):
+        complete = {f"complete-{i}": {cfg.INTELLIGENCE: 0.4, cfg.CODING: 0.5} for i in range(4)}
+        # A model without an intelligence score is unrankable either way, so it must not force a fallback.
+        rows = {**complete, "partial": {cfg.INTELLIGENCE: 1}, "coding-only": {cfg.CODING: 1}}
+        prices = {name: 1 for name in rows}
         with patch.object(cfg, "CANDIDATES", list(rows)), redirect_stderr(StringIO()) as warnings:
-            ranked, weights = route.rank("Coding", rows, {name: 1 for name in rows})
-            self.assertEqual([row["model"] for row in ranked], ["complete"])
+            ranked, weights = route.rank("Coding", rows, prices)  # 4 of 5: exactly at the minimum
+            self.assertEqual({row["model"] for row in ranked}, set(complete))
             self.assertEqual(weights, {cfg.CODING: 3, cfg.INTELLIGENCE: 1})
-            ranked, weights = route.rank("Coding", rows, {"partial": 1, "coding-only": 1})
-            self.assertEqual([row["model"] for row in ranked], ["partial"])
+            self.assertNotIn("using intelligence only", warnings.getvalue())
+
+            del prices["complete-0"]  # 3 of 4: below it
+            ranked, weights = route.rank("Coding", rows, prices)
+            self.assertEqual(ranked[0]["model"], "partial")
+            self.assertEqual(len(ranked), 4)
             self.assertEqual(weights, cfg.FALLBACK_SIGNALS)
-            self.assertIn("using intelligence only", warnings.getvalue())
+            self.assertIn("only 3 of 4", warnings.getvalue())
+
+    def test_bundled_snapshot_ranks_most_candidates_in_every_category(self):
+        scores, prices, _ = route.load_scores()
+        normalized = route.normalize(scores)
+        for category, expected in cfg.CATEGORY_SIGNALS.items():
+            with self.subTest(category=category), redirect_stderr(StringIO()):
+                ranked, weights = route.rank(category, normalized, prices)
+                self.assertEqual(weights, expected, "fell back to intelligence only")
+                self.assertGreaterEqual(len(ranked), 0.8 * len(cfg.CANDIDATES))
 
     def test_complex_picks_best_and_simple_includes_the_80_percent_boundary(self):
         ranked = [{"score": 0.9, "price": 10, "model": "best"},
