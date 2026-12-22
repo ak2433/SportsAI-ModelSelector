@@ -1,0 +1,22 @@
+{
+  "question": "On Simple prompts, which score threshold keeps pass rate close to the best model while lowering cost?",
+  "router_files_read_only": ["router/route.py", "router/routing_config.py", "benchmark-fetcher/models.json"],
+  "complexity": "Simple",
+  "label_source": "dataset Category, not the DistilBERT classifier",
+  "seed": 42,
+  "holdout_fraction": 0.4,
+  "current_margin": 0.8,
+  "max_pass_rate_drop": 0.05,
+  "models": [
+    "anthropic/claude-haiku-5.5",
+    "z-ai/glm-5.3-flash",
+    "moonshotai/kimi-k3.1-pro",
+    "google/gemini-4-hydrogen",
+    "anthropic/claude-sonnet-5.5",
+    "anthropic/claude-opus-5.5",
+    "anthropic/claude-fable-5.2"
+  ],
+  "selection_rule": "Using only the tune split, keep thresholds whose pass rate is at most 5 points below always-best. Among those, choose the lowest mean cost. Ties go to the higher threshold. Check that one threshold once on the holdout split.",
+  "baselines": ["always-best", "always-cheapest", "random"],
+  "grade_values": ["pass", "fail"]
+}

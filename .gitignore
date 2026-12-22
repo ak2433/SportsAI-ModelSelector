@@ -45,6 +45,7 @@ experiments/generated_experiments.jsonl
 router/outputs/
 Router-Tool/router/outputs/
 Router-Tool/benchmark-fetcher/hugging-face.json
+Router-Tool/threshold-experiment/outputs/
 
 # Master sports data lake
 datasets/alpine_skiing/raw/
